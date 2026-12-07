@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TORQ: a free racing-style dashboard for the Kukirin G2 electric scooter. Install it on a 150 kr ESP32 touch screen straight from your browser.">
+<meta name="theme-color" content="#060608">
+<meta property="og:title" content="TORQ: a racing dash for your Kukirin G2">
+<meta property="og:description" content="Free firmware for the ESP32 Cheap Yellow Display. Speed, battery, power and ride stats over Bluetooth.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>TORQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE hardware project in a motorsport voice: the same look as the TORQ intro and video
+   IDEA a pit-lane spec sheet at night: black, one red, italic type that leans forward like the logo
+   PICTURE the yellow CYD board glowing red on black, running the dashboard live; the video right under it
+   COLOUR near-black ground, white ink, TORQ red #ff1a1a leads, PCB yellow only on the board itself
+   TYPE Inter Tight black italic (display, like the video captions) + Inter + JetBrains Mono
+   (customer site: install, help and contact first; build guides last for tinkerers)
+   LAYOUT hero: logo and title left, live device right on a red glow; phone: one column, device under the title */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#060608;--ink:#f4f4f6;--mut:#a2a2ad;--line:#25252d;--panel:#111116;--stage:#0c0c10;--yel:#f2c230;--yeld:#f2c230;--acc:#ff1a1a;--red:#ff1a1a;--blk:#d9d9d9;--org:#ff7a1a;--blu:#2f7df6;--grn:#1fae5b;--pur:#9b59d0;--code:#0b0b0f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,#3a0507 0%,transparent 60%),var(--bg);background-color:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0}
+h1,h2,.step h3,.route h3,.tile h3{font-style:italic;font-weight:900}
+.sec h2::after,.hero h1::after{content:"";display:block;width:96px;height:8px;background:var(--acc);margin-top:20px;transform:skewX(-28deg);transform-origin:0 100%}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+nav.top{position:sticky;top:0;z-index:9;padding-top:10px}
+nav.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 18px}
+.brand{display:flex;align-items:center;gap:10px;font:italic 900 19px "Inter Tight",sans-serif;text-decoration:none}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--yel);display:inline-block;box-shadow:inset 0 0 0 5px #121211}
+.navl{display:flex;gap:20px;font-size:14px;font-weight:500}
+.navl a{text-decoration:none;opacity:.7}
+.navl a:hover{opacity:1}
+@media(max-width:760px){.navl{display:none}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;text-decoration:none;font:italic 800 15px "Inter Tight",sans-serif;letter-spacing:.01em;padding:10px 24px;border-radius:0;min-height:44px;white-space:nowrap;clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+.pill:hover{background:#fff;color:#060608}
+.pill.alt{background:#1d1d24;color:var(--ink)}
+.pill.alt:hover{background:#fff;color:#060608}
+.hero{padding-block:clamp(32px,5vw,64px) clamp(40px,6vw,80px)}
+.hero .in{display:grid;gap:28px;align-items:center}
+@media(min-width:940px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.chip{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.chip b{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px var(--grn)}
+.hero h1{font-size:clamp(44px,6vw,80px);margin-top:22px}
+.hero .logo{display:block;width:min(340px,80%);height:auto;margin-bottom:22px}
+.hero p{font-size:19px;color:var(--mut);max-width:36ch;margin:18px 0 26px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:28px;max-width:460px}
+.specs div{border-top:3px solid var(--acc);padding-top:8px;font-size:13px;color:var(--mut);line-height:1.3}
+.specs b{display:block;font:italic 900 26px "Inter Tight",sans-serif;color:var(--ink);letter-spacing:-.03em}
+.stage{background:radial-gradient(70% 60% at 50% 42%,#4a0709 0%,#16070a 55%,var(--stage) 100%);border:1px solid #2a1013;border-radius:28px;padding:clamp(18px,4vw,48px);position:relative}
+.stage svg{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+.stage .tabs{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.stage .tabs button{font:italic 800 13.5px "Inter Tight",sans-serif;border:0;border-radius:0;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);padding:8px 18px;background:#1d1d24;color:var(--ink);cursor:pointer;min-height:36px}
+.stage .tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+.stage .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:10px}
+.stage .ctl button{font:600 13px Inter,sans-serif;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;background:transparent;color:var(--ink);cursor:pointer;min-height:36px}
+.stage .ctl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.stage .ctl label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.stage .ctl input{width:130px;accent-color:#ff1a1a}
+.stage .ctl output{font:600 13px "JetBrains Mono",monospace;min-width:7ch}
+.dhint{font-size:13.5px;color:var(--mut);text-align:center;margin:12px auto 0;max-width:52ch;line-height:1.5}
+#scr{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#boot{cursor:pointer}
+#boot:hover rect{fill:#f2f2f2}
+.sec{padding-block:clamp(56px,8vw,104px)}
+.sec h2{font-size:clamp(36px,5vw,64px);max-width:16ch}
+.lead{color:var(--mut);font-size:18px;max-width:60ch;margin:14px 0 0}
+.bento{display:grid;gap:12px;margin-top:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.s2{grid-column:span 2}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:0;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);padding:24px;display:flex;flex-direction:column;gap:8px}
+.tile h3{font-size:24px}
+.tile p{margin:0;color:var(--mut);font-size:15px}
+.tile .big{font:italic 900 clamp(48px,6vw,72px)/1 "Inter Tight",sans-serif;letter-spacing:-.05em}
+.tile.dark{background:linear-gradient(135deg,#1a0508,#0b0b0f 70%);border-color:#3a1014;color:#f2f1ec}
+.tile.dark .big{color:var(--acc)}
+.tile.dark p{color:#b4b2a8}
+.tile.yel{background:var(--acc);border-color:var(--acc);color:#fff}
+.tile.yel p{color:#ffe1e1}
+.guide{border-top:1px solid var(--line)}
+.gwrap{display:grid;gap:40px;margin-top:40px}
+@media(min-width:1000px){.gwrap{grid-template-columns:240px minmax(0,1fr)}}
+.toc{display:none}
+@media(min-width:1000px){.toc{display:block;position:sticky;top:90px;align-self:start}}
+.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.toc a{display:block;padding:7px 0 7px 16px;margin-left:-2px;border-left:2px solid transparent;text-decoration:none;font-size:14px;color:var(--mut)}
+.toc a.on{border-color:var(--acc);color:var(--ink);font-weight:600}
+.toc h4{font-size:13px;color:var(--mut);margin:0 0 10px;letter-spacing:0;font-family:Inter,sans-serif;font-weight:600}
+.step{padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.step:last-child{border-bottom:0}
+.sh{display:flex;gap:16px;align-items:baseline}
+.num{font:italic 900 16px "Inter Tight",sans-serif;background:var(--acc);color:#fff;border-radius:0;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);min-width:40px !important;min-width:34px;height:34px;display:inline-grid;place-items:center;flex:none;transform:translateY(-4px)}
+.step h3{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+.step>p{color:var(--mut);max-width:66ch}
+.cols{display:grid;gap:24px;margin-top:22px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.ill{background:var(--panel);border-radius:22px;padding:clamp(12px,2.4vw,24px)}
+.ill svg{width:100%;height:auto;display:block}
+.ill svg text{font-family:Inter,sans-serif;font-size:17px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.ill svg text.m{fill:var(--mut);font-size:15px}
+.ill svg text.c{text-anchor:middle}
+.ill figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+figure{margin:0}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:d}
+.do li{counter-increment:d;position:relative;padding-left:38px;font-size:15.5px}
+.do li::before{content:counter(d);position:absolute;left:0;top:1px;font:italic 900 13px "Inter Tight",sans-serif;width:28px;height:24px;background:#1d1d24;color:var(--ink);clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);display:grid;place-items:center}
+.warn{background:color-mix(in srgb,var(--red) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--red) 35%,var(--bg));border-radius:14px;padding:14px 16px;font-size:15px;margin-top:16px}
+.warn b{color:var(--red)}
+.tip{background:color-mix(in srgb,var(--yel) 10%,var(--bg));border-left:3px solid var(--yel);border-radius:14px;padding:14px 16px;font-size:15px;margin-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:22px;height:5px;border-radius:3px;display:inline-block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600}
+code{font:500 13.5px "JetBrains Mono",ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:6px;white-space:nowrap}
+pre{background:var(--code);color:#e7e5dc;border-radius:16px;padding:18px 20px;font:400 13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:16px 0 0}
+pre .k{color:#f2c230}pre .g{color:#7fd69c}pre .d{color:#8a887f}
+.term{position:relative}
+.term::before{content:"";display:block;height:10px;width:46px;margin-bottom:12px;background:radial-gradient(circle,#ff5f57 4px,transparent 5px) 0 0/16px 10px repeat-x}
+.check{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.check li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.check input{width:18px;height:18px;accent-color:#ff1a1a;margin-top:3px;flex:none}
+.status{background:linear-gradient(180deg,#0b0b0f,#14060a);color:#f2f1ec;border-top:1px solid #2a1013}
+.status .lead{color:#b4b2a8}
+.status ul{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.status li{border:1px solid #2f2e2a;border-radius:20px;padding:20px}
+.status li b{display:block;font:700 20px "Inter Tight",sans-serif;margin-bottom:6px}
+.routes{display:grid;gap:12px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.route{border:1px solid var(--line);border-radius:0;background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:10px}
+.route.rec{border:2px solid var(--acc);background:linear-gradient(135deg,#2a0609,var(--panel) 65%)}
+.route h3{font-size:28px}
+.route p{margin:0;color:var(--mut);font-size:15px}
+.route .tag{align-self:flex-start;font:italic 800 12.5px "Inter Tight",sans-serif;border-radius:0;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);padding:4px 10px;background:var(--panel)}
+.route.rec .tag{background:var(--acc);color:#fff}
+.route .tag.ok{background:color-mix(in srgb,var(--grn) 18%,var(--bg))}
+.route dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:6px 0 6px;font-size:14px}
+.route dt{color:var(--mut)}
+.route dd{margin:0;font-weight:600}
+.route .pill{align-self:flex-start;margin-top:auto}
+.watch{padding-block:clamp(40px,6vw,80px) clamp(56px,8vw,104px)}
+.vids{display:grid;gap:16px;margin-top:36px;align-items:start}
+@media(min-width:900px){.vids{grid-template-columns:minmax(0,9fr) minmax(0,4fr)}}
+.vid{margin:0;background:#000;border:1px solid var(--line);position:relative}
+.vid video{display:block;width:100%;height:auto;background:#000}
+.vid figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);padding:12px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.vid figcaption b{font:italic 800 15px "Inter Tight",sans-serif;color:var(--ink)}
+.vid.tall{max-width:380px;justify-self:center;width:100%}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--mut)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+[hidden]{display:none!important}
+.inst{display:grid;gap:20px;margin-top:36px}
+@media(min-width:940px){.inst{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.isteps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:i}
+.isteps li{counter-increment:i;background:var(--panel);border:1px solid var(--line);padding:18px 20px 18px 74px;position:relative;font-size:15.5px;color:var(--mut)}
+.isteps li::before{content:counter(i);position:absolute;left:18px;top:18px;width:40px;height:34px;display:grid;place-items:center;background:var(--acc);color:#fff;font:italic 900 18px "Inter Tight",sans-serif;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.isteps b{display:block;color:var(--ink);font:italic 900 21px "Inter Tight",sans-serif;letter-spacing:-.02em;margin-bottom:4px}
+.isteps strong{color:var(--ink)}
+.ibox{background:radial-gradient(90% 70% at 50% 0%,#3d0608,#120709 60%,var(--panel));border:1px solid #3a1014;padding:28px;text-align:center;position:sticky;top:90px}
+.ibox .ilogo{width:96px;height:auto;margin:0 auto 6px;display:block}
+.ibox h3{font:italic 900 30px "Inter Tight",sans-serif}
+.ibox .ver{color:var(--mut);font-size:14px;margin:6px 0 20px}
+.pill.big{font-size:19px;padding:16px 40px;min-height:58px;border:0;cursor:pointer}
+esp-web-install-button{display:block}
+esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
+.inote{display:block;font-size:14.5px;color:#ffd0d0;background:#2a0b0e;border:1px solid #4a1418;padding:12px 14px;margin-top:6px;text-align:left}
+.inotes{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid #3a1014;display:grid;gap:10px;text-align:left;font-size:14px;color:var(--mut)}
+.inotes b{color:var(--ink)}
+.faq{display:grid;gap:8px;margin-top:32px;max-width:860px}
+.faq details{background:var(--panel);border:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 52px 16px 20px;font:italic 800 18px "Inter Tight",sans-serif;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:12px;font:900 24px "Inter Tight",sans-serif;color:var(--acc)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--mut);max-width:70ch}
+.cwrap{display:grid;gap:28px}
+@media(min-width:940px){.cwrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.cform{background:var(--panel);border:1px solid var(--line);padding:24px;display:grid;gap:8px}
+.cform label{font-weight:600;font-size:14px;margin-top:8px}
+.cform .opt{color:var(--mut);font-weight:400}
+.cform input,.cform select,.cform textarea{font:16px Inter,sans-serif;color:var(--ink);background:#08080b;border:1px solid #2e2e38;padding:11px 12px;width:100%;border-radius:0}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.cform .two{display:grid;gap:8px 14px}
+.cform .two>div{display:grid;gap:8px}
+@media(min-width:560px){.cform .two{grid-template-columns:1fr 1fr}}
+.cform button{justify-self:start;margin-top:14px;border:0;cursor:pointer}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fnote{font-size:13px;color:var(--mut);margin:4px 0 0}
+.cstatus{margin:0;font-size:15px;min-height:1.4em}
+.cstatus.ok{color:#62d394}.cstatus.err{color:#ff8a8a}
+#tinker{border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+
+<nav class="top"><div class="in"><div class="bar">
+  <a class="brand" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024.0 1024.0" width="26" height="26" aria-hidden="true">
+
+<rect width="1024.0" height="1024.0" rx="204.8" fill="#000000"/>
+<path d="M346.29 451.47 L342.13 443.17 L338.40 434.67 L335.08 426.00 L332.20 417.18 L329.76 408.23 L327.76 399.17 L326.22 390.02 L325.13 380.80 L384.93 375.22 L385.67 381.48 L386.72 387.71 L388.08 393.87 L389.74 399.96 L391.70 405.96 L393.95 411.85 L396.49 417.63 L399.31 423.27Z" fill="#ffffff"/>
+<path d="M324.37 367.72 L324.38 358.44 L324.85 349.17 L325.78 339.94 L327.17 330.76 L329.00 321.67 L331.29 312.67 L334.02 303.80 L337.18 295.08 L393.12 316.93 L390.97 322.86 L389.12 328.89 L387.56 335.01 L386.31 341.19 L385.37 347.43 L384.74 353.71 L384.42 360.01 L384.41 366.32Z" fill="#ffffff"/>
+<path d="M342.37 283.05 L346.54 274.76 L351.12 266.69 L356.10 258.86 L361.45 251.28 L367.18 243.97 L373.26 236.96 L379.67 230.26 L386.42 223.88 L426.60 268.51 L422.02 272.85 L417.65 277.41 L413.52 282.18 L409.63 287.14 L405.99 292.30 L402.60 297.62 L399.49 303.11 L396.65 308.75Z" fill="#ffffff"/>
+<path d="M396.45 215.46 L403.90 209.93 L411.62 204.77 L419.58 200.00 L427.77 195.63 L436.16 191.68 L444.74 188.14 L453.48 185.03 L462.37 182.35 L478.25 240.27 L472.21 242.09 L466.26 244.21 L460.43 246.61 L454.72 249.31 L449.15 252.28 L443.74 255.52 L438.49 259.02 L433.43 262.79Z" fill="#ffffff"/>
+<path d="M475.12 179.33 L484.26 177.73 L493.47 176.59 L502.72 175.90 L512.00 175.67 L521.28 175.90 L530.53 176.59 L539.74 177.73 L548.88 179.33 L537.08 238.22 L530.86 237.13 L524.60 236.35 L518.31 235.89 L512.00 235.73 L505.69 235.89 L499.40 236.35 L493.14 237.13 L486.92 238.22Z" fill="#ffffff"/>
+<path d="M561.63 182.35 L570.52 185.03 L579.26 188.14 L587.84 191.68 L596.23 195.63 L604.42 200.00 L612.38 204.77 L620.10 209.93 L627.55 215.46 L590.57 262.79 L585.51 259.02 L580.26 255.52 L574.85 252.28 L569.28 249.31 L563.57 246.61 L557.74 244.21 L551.79 242.09 L545.75 240.27Z" fill="#ffffff"/>
+<path d="M637.58 223.88 L644.33 230.26 L650.74 236.96 L656.82 243.97 L662.55 251.28 L667.90 258.86 L672.88 266.69 L677.46 274.76 L681.63 283.05 L627.35 308.75 L624.51 303.11 L621.40 297.62 L618.01 292.30 L614.37 287.14 L610.48 282.18 L606.35 277.41 L601.98 272.85 L597.40 268.51Z" fill="#ff1a1a"/>
+<path d="M686.82 295.08 L689.98 303.80 L692.71 312.67 L695.00 321.67 L696.83 330.76 L698.22 339.94 L699.15 349.17 L699.62 358.44 L699.63 367.72 L639.59 366.32 L639.58 360.01 L639.26 353.71 L638.63 347.43 L637.69 341.19 L636.44 335.01 L634.88 328.89 L633.03 322.86 L630.88 316.93Z" fill="#ff1a1a"/>
+<path d="M698.87 380.80 L697.78 390.02 L696.24 399.17 L694.24 408.23 L691.80 417.18 L688.92 426.00 L685.60 434.67 L681.87 443.17 L677.71 451.47 L624.69 423.27 L627.51 417.63 L630.05 411.85 L632.30 405.96 L634.26 399.96 L635.92 393.87 L637.28 387.71 L638.33 381.48 L639.07 375.22Z" fill="#ff1a1a"/>
+<path d="M704.47 400.07 L509.21 377.96 L475.50 356.39 L514.79 348.75Z" fill="#ff1a1a"/>
+<path d="M545.03 363.35 L544.40 369.80 L542.52 376.00 L539.47 381.71 L535.36 386.71 L530.35 390.82 L524.64 393.87 L518.44 395.75 L512.00 396.39 L505.56 395.75 L499.36 393.87 L493.65 390.82 L488.64 386.71 L484.53 381.71 L481.48 376.00 L479.60 369.80 L478.97 363.35 L479.60 356.91 L481.48 350.71 L484.53 345.00 L488.64 340.00 L493.65 335.89 L499.36 332.84 L505.56 330.96 L512.00 330.32 L518.44 330.96 L524.64 332.84 L530.35 335.89 L535.36 340.00 L539.47 345.00 L542.52 350.71 L544.40 356.91Z" fill="#ff1a1a"/>
+<path d="M539.25 363.35 L538.73 368.67 L537.18 373.78 L534.66 378.50 L531.27 382.62 L527.14 386.01 L522.43 388.53 L517.32 390.08 L512.00 390.61 L506.68 390.08 L501.57 388.53 L496.86 386.01 L492.73 382.62 L489.34 378.50 L486.82 373.78 L485.27 368.67 L484.75 363.35 L485.27 358.04 L486.82 352.93 L489.34 348.21 L492.73 344.09 L496.86 340.70 L501.57 338.18 L506.68 336.63 L512.00 336.10 L517.32 336.63 L522.43 338.18 L527.14 340.70 L531.27 344.09 L534.66 348.21 L537.18 352.93 L538.73 358.04Z" fill="#242455"/>
+<path d="M520.26 363.35 L520.10 364.97 L519.63 366.52 L518.87 367.94 L517.84 369.19 L516.59 370.22 L515.16 370.98 L513.61 371.45 L512.00 371.61 L510.39 371.45 L508.84 370.98 L507.41 370.22 L506.16 369.19 L505.13 367.94 L504.37 366.52 L503.90 364.97 L503.74 363.35 L503.90 361.74 L504.37 360.19 L505.13 358.77 L506.16 357.52 L507.41 356.49 L508.84 355.73 L510.39 355.26 L512.00 355.10 L513.61 355.26 L515.16 355.73 L516.59 356.49 L517.84 357.52 L518.87 358.77 L519.63 360.19 L520.10 361.74Z" fill="#ffffff"/>
+<path d="M134.19 561.55 L299.35 561.55 L289.03 602.84 L123.87 602.84Z" fill="#ffffff"/>
+<path d="M185.81 602.84 L227.10 602.84 L175.48 809.29 L134.19 809.29Z" fill="#ffffff"/>
+<path d="M381.94 561.55 L464.52 561.55 L454.19 602.84 L371.61 602.84Z" fill="#ffffff"/>
+<path d="M330.32 602.84 L371.61 602.84 L330.32 768.00 L289.03 768.00Z" fill="#ffffff"/>
+<path d="M454.19 602.84 L495.48 602.84 L454.19 768.00 L412.90 768.00Z" fill="#ffffff"/>
+<path d="M330.32 768.00 L412.90 768.00 L402.58 809.29 L320.00 809.29Z" fill="#ffffff"/>
+<path d="M547.10 561.55 L588.39 561.55 L526.45 809.29 L485.16 809.29Z" fill="#ffffff"/>
+<path d="M588.39 561.55 L670.97 561.55 L660.65 602.84 L578.06 602.84Z" fill="#ffffff"/>
+<path d="M660.65 602.84 L701.94 602.84 L686.45 664.77 L645.16 664.77Z" fill="#ffffff"/>
+<path d="M562.58 664.77 L645.16 664.77 L634.84 706.06 L552.26 706.06Z" fill="#ffffff"/>
+<path d="M634.84 706.06 L676.13 706.06 L650.32 809.29 L609.03 809.29Z" fill="#ffffff"/>
+<path d="M794.84 561.55 L877.42 561.55 L867.10 602.84 L784.52 602.84Z" fill="#ff1a1a"/>
+<path d="M743.23 602.84 L784.52 602.84 L743.23 768.00 L701.94 768.00Z" fill="#ff1a1a"/>
+<path d="M867.10 602.84 L908.39 602.84 L867.10 768.00 L825.81 768.00Z" fill="#ff1a1a"/>
+<path d="M743.23 768.00 L900.13 768.00 L889.81 809.29 L732.90 809.29Z" fill="#ff1a1a"/>
+<path d="M84.65 842.32 L964.13 842.32 L951.74 859.66 L72.26 859.66Z" fill="#ff1a1a"/>
+</svg>TORQ</a>
+  <div class="navl"><a href="#install">Install</a><a href="#watch">Video</a><a href="#features">Features</a><a href="#routes">Scooters</a><a href="#help">Help</a><a href="#contact">Contact</a></div>
+  <a class="pill" href="#install">Install free</a>
+</div></div></nav>
+
+<header class="hero"><div class="in">
+  <div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344.0 408.0" class="logo" role="img" aria-label="TORQ">
+
+<path d="M47.46 293.36 L43.44 285.32 L39.82 277.09 L36.61 268.69 L33.82 260.15 L31.46 251.47 L29.52 242.69 L28.03 233.83 L26.97 224.90 L84.90 219.49 L85.62 225.56 L86.64 231.59 L87.95 237.56 L89.56 243.46 L91.46 249.27 L93.64 254.98 L96.10 260.58 L98.84 266.04Z" fill="#ffffff"/>
+<path d="M26.23 212.23 L26.24 203.24 L26.70 194.26 L27.60 185.32 L28.94 176.43 L30.72 167.62 L32.94 158.90 L35.58 150.31 L38.64 141.86 L92.84 163.02 L90.75 168.77 L88.96 174.61 L87.45 180.54 L86.24 186.53 L85.33 192.58 L84.72 198.66 L84.41 204.76 L84.40 210.88Z" fill="#ffffff"/>
+<path d="M43.67 130.20 L47.71 122.17 L52.15 114.36 L56.97 106.77 L62.16 99.43 L67.70 92.35 L73.59 85.56 L79.81 79.06 L86.34 72.88 L125.27 116.12 L120.83 120.32 L116.60 124.74 L112.60 129.36 L108.83 134.17 L105.30 139.16 L102.02 144.32 L99.00 149.64 L96.25 155.10Z" fill="#ffffff"/>
+<path d="M96.06 64.73 L103.28 59.37 L110.76 54.37 L118.47 49.75 L126.40 45.52 L134.53 41.69 L142.84 38.26 L151.31 35.24 L159.92 32.65 L175.31 88.76 L169.45 90.53 L163.69 92.58 L158.04 94.91 L152.51 97.51 L147.12 100.39 L141.87 103.53 L136.79 106.93 L131.88 110.57Z" fill="#ffffff"/>
+<path d="M172.27 29.73 L181.13 28.18 L190.05 27.07 L199.01 26.40 L208.00 26.18 L216.99 26.40 L225.95 27.07 L234.87 28.18 L243.73 29.73 L232.30 86.77 L226.27 85.72 L220.21 84.97 L214.11 84.51 L208.00 84.36 L201.89 84.51 L195.79 84.97 L189.73 85.72 L183.70 86.77Z" fill="#ffffff"/>
+<path d="M256.08 32.65 L264.69 35.24 L273.16 38.26 L281.47 41.69 L289.60 45.52 L297.53 49.75 L305.24 54.37 L312.72 59.37 L319.94 64.73 L284.12 110.57 L279.21 106.93 L274.13 103.53 L268.88 100.39 L263.49 97.51 L257.96 94.91 L252.31 92.58 L246.55 90.53 L240.69 88.76Z" fill="#ffffff"/>
+<path d="M329.66 72.88 L336.19 79.06 L342.41 85.56 L348.30 92.35 L353.84 99.43 L359.03 106.77 L363.85 114.36 L368.29 122.17 L372.33 130.20 L319.75 155.10 L317.00 149.64 L313.98 144.32 L310.70 139.16 L307.17 134.17 L303.40 129.36 L299.40 124.74 L295.17 120.32 L290.73 116.12Z" fill="#ff1a1a"/>
+<path d="M377.36 141.86 L380.42 150.31 L383.06 158.90 L385.28 167.62 L387.06 176.43 L388.40 185.32 L389.30 194.26 L389.76 203.24 L389.77 212.23 L331.60 210.88 L331.59 204.76 L331.28 198.66 L330.67 192.58 L329.76 186.53 L328.55 180.54 L327.04 174.61 L325.25 168.77 L323.16 163.02Z" fill="#ff1a1a"/>
+<path d="M389.03 224.90 L387.97 233.83 L386.48 242.69 L384.54 251.47 L382.18 260.15 L379.39 268.69 L376.18 277.09 L372.56 285.32 L368.54 293.36 L317.16 266.04 L319.90 260.58 L322.36 254.98 L324.54 249.27 L326.44 243.46 L328.05 237.56 L329.36 231.59 L330.38 225.56 L331.10 219.49Z" fill="#ff1a1a"/>
+<path d="M394.46 243.57 L205.30 222.14 L172.64 201.25 L210.70 193.86Z" fill="#ff1a1a"/>
+<path d="M240.00 208.00 L239.39 214.24 L237.56 220.25 L234.61 225.78 L230.63 230.63 L225.78 234.61 L220.25 237.56 L214.24 239.39 L208.00 240.00 L201.76 239.39 L195.75 237.56 L190.22 234.61 L185.37 230.63 L181.39 225.78 L178.44 220.25 L176.61 214.24 L176.00 208.00 L176.61 201.76 L178.44 195.75 L181.39 190.22 L185.37 185.37 L190.22 181.39 L195.75 178.44 L201.76 176.61 L208.00 176.00 L214.24 176.61 L220.25 178.44 L225.78 181.39 L230.63 185.37 L234.61 190.22 L237.56 195.75 L239.39 201.76Z" fill="#ff1a1a"/>
+<path d="M234.40 208.00 L233.89 213.15 L232.39 218.10 L229.95 222.67 L226.67 226.67 L222.67 229.95 L218.10 232.39 L213.15 233.89 L208.00 234.40 L202.85 233.89 L197.90 232.39 L193.33 229.95 L189.33 226.67 L186.05 222.67 L183.61 218.10 L182.11 213.15 L181.60 208.00 L182.11 202.85 L183.61 197.90 L186.05 193.33 L189.33 189.33 L193.33 186.05 L197.90 183.61 L202.85 182.11 L208.00 181.60 L213.15 182.11 L218.10 183.61 L222.67 186.05 L226.67 189.33 L229.95 193.33 L232.39 197.90 L233.89 202.85Z" fill="#242455"/>
+<path d="M216.00 208.00 L215.85 209.56 L215.39 211.06 L214.65 212.44 L213.66 213.66 L212.44 214.65 L211.06 215.39 L209.56 215.85 L208.00 216.00 L206.44 215.85 L204.94 215.39 L203.56 214.65 L202.34 213.66 L201.35 212.44 L200.61 211.06 L200.15 209.56 L200.00 208.00 L200.15 206.44 L200.61 204.94 L201.35 203.56 L202.34 202.34 L203.56 201.35 L204.94 200.61 L206.44 200.15 L208.00 200.00 L209.56 200.15 L211.06 200.61 L212.44 201.35 L213.66 202.34 L214.65 203.56 L215.39 204.94 L215.85 206.44Z" fill="#ffffff"/>
+<path d="M520.00 96.00 L680.00 96.00 L670.00 136.00 L510.00 136.00Z" fill="#ffffff"/>
+<path d="M570.00 136.00 L610.00 136.00 L560.00 336.00 L520.00 336.00Z" fill="#ffffff"/>
+<path d="M760.00 96.00 L840.00 96.00 L830.00 136.00 L750.00 136.00Z" fill="#ffffff"/>
+<path d="M710.00 136.00 L750.00 136.00 L710.00 296.00 L670.00 296.00Z" fill="#ffffff"/>
+<path d="M830.00 136.00 L870.00 136.00 L830.00 296.00 L790.00 296.00Z" fill="#ffffff"/>
+<path d="M710.00 296.00 L790.00 296.00 L780.00 336.00 L700.00 336.00Z" fill="#ffffff"/>
+<path d="M920.00 96.00 L960.00 96.00 L900.00 336.00 L860.00 336.00Z" fill="#ffffff"/>
+<path d="M960.00 96.00 L1040.00 96.00 L1030.00 136.00 L950.00 136.00Z" fill="#ffffff"/>
+<path d="M1030.00 136.00 L1070.00 136.00 L1055.00 196.00 L1015.00 196.00Z" fill="#ffffff"/>
+<path d="M935.00 196.00 L1015.00 196.00 L1005.00 236.00 L925.00 236.00Z" fill="#ffffff"/>
+<path d="M1005.00 236.00 L1045.00 236.00 L1020.00 336.00 L980.00 336.00Z" fill="#ffffff"/>
+<path d="M1160.00 96.00 L1240.00 96.00 L1230.00 136.00 L1150.00 136.00Z" fill="#ff1a1a"/>
+<path d="M1110.00 136.00 L1150.00 136.00 L1110.00 296.00 L1070.00 296.00Z" fill="#ff1a1a"/>
+<path d="M1230.00 136.00 L1270.00 136.00 L1230.00 296.00 L1190.00 296.00Z" fill="#ff1a1a"/>
+<path d="M1110.00 296.00 L1262.00 296.00 L1252.00 336.00 L1100.00 336.00Z" fill="#ff1a1a"/>
+<path d="M472.00 364.00 L1324.00 364.00 L1312.00 380.80 L460.00 380.80Z" fill="#ff1a1a"/>
+</svg>
+    <span class="chip"><b></b>Free · Beta · Only listens to your scooter</span>
+    <h1>A racing dash for your Kukirin G2</h1>
+    <p>TORQ turns a 150 kr touch screen into a bright, racing-style speedometer. Speed, battery, motor power, headlight and ride stats come from your G2 over Bluetooth. No wires into the scooter, nothing changed on it.</p>
+    <div class="row"><a class="pill" href="#install">Install free</a><a class="pill alt" href="#watch">Watch it ride</a></div>
+    <div class="specs"><div><b>Free</b>firmware, updates included</div><div><b>~150 kr</b>for the screen</div><div><b>2 min</b>install from this page</div></div>
+  </div>
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 420 300" role="img" aria-label="The Cheap Yellow Display running TORQ">
+      <rect x="6" y="10" width="408" height="284" rx="16" fill="#c99a12"/>
+      <rect x="6" y="6" width="408" height="282" rx="16" fill="#f2c230"/>
+      <g fill="#d9a91c"><circle cx="24" cy="24" r="8"/><circle cx="396" cy="24" r="8"/><circle cx="24" cy="270" r="8"/><circle cx="396" cy="270" r="8"/></g>
+      <g fill="#cfcabb"><circle cx="24" cy="24" r="4"/><circle cx="396" cy="24" r="4"/><circle cx="24" cy="270" r="4"/><circle cx="396" cy="270" r="4"/></g>
+      <rect x="40" y="20" width="340" height="256" rx="8" fill="#1d1d1d"/>
+      <svg id="scr" x="50" y="28" width="320" height="240" viewBox="0 0 320 240"></svg>
+      <path d="M50 28h320v70L50 160Z" fill="#fff" opacity=".035" pointer-events="none"/>
+      <g id="boot" role="button" tabindex="0" aria-label="BOOT button: tap for next page, hold 2 seconds to reset the trip"><rect x="384" y="112" width="28" height="52" rx="5" fill="#d4d4d4"/><rect x="390" y="122" width="16" height="32" rx="3" fill="#a9a9a9"/><text x="398" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#5a4600" font-family="Inter">BOOT</text></g>
+    </svg>
+    <div class="tabs"><button type="button" data-p="0" aria-pressed="true">Speed</button><button type="button" data-p="1" aria-pressed="false">Stats</button><button type="button" data-p="2" aria-pressed="false">Settings</button></div>
+    <div class="ctl">
+      <button type="button" id="dauto" aria-pressed="true">Auto ride</button>
+      <label for="dthr">Throttle <input type="range" id="dthr" min="0" max="60" step="1" value="18"><output id="dthrv">18 km/h</output></label>
+      <button type="button" id="dlight" aria-pressed="true">Headlight</button>
+    </div>
+    <p class="dhint">Try it: tap the screen to switch pages, hold it for 1 second to open Settings, then tap a row to change it. The BOOT button works too: tap for the next page, hold 2 seconds to reset the trip.</p>
+  </div>
+</div></header>
+
+
+
+
+
+
+
+<section class="watch" id="watch"><div class="in">
+  <h2 style="font-size:clamp(36px,5vw,64px);max-width:16ch">See it ride</h2>
+  <p class="lead">Every frame on the screen comes from the firmware's own drawing code: the power-on intro, the needle sweep, a ride past the warning speed, all three styles, ride stats and the touch settings.</p>
+  <div class="vids">
+    <figure class="vid"><video controls preload="metadata" playsinline poster="videos/demo_poster.jpg" src="videos/torq_demo.mp4"></video><figcaption><b>Full demo</b><span>37 s · with sound</span></figcaption></figure>
+    <figure class="vid tall"><video controls muted loop autoplay preload="metadata" playsinline poster="videos/tiktok_poster.jpg" src="videos/torq_tiktok.mp4"></video><figcaption><b>Vertical cut</b><span>for TikTok, Reels, Shorts</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec" id="install"><div class="in">
+  <h2>Install in two minutes</h2>
+  <p class="lead">Free, straight from this page, nothing to download. Use Chrome or Edge on a computer (Windows, Mac, Linux or ChromeOS).</p>
+  <div class="inst">
+    <ol class="isteps">
+      <li><b>Get the screen</b>Search for <strong>ESP32-2432S028R</strong> ("Cheap Yellow Display", 2.8"), about 150 kr on AliExpress. Pick the version with <strong>one micro-USB port</strong>: boards with two USB ports use a different screen chip and aren't supported yet.</li>
+      <li><b>Plug it in</b>Connect it to your computer with a USB cable that carries data. Many phone-charging cables don't.</li>
+      <li><b>Click Install</b>Choose the port called <em>USB Serial</em>, <em>CH340</em> or <em>wchusbserial</em>, then Install. It takes about a minute. The screen restarts with the TORQ intro.</li>
+      <li><b>Ride</b>Power the screen from a small USB power bank on the handlebar. Close the Kukirin app, switch the scooter on, and wait for <strong>LIVE</strong> in the top corner.</li>
+    </ol>
+    <div class="ibox">
+      <svg class="ilogo" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></svg>
+      <h3>TORQ firmware</h3>
+      <p class="ver">Version 0.9.0-beta · for ESP32-2432S028R · 1.3 MB</p>
+      <esp-web-install-button manifest="firmware/manifest.json">
+        <button slot="activate" type="button" class="pill big">Install TORQ</button>
+        <span slot="unsupported" class="inote">Your browser can't install firmware. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer. Phones, Safari and Firefox can't do it.</span>
+        <span slot="not-allowed" class="inote">Installing needs a secure (https) page.</span>
+      </esp-web-install-button>
+      <p class="inote" id="nowebserial" hidden>Your browser can't install firmware here. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
+      <ul class="inotes">
+        <li><b>Updating?</b> Use the same button. When it asks to erase the device, choose <em>No</em> to keep your odometer and settings.</li>
+        <li><b>Port not listed?</b> Try another cable, or install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" rel="noopener">CH340 driver</a> (Windows) and reload the page.</li>
+        <li><b>Stuck on "Connecting"?</b> Hold the <b>BOOT</b> button on the back of the screen while you click Install.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+<section class="sec" id="features" style="padding-top:0"><div class="in">
+  <h2>Everything at a glance</h2>
+  <p class="lead">Three pages: speed, ride stats and settings. Use the touch screen or the BOOT button. The demo at the top runs the same layouts as the real screen, so try your settings there first.</p>
+  <div class="bento">
+    <div class="tile dark s2"><span class="big">24<small style="font-size:.4em"> km/h</small></span><h3>Your speedometer</h3><p>Big digits with a segmented bar, a needle gauge or an arc gauge. Pick the gauge range, the colour, km/h or mph, and a warning speed: above it the gauge changes colour and the screen edge flashes (25 km/h by default, the Norwegian limit).</p></div>
+    <div class="tile yel"><h3>Battery</h3><p>Voltage straight from the scooter, as percent of the 48 V, 13-cell pack. Smoothed so it doesn't jump under load.</p></div>
+    <div class="tile"><h3>Odometer</h3><p>Saved in flash, so it survives power-off.</p></div>
+    <div class="tile"><h3>Trip</h3><p>Hold BOOT for 2 seconds to reset.</p></div>
+    <div class="tile"><h3>Ride stats</h3><p>Max speed, moving average and ride time.</p></div>
+    <div class="tile"><h3>Power and light</h3><p>A power bar from the motor load the scooter reports, and a lamp icon while the headlight is on.</p></div>
+    <div class="tile s2"><h3>TORQ intro</h3><p>A logo animation and needle sweep every time the scooter powers on. Tap to skip it.</p></div>
+    <div class="tile s2"><h3>Settings on the screen</h3><p>Hold the touch screen for a second. Every choice is saved, so it's still there next ride.</p></div>
+    <div class="tile s2"><h3>Wireless, and safe</h3><p>Connects to the G2 over Bluetooth the same way the Kukirin app does, and only listens. It can't change your scooter's settings or speed limit.</p></div>
+  </div>
+</div></section>
+<section class="sec" id="routes" style="padding-top:0"><div class="in">
+  <h2>Does it fit my scooter?</h2>
+  <p class="lead">The G2 family uses different electronics depending on model and year. The easiest test: if your scooter connects to the Kukirin Manager app, TORQ works out of the box.</p>
+  <div class="routes">
+    <article class="route rec"><span class="tag">Works out of the box</span><h3>Kukirin G2 with the app</h3><p>The regular G2 that pairs with Kukirin Manager. TORQ connects over Bluetooth like the app does. Nothing to wire or open up.</p><dl><dt>You need</dt><dd>The screen and a USB power bank</dd><dt>Setup</dt><dd>Install from this page</dd></dl><a class="pill" href="#install">Install</a></article>
+    <article class="route"><span class="tag ok">Advanced</span><h3>G2 Master 2025 Version C</h3><p>Controller labelled <code>C-LENZOD52V25A-FM-G2-Master</code>. Works through one data wire, so it needs soldering and a firmware build of your own.</p><dl><dt>You need</dt><dd>Screen, resistors, a 5 V converter</dd><dt>Setup</dt><dd>Wired guide below</dd></dl><a class="pill alt" href="#guide">Wired guide</a></article>
+    <article class="route"><span class="tag">Not yet</span><h3>Other G2 versions</h3><p>G2 Pro, G2 Max, older G2 Master, or a G2 without the app. Support can be added once someone records their scooter's data.</p><dl><dt>You can</dt><dd>Tell us your model</dd></dl><a class="pill alt" href="#contact">Tell us</a></article>
+  </div>
+</div></section>
+<section class="sec" id="help"><div class="in">
+  <h2>Help</h2>
+  <div class="faq">
+    <details><summary>Can TORQ change or damage my scooter?</summary><p>No. On the scooter it only listens: it subscribes to the data the G2 already sends to the Kukirin app and never sends commands. It can't change settings, the speed limit or anything else.</p></details>
+    <details><summary>Which scooters does it work with?</summary><p>The regular Kukirin G2 that connects to the Kukirin Manager app. The G2 Master 2025 Version C works through the wired guide. Other versions aren't supported yet. <a href="#contact">Tell us your model</a>.</p></details>
+    <details><summary>It says SEARCH and never connects.</summary><p>The G2 accepts one Bluetooth connection at a time, so fully close the Kukirin app (swipe it away) and switch the scooter off and on. Keep the screen within a couple of metres while it searches.</p></details>
+    <details><summary>Which browser do I need to install it?</summary><p>Chrome or Edge on a computer. Installing uses Web Serial, which phones, Safari and Firefox don't offer. Once installed, the screen needs no computer.</p></details>
+    <details><summary>How do I power it on the scooter?</summary><p>The easiest way is a small USB power bank with a short cable, strapped to the handlebar. To power it from the scooter's battery you need a 5 V converter; see the wired guide.</p></details>
+    <details><summary>The touch screen reacts in the wrong place.</summary><p>Some boards have their touch panel mounted differently. Everything except changing settings also works with the BOOT button (tap: next page, hold 2 s: reset trip). <a href="#contact">Let us know</a> so we can add your board.</p></details>
+    <details><summary>Does the speed match the stock display?</summary><p>It should: TORQ shows the speed value the scooter itself reports. In a recorded ride that value read 55 when the stock display showed 55 km/h.</p></details>
+    <details><summary>What does beta mean?</summary><p>TORQ is new and is still being tested on real scooters, so expect rough edges, and screens and settings may change. Updates are free and installed with the same button. <a href="#contact">Report anything odd</a>.</p></details>
+    <details><summary>Is this made by Kukirin?</summary><p>No. TORQ is an independent hobby project and isn't made, approved or supported by Kukirin.</p></details>
+  </div>
+</div></section>
+<section class="sec" id="contact"><div class="in">
+  <div class="cwrap">
+    <div>
+      <h2>Contact and requests</h2>
+      <p class="lead">Questions, a scooter that isn't supported yet, problems after installing, or interest in a ready-made screen. Send a message and you'll get an answer by email.</p>
+    </div>
+    <form id="cform" class="cform" data-endpoint="https://formspree.io/f/YOUR_FORM_ID" novalidate>
+      <label for="c-kind">What is it about?</label>
+      <select id="c-kind" name="kind">
+        <option>A question</option>
+        <option>A problem after installing</option>
+        <option>My scooter isn't supported</option>
+        <option>A ready-made screen</option>
+        <option>Feedback or an idea</option>
+      </select>
+      <div class="two">
+        <div><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <label for="c-model">Scooter model <span class="opt">(optional)</span></label>
+      <input id="c-model" name="scooter" placeholder="e.g. Kukirin G2, 2024">
+      <label for="c-msg">Message</label>
+      <textarea id="c-msg" name="message" rows="5" required></textarea>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <button type="submit" class="pill">Send message</button>
+      <p class="fnote">Your details are only used to answer you.</p>
+      <p id="cstatus" class="cstatus" role="status"></p>
+    </form>
+  </div>
+</div></section>
+<section class="sec" id="tinker" style="padding-bottom:0"><div class="in">
+  <h2>For tinkerers</h2>
+  <p class="lead">How TORQ reads the G2, and the wired build for the G2 Master. You don't need any of this for the regular G2.</p>
+</div></section>
+<section class="sec guide" id="bluetooth"><div class="in">
+  <h2>How it talks to the G2</h2>
+  <p class="lead">The cheapest way in for a G2 that pairs with a phone app. The scooter sends its data on Bluetooth service <code>FFF0</code>, characteristic <code>FFF2</code>, about three times a second. The CYD only has to subscribe; it never sends anything.</p>
+  <div class="cols" style="margin-top:28px">
+    <figure class="ill"><svg viewBox="0 0 640 300" aria-label="CYD connecting to the scooter over Bluetooth">
+      <rect x="20" y="70" width="190" height="140" rx="12" fill="#f2c230"/><rect x="34" y="82" width="162" height="116" rx="4" fill="#0b0b0b"/>
+      <text x="48" y="104" style="fill:#2fd36a;stroke:none;font-size:13px;font-weight:600">Connected</text>
+      <text x="115" y="160" class="c" style="fill:#fff;stroke:none;font-size:46px;font-weight:800;font-family:'Inter Tight'">25</text>
+      <text x="48" y="186" style="fill:#8a8a8a;stroke:none;font-family:'JetBrains Mono';font-size:11px">27 22 82 17 36 15 ..</text>
+      <g fill="none" stroke="var(--blu)" stroke-width="4" stroke-linecap="round"><path d="M250 120a40 40 0 0 1 0 40"/><path d="M272 104a64 64 0 0 1 0 72"/><path d="M294 88a88 88 0 0 1 0 104"/></g>
+      <g fill="none" stroke="var(--blu)" stroke-width="4" stroke-linecap="round"><path d="M390 160a40 40 0 0 1 0-40"/><path d="M368 176a64 64 0 0 1 0-72"/><path d="M346 192a88 88 0 0 1 0-104"/></g>
+      <text class="c" x="320" y="236">FFF0</text>
+      <rect x="420" y="96" width="200" height="22" rx="11" fill="#3a3a3a"/><rect x="505" y="118" width="30" height="160" fill="#3a3a3a"/>
+      <rect x="470" y="60" width="90" height="34" rx="6" fill="#1d1d1d"/><text class="c" x="515" y="82" style="fill:#ddd;stroke:none;font-size:13px">G2 display</text>
+      <text class="c" x="520" y="296" class="m">Kukirin G2</text>
+      <rect x="560" y="170" width="54" height="96" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M572 200l30 36M602 200l-30 36" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+      <text class="c" x="587" y="160" style="font-size:14px">app closed</text>
+    </svg><figcaption>One connection at a time: close the phone app so the CYD can connect.</figcaption></figure>
+    <div>
+      <ol class="do">
+        <li>Install TORQ with the button in <a href="#install">Install</a>.</li>
+        <li>Close the phone app completely. The scooter takes one connection at a time.</li>
+        <li>Switch the scooter on. The CYD finds it within a few seconds and the corner shows <b>LIVE</b>.</li>
+        <li>Check the speed against the stock display on a short ride.</li>
+        <li>Not found? Send <code>mode ble</code> over USB serial to list nearby devices, then pick yours with <code>ble aa:bb:cc:dd:ee:ff</code>.</li>
+      </ol>
+      <div class="tip">The CYD only reads and subscribes. It never sends commands, so it can't change settings or unlock anything.</div>
+    </div>
+  </div>
+<pre class="term"><span class="d"># real G2 messages on FFF2 at about 25 km/h (values little-endian)</span>
+<span class="k">27 22 82 17</span> <span class="g">2C 15</span> 53 00 00 00 <span class="g">11 02</span> <span class="g">19 00</span> 74 07 19 00 <span class="g">42</span> 00
+<span class="d">            54.20 V      529 rpm 25 km/h          flags: 0x02 motor on</span>
+<span class="k">F2 B0 11 1C 50</span> 60 00 B4 15 1B 12 00 19 09 02 00 00 42 00 00
+<span class="d"># the second message repeats RPM, motor load and flags</span></pre>
+  <div class="scroll" style="margin-top:18px"><table>
+    <thead><tr><th>Bytes</th><th>Meaning</th><th>How we know</th></tr></thead>
+    <tbody>
+      <tr><td>4–5</td><td>Battery voltage, 0.01 V</td><td>54.3 V at rest, sags to 53.8 V at full throttle</td></tr>
+      <tr><td>6–7</td><td>Motor load</td><td>Drops to 0 the instant the throttle is released</td></tr>
+      <tr><td>10–11</td><td>Wheel RPM</td><td>529 rpm on a 10" wheel is 25 km/h</td></tr>
+      <tr><td>12–13</td><td>Speed, km/h</td><td>55 here showed 55 on the stock display</td></tr>
+      <tr><td>18, bit 0x08</td><td>Headlight on</td><td>Toggles when the light is switched</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);margin-top:18px">For mounting on the scooter the CYD still needs 5 V. The board's <code>+15V</code> line with a tiny 5 V converter (10–20 kr) is the cheapest option, once you've measured that it can supply enough current.</p>
+</div></section>
+<section class="sec guide" id="guide"><div class="in">
+  <h2>Wired build guide</h2>
+  <p class="lead">For the G2 Master Version C, or any G2 where you tap the data wire. Ten steps from parts on the table to a working dash on the handlebar. Take your time on step 2: measuring before connecting is what keeps the ESP32 alive.</p>
+  <div class="tip">On the regular G2 the handlebar junction board (marked <code>06.PCBA.00075</code>) has a <strong>Main Ctrl</strong> plug with <code>TX</code> and <code>RX</code> to the controller, and a red <strong>Displ</strong> plug with <code>DIN</code> and <code>CLK</code> to the screen. Tap the TX and RX pins. The plug also carries <code>+15V</code> and <code>BAT</code>: never connect those to an ESP32 pin.</div>
+  <div class="warn"><b>Before you start.</b> You are working on a 48 V battery that can deliver very high current. Turn the scooter off, never let bare wires touch, and fuse your power tap. Opening the scooter may affect the warranty.</div>
+  <div class="gwrap">
+    <aside class="toc"><h4>Steps</h4><ol id="toc"></ol></aside>
+    <div id="steps">
+
+<article class="step" id="s-parts" data-t="Parts and tools">
+  <div class="sh"><span class="num">1</span><h3>Get the parts and tools</h3></div>
+  <p>Everything here is cheap and easy to find on AliExpress, Kjell or Elfa. Prices are rough guides.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 330" aria-label="Parts laid out on a table">
+      <rect x="20" y="30" width="170" height="125" rx="10" fill="#f2c230"/><rect x="34" y="42" width="142" height="100" rx="4" fill="#111"/><text class="c" x="105" y="185">CYD board</text>
+      <rect x="230" y="55" width="130" height="80" rx="6" fill="#2a6fd6"/><circle cx="330" cy="80" r="11" fill="#f2f2f2"/><path d="M325 80h10" stroke="#555" stroke-width="2.5"/><rect x="242" y="70" width="34" height="34" rx="4" fill="#1b1b1b"/><g fill="#d8b23a"><rect x="236" y="120" width="8" height="10"/><rect x="250" y="120" width="8" height="10"/><rect x="334" y="120" width="8" height="10"/><rect x="348" y="120" width="8" height="10"/></g><text class="c" x="295" y="185">Buck converter</text>
+      <g id="res"><path d="M400 95h24" stroke="#999" stroke-width="3"/><rect x="424" y="84" width="52" height="22" rx="10" fill="#e6c79a"/><rect x="434" y="84" width="5" height="22" fill="#7b3f00"/><rect x="445" y="84" width="5" height="22" fill="#111"/><rect x="456" y="84" width="5" height="22" fill="#f2c230"/><path d="M476 95h24" stroke="#999" stroke-width="3"/></g>
+      <use href="#res" y="34"/><use href="#res" y="-34"/>
+      <text class="c" x="450" y="185">Resistors</text>
+      <rect x="540" y="60" width="80" height="44" rx="10" fill="#1b1b1b"/><rect x="556" y="72" width="48" height="20" rx="3" fill="#e6e6e6"/><path d="M530 82h10M620 82h10" stroke="#c0392b" stroke-width="4"/><text class="c" x="580" y="185">Fuse holder</text>
+      <rect x="20" y="215" width="150" height="90" rx="14" fill="#f39c12"/><rect x="36" y="228" width="118" height="34" rx="4" fill="#cfe3c8"/><text x="95" y="252" class="c" style="font-family:'JetBrains Mono';font-size:18px">53.8</text><circle cx="95" cy="285" r="12" fill="#333"/><text class="c" x="95" y="325" style="display:none"></text>
+      <path d="M170 250c40 0 40 40 80 40" fill="none" stroke="#e5372b" stroke-width="4"/><path d="M170 270c30 0 50 30 70 30" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+      <text x="260" y="262">Multimeter</text>
+      <rect x="400" y="225" width="70" height="60" rx="8" fill="#ddd" stroke="#999"/><rect x="408" y="233" width="54" height="44" rx="4" fill="#bbb" opacity=".5"/><text x="485" y="262">Case</text>
+      <path d="M560 225v70" stroke="#e5372b" stroke-width="5"/><path d="M576 225v70" stroke="#1a1a1a" stroke-width="5"/><path d="M592 225v70" stroke="#ff7a1a" stroke-width="5"/><path d="M608 225v70" stroke="#2f7df6" stroke-width="5"/><text class="c" x="584" y="320">Wires</text>
+    </svg><figcaption>The kit. The CYD usually ships with JST 1.25 mm cables that fit its connectors.</figcaption></figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Part</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>ESP32-2432S028</td><td>"Cheap Yellow Display", 2.8", about 150 kr</td></tr>
+        <tr><td>Buck converter</td><td>Input rated 60 V or more (12–80 V types), output 5 V, 1 A</td></tr>
+        <tr><td>Fuse 1 A</td><td>Inline holder, goes right at the battery tap</td></tr>
+        <tr><td>Resistors</td><td>100k, 4.7k, 2× 10k, 2× 20k (¼ W)</td></tr>
+        <tr><td>Wire</td><td>0.25–0.5 mm², red, black, orange, blue, green</td></tr>
+        <tr><td>Small parts</td><td>Heat-shrink, solder splices or T-taps, zip ties</td></tr>
+        <tr><td>Case</td><td>IP65 box with a clear lid, handlebar mount</td></tr>
+        <tr><td>Tools</td><td>Multimeter, soldering iron, wire stripper, USB cable, a computer</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</article>
+
+<article class="step" id="s-find" data-t="Find the wires">
+  <div class="sh"><span class="num">2</span><h3>Find the right wires with a multimeter</h3></div>
+  <p>The stock display connects to the controller through a multi-pin cable running down the stem. Wire colours differ between batches, so <strong>measure every pin and write it down</strong>. Unplug the connector, and back-probe or use thin needles so you don't damage the seals.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 360" aria-label="Probing the display connector with a multimeter">
+      <rect x="60" y="70" width="240" height="170" rx="40" fill="#2b2b2b"/><rect x="80" y="90" width="200" height="130" rx="30" fill="#1a1a1a"/>
+      <g id="pins"></g>
+      <rect x="400" y="60" width="200" height="250" rx="20" fill="#f39c12"/><rect x="420" y="80" width="160" height="70" rx="6" fill="#cfe3c8"/><text id="mm" x="500" y="128" class="c" style="font:600 34px 'JetBrains Mono';stroke:none">53.8</text>
+      <circle cx="500" cy="220" r="34" fill="#333"/><path d="M500 220l18-22" stroke="#f2f2f2" stroke-width="5" stroke-linecap="round"/><text class="c" x="500" y="292" style="stroke:none;fill:#3a2a00;font-size:15px">V DC</text>
+      <path id="probeR" d="M440 300C380 340 260 320 152 150" fill="none" stroke="#e5372b" stroke-width="5"/>
+      <path d="M560 300c20 40-80 50-140 40H40" fill="none" stroke="#1a1a1a" stroke-width="5"/>
+      <text x="30" y="335" class="m">black probe on battery −</text>
+      <text x="70" y="40">Connector face (pins numbered)</text>
+    </svg><figcaption>Red probe on one pin at a time, black probe on battery negative. Scooter switched on.</figcaption></figure>
+    <div>
+      <div class="scroll"><table>
+        <thead><tr><th>You measure</th><th>It is</th></tr></thead>
+        <tbody>
+          <tr><td>0 V, beeps to battery −</td><td>Ground (GND)</td></tr>
+          <tr><td>42–54.6 V, also when off</td><td>Battery+, always on</td></tr>
+          <tr><td>42–54.6 V only when on</td><td>Switched battery+: use this for power</td></tr>
+          <tr><td>Flickers ~2–5 V</td><td>A data line (there are usually two)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tip">To tell the two data lines apart: unplug the stock display. The line that keeps flickering comes from the controller (controller to display). The other goes quiet.<br>Some G2 controllers only wake up with the display connected; then sort them out in sniffer mode in step 8 instead.</div>
+      <div class="warn"><b>Write down the max voltage on each data line.</b> If it's above 3.3 V you need the divider in step 3. Never guess.</div>
+    </div>
+  </div>
+</article>
+
+<article class="step" id="s-div" data-t="Voltage dividers">
+  <div class="sh"><span class="num">3</span><h3>Build the voltage dividers</h3></div>
+  <p>ESP32 pins take 3.3 V at most. Three small dividers bring the scooter's voltages down: one for each data line, one to read the battery. Solder them on a piece of perfboard or in-line under heat-shrink.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 380" aria-label="Divider schematics">
+      <text x="20" y="34" style="font-weight:700">Data line (make two)</text>
+      <circle cx="40" cy="90" r="6" fill="var(--org)"/><text x="20" y="72" class="m">from scooter, 5 V</text>
+      <path d="M46 90h40" stroke="var(--org)" stroke-width="4"/>
+      <path d="M86 90l8-12 12 24 12-24 12 24 12-24 12 24 8-12" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="112" y="130" class="c">10k</text>
+      <path d="M162 90h90" stroke="var(--org)" stroke-width="4"/><circle cx="200" cy="90" r="6" fill="var(--ink)"/>
+      <path d="M200 96v20l-12 8 24 12-24 12 24 12-24 12 12 8v20" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="228" y="150">20k</text>
+      <path d="M180 200h40M188 210h24M196 220h8" stroke="var(--ink)" stroke-width="3"/><text x="226" y="214" class="m">GND</text>
+      <circle cx="258" cy="90" r="6" fill="var(--yeld)"/><text x="270" y="84">to ESP32</text><text x="270" y="108" class="m">max 3.3 V</text>
+      <text x="20" y="262" class="m">5 V × 20k ÷ (10k + 20k) = 3.33 V</text>
+      <line x1="330" y1="20" x2="330" y2="360" stroke="var(--line)" stroke-width="2"/>
+      <text x="360" y="34" style="font-weight:700">Battery sense</text>
+      <circle cx="372" cy="90" r="6" fill="var(--red)"/><text x="360" y="72" class="m">switched B+, 54.6 V</text>
+      <path d="M378 90h20" stroke="var(--red)" stroke-width="4"/>
+      <path d="M398 90l8-12 12 24 12-24 12 24 12-24 12 24 8-12" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="424" y="130" class="c">100k</text>
+      <path d="M474 90h70" stroke="var(--grn)" stroke-width="4"/><circle cx="510" cy="90" r="6" fill="var(--ink)"/>
+      <path d="M510 96v20l-12 8 24 12-24 12 24 12-24 12 12 8v20" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="538" y="150">4.7k</text>
+      <path d="M490 200h40M498 210h24M506 220h8" stroke="var(--ink)" stroke-width="3"/><text x="536" y="214" class="m">GND</text>
+      <circle cx="550" cy="90" r="6" fill="var(--yeld)"/><text x="560" y="72">IO35</text>
+      <text x="360" y="262" class="m">54.6 V × 4.7k ÷ 104.7k = 2.45 V</text>
+      <rect x="20" y="292" width="600" height="64" rx="12" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="40" y="320">Order matters: the small resistor always goes to GND,</text>
+      <text x="40" y="344">the big one to the scooter side.</text>
+    </svg><figcaption>Left: one of two identical data-line dividers. Right: the battery divider for IO35.</figcaption></figure>
+    <div>
+      <ol class="do">
+        <li>Make two data dividers: 10k in series from the scooter wire, 20k from the junction to GND.</li>
+        <li>Make the battery divider: 100k from switched B+, 4.7k from the junction to GND.</li>
+        <li>Test each one before it touches the ESP32: feed it the real voltage and measure the junction. It must read under 3.3 V.</li>
+        <li>Insulate everything with heat-shrink. These sit on a vibrating scooter.</li>
+      </ol>
+      <div class="tip">If your data lines measured 3.3 V or less in step 2, you can skip the two data dividers and use a single 1k series resistor for protection.</div>
+    </div>
+  </div>
+</article>
+
+<article class="step" id="s-power" data-t="Power supply">
+  <div class="sh"><span class="num">4</span><h3>Set up the power supply</h3></div>
+  <p>The CYD needs 5 V. A buck converter turns the battery's 42–54.6 V into 5 V. Use the <strong>switched</strong> battery wire from step 2, so the screen turns off with the scooter and doesn't drain the battery.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 300" aria-label="Buck converter wiring and adjustment">
+      <circle cx="40" cy="80" r="7" fill="var(--red)"/><text x="20" y="56" class="m">switched B+</text>
+      <path d="M47 80h50" stroke="var(--red)" stroke-width="5"/>
+      <rect x="97" y="64" width="80" height="32" rx="8" fill="#1b1b1b"/><rect x="111" y="72" width="52" height="16" rx="3" fill="#e6e6e6"/><text class="c" x="137" y="124">1 A fuse</text>
+      <path d="M177 80h70" stroke="var(--red)" stroke-width="5"/>
+      <circle cx="40" cy="200" r="7" fill="var(--blk)"/><text x="20" y="236" class="m">battery −</text>
+      <path d="M47 200h200" stroke="var(--blk)" stroke-width="5"/>
+      <rect x="247" y="40" width="170" height="200" rx="10" fill="#2a6fd6"/>
+      <text x="262" y="86" style="fill:#fff;stroke:none;font-size:15px">IN+</text><text x="262" y="206" style="fill:#fff;stroke:none;font-size:15px">IN−</text>
+      <text x="362" y="86" style="fill:#fff;stroke:none;font-size:15px">OUT+</text><text x="362" y="206" style="fill:#fff;stroke:none;font-size:15px">OUT−</text>
+      <circle cx="332" cy="140" r="20" fill="#f2f2f2"/><path d="M320 140h24" stroke="#444" stroke-width="4"/>
+      <path d="M300 110a40 40 0 0 1 64 0" fill="none" stroke="var(--yel)" stroke-width="3"/><path d="M360 100l6 12-13 1" fill="none" stroke="var(--yel)" stroke-width="3"/>
+      <path d="M417 80h80" stroke="var(--pur)" stroke-width="5"/><path d="M417 200h80" stroke="var(--blk)" stroke-width="5"/>
+      <rect x="497" y="70" width="120" height="150" rx="14" fill="#f39c12"/><rect x="510" y="84" width="94" height="44" rx="4" fill="#cfe3c8"/><text class="c" x="557" y="116" style="font:600 24px 'JetBrains Mono';stroke:none">5.02</text>
+      <text class="c" x="557" y="250">Set to 5.0 V first</text>
+      <text class="c" x="332" y="280" class="m">turn the trimmer screw</text>
+    </svg><figcaption>Adjust the output with the multimeter BEFORE the CYD is connected. Many modules ship set to 12 V or more.</figcaption></figure>
+    <ol class="do">
+      <li>Splice the fuse holder onto the switched B+ wire, as close to the tap as you can.</li>
+      <li>Fuse output to <code>IN+</code>, battery − to <code>IN−</code>.</li>
+      <li>Switch the scooter on, measure <code>OUT+</code> / <code>OUT−</code> and turn the trimmer until it reads 5.0 V.</li>
+      <li>Switch off. Only now connect <code>OUT+</code> to the CYD's <code>VIN</code> and <code>OUT−</code> to its <code>GND</code> (step 5).</li>
+    </ol>
+  </div>
+</article>
+
+<article class="step" id="s-board" data-t="Connect the board">
+  <div class="sh"><span class="num">5</span><h3>Connect to the CYD's connectors</h3></div>
+  <p>The back of the CYD has small 4-pin JST connectors. TORQ uses three of them. Pin order and positions vary between board versions, so <strong>check the printed labels on your board</strong> and match by name, not by position.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 400" aria-label="Back of the CYD with connectors and wires">
+      <rect x="150" y="40" width="340" height="250" rx="14" fill="#f2c230"/>
+      <rect x="290" y="120" width="70" height="70" rx="6" fill="#222"/><text class="c" x="325" y="215" style="stroke:none;fill:#4a3c0a;font-size:14px">ESP32</text>
+      <rect x="380" y="240" width="40" height="30" rx="4" fill="#bbb"/><text class="c" x="400" y="232" style="stroke:none;fill:#4a3c0a;font-size:13px">USB</text>
+      <g id="conns"></g>
+      <text x="620" y="360" class="m" style="text-anchor:end">match by printed name</text>
+    </svg><figcaption>Back of the board, simplified. Your connectors may sit elsewhere, but they carry these names.</figcaption></figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Connector · pin</th><th>Wire to</th></tr></thead>
+      <tbody>
+        <tr><td>P1 · VIN</td><td><span style="color:var(--pur)">●</span> Buck OUT+ (5 V)</td></tr>
+        <tr><td>P1 · GND</td><td>● Buck OUT− and battery −</td></tr>
+        <tr><td>CN1 · IO27</td><td><span style="color:var(--org)">●</span> Divider from controller → display line</td></tr>
+        <tr><td>CN1 · IO22</td><td><span style="color:var(--blu)">●</span> Divider from display → controller line</td></tr>
+        <tr><td>P3 · IO35</td><td><span style="color:var(--grn)">●</span> Battery divider junction</td></tr>
+        <tr><td>P3 · GND</td><td>● Divider grounds</td></tr>
+        <tr><td>P1 · TX, RX</td><td>Leave empty (used by USB)</td></tr>
+        <tr><td>CN1 · 3V3</td><td>Leave empty</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="warn"><b>No TX wire to the scooter.</b> The firmware sets no transmit pins, and you should never connect any CYD output to the scooter's data lines. Listening only.</div>
+</article>
+
+<article class="step" id="s-all" data-t="Full wiring">
+  <div class="sh"><span class="num">6</span><h3>The complete wiring</h3></div>
+  <p>All of it in one picture. The stock display stays plugged in and works exactly as before. TORQ taps in alongside it.</p>
+  <figure class="ill" style="margin-top:20px"><div class="scroll"><svg viewBox="0 0 900 430" style="min-width:640px" aria-label="Complete wiring diagram">
+    <rect x="20" y="40" width="160" height="90" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text class="c" x="100" y="80" style="font-weight:700">Battery</text><text class="c m" x="100" y="104">48 V, 13S</text>
+    <rect x="330" y="40" width="190" height="90" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text class="c" x="425" y="80" style="font-weight:700">Controller</text><text class="c m" x="425" y="104">in the deck</text>
+    <rect x="700" y="40" width="180" height="90" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text class="c" x="790" y="80" style="font-weight:700">Stock display</text><text class="c m" x="790" y="104">throttle, brake</text>
+    <path d="M180 70h150M180 100h150" stroke="var(--red)" stroke-width="6"/><path d="M180 100h150" stroke="var(--blk)" stroke-width="6"/>
+    <path d="M520 60h180" stroke="var(--red)" stroke-width="3.5"/><path d="M520 75h180" stroke="var(--blk)" stroke-width="3.5"/><path d="M520 95h180" stroke="var(--org)" stroke-width="3.5"/><path d="M520 112h180" stroke="var(--blu)" stroke-width="3.5"/>
+    <text class="c m" x="610" y="35">display cable</text>
+    <circle cx="560" cy="60" r="5" fill="var(--ink)"/><circle cx="580" cy="75" r="5" fill="var(--ink)"/><circle cx="620" cy="95" r="5" fill="var(--ink)"/><circle cx="650" cy="112" r="5" fill="var(--ink)"/>
+    <path d="M560 60v130H300" fill="none" stroke="var(--red)" stroke-width="3.5"/>
+    <rect x="236" y="176" width="64" height="28" rx="6" fill="#1b1b1b"/><text class="c" x="268" y="230" class="m">fuse</text>
+    <path d="M236 190h-36v60" fill="none" stroke="var(--red)" stroke-width="3.5"/>
+    <rect x="150" y="250" width="110" height="70" rx="8" fill="#2a6fd6"/><text class="c" x="205" y="291" style="fill:#fff;stroke:none">Buck 5 V</text>
+    <path d="M580 75v100M580 175H130v110h20" fill="none" stroke="var(--blk)" stroke-width="3.5"/>
+    <path d="M260 270h170" stroke="var(--pur)" stroke-width="3.5"/><path d="M260 300h170" stroke="var(--blk)" stroke-width="3.5"/>
+    <path d="M620 95v150" stroke="var(--org)" stroke-width="3.5"/><rect x="604" y="245" width="32" height="40" rx="5" fill="var(--bg)" stroke="var(--org)" stroke-width="2"/><text class="c" x="620" y="270" style="font-size:12px">R</text>
+    <path d="M650 112v133" stroke="var(--blu)" stroke-width="3.5"/><rect x="634" y="245" width="32" height="40" rx="5" fill="var(--bg)" stroke="var(--blu)" stroke-width="2"/><text class="c" x="650" y="270" style="font-size:12px">R</text>
+    <path d="M620 285v40H610M650 285v55H610" fill="none" stroke="var(--org)" stroke-width="3.5"/><path d="M650 285v55H610" fill="none" stroke="var(--blu)" stroke-width="3.5"/>
+    <circle cx="380" cy="190" r="5" fill="var(--ink)"/><path d="M380 190v30" stroke="var(--red)" stroke-width="3.5"/><rect x="364" y="220" width="32" height="40" rx="5" fill="var(--bg)" stroke="var(--grn)" stroke-width="2"/><text class="c" x="380" y="245" style="font-size:12px">R</text>
+    <path d="M380 260v95H430" fill="none" stroke="var(--grn)" stroke-width="3.5"/>
+    <rect x="430" y="250" width="180" height="140" rx="12" fill="#f2c230" stroke="#121211" stroke-width="2"/>
+    <text class="c" x="520" y="290" style="fill:#121211;stroke:none;font-weight:700">CYD</text>
+    <text x="440" y="276" style="fill:#121211;stroke:none;font-size:13px">VIN</text><text x="440" y="306" style="fill:#121211;stroke:none;font-size:13px">GND</text>
+    <text x="558" y="330" style="fill:#121211;stroke:none;font-size:13px">IO27</text><text x="558" y="345" style="fill:#121211;stroke:none;font-size:13px">IO22</text><text x="440" y="360" style="fill:#121211;stroke:none;font-size:13px">IO35</text>
+    <text x="680" y="270" style="font-size:14px">R = divider from step 3</text>
+  </svg></div>
+  <div class="legend"><span><i style="background:var(--red)"></i>Battery +</span><span><i style="background:var(--blk)"></i>Ground</span><span><i style="background:var(--pur)"></i>5 V</span><span><i style="background:var(--org)"></i>Controller → display data</span><span><i style="background:var(--blu)"></i>Display → controller data</span><span><i style="background:var(--grn)"></i>Battery sense</span></div>
+  </figure>
+  <div class="tip">Splice into the display cable with solder joints and heat-shrink, or with a short adapter cable that plugs between the two halves of the connector. The adapter keeps the scooter's own wiring untouched and lets you remove everything later.</div>
+</article>
+
+<article class="step" id="s-flash" data-t="Install and flash">
+  <div class="sh"><span class="num">7</span><h3>Install the software and flash</h3></div>
+  <p>Do this on your desk with only the USB cable connected. Not wired to the scooter yet.</p>
+  <div class="cols">
+    <div>
+      <ol class="do">
+        <li>Install <strong>VS Code</strong> and the <strong>PlatformIO</strong> extension.</li>
+        <li>If your computer doesn't see the board, install the <strong>CH340</strong> USB driver.</li>
+        <li>Open the <code>kukirin-g2-dash</code> folder in VS Code.</li>
+        <li>Click the arrow (Upload) in the blue status bar, or run the commands on the right.</li>
+        <li>The screen shows a demo ride. Tap BOOT to see the stats page.</li>
+      </ol>
+      <div class="tip">Screen white, mirrored or wrong colours? Your board has an ST7789 display. Set <code>#define CYD_ST7789 1</code> in <code>src/config.h</code> and upload again.</div>
+    </div>
+    <div>
+<pre class="term"><span class="d"># in the project folder</span>
+<span class="k">pio</span> run -t upload
+<span class="k">pio</span> device monitor
+
+<span class="g"># TORQ dashboard ready.</span>
+<span class="g"># Commands: mode dash|sniff|demo, b &lt;baud&gt;</span></pre>
+    </div>
+  </div>
+</article>
+
+<article class="step" id="s-sniff" data-t="Capture the protocol">
+  <div class="sh"><span class="num">8</span><h3>Capture the scooter's data</h3></div>
+  <p>Now connect everything from step 6, with the laptop still on USB. Lift the rear wheel off the ground (or ride very slowly on a closed, safe area with a helper holding the laptop).</p>
+  <div class="cols">
+    <div>
+      <ol class="do">
+        <li>Type <code>mode sniff</code> in the serial monitor.</li>
+        <li>Stop it, and start logging to a file: <code>pio device monitor | tee ride.log</code></li>
+        <li>Lines should appear constantly, marked <code>C&gt;</code> (controller) and <code>D&gt;</code> (display).</li>
+        <li>Junk or nothing? Try each speed: <code>b 1200</code>, <code>b 2400</code>, <code>b 4800</code>, <code>b 9600</code>, <code>b 19200</code>. The right one gives short lines that repeat the same pattern.</li>
+        <li>Record 10 s standing still, then slowly increase speed to about 15 km/h, hold, and slow back down to 0.</li>
+      </ol>
+    </div>
+<pre class="term"><span class="d"># example of what good data looks like</span>
+<span class="k">mode sniff</span>
+<span class="k">b 9600</span>
+<span class="g"># baud 9600</span>
+10512 C&gt; 3a 1a 00 00 4e 02 00 1c
+10530 D&gt; 3a 0d 01 05 00 00 4d
+10612 C&gt; 3a 1a 00 00 4e 02 00 1c
+10630 D&gt; 3a 0d 01 05 00 00 4d
+24713 C&gt; 3a 1a 00 <span class="k">52</span> 4e 02 00 4e
+24813 C&gt; 3a 1a 00 <span class="k">61</span> 4e 02 00 5d
+<span class="d"># bytes that rise with speed are what you want</span></pre>
+  </div>
+  <p class="tip" style="max-width:none">The bytes above are an illustration of the format, not the real G2 protocol. Yours will look different.</p>
+</article>
+
+<article class="step" id="s-analyse" data-t="Find speed bytes">
+  <div class="sh"><span class="num">9</span><h3>Find the speed and fill in config.h</h3></div>
+  <p>The analyser groups the frames, checks for a checksum, and lists which bytes change. Speed is a byte (or pair) that is constant when standing still and rises and falls smoothly with your ride.</p>
+  <div class="cols">
+<pre class="term"><span class="k">python3</span> tools/analyze_log.py ride.log
+
+<span class="g">--group "C 3a 08"  count 412  checksum: 8-bit sum</span>
+   byte  0: min  58 max  58  const
+   byte  1: min  26 max  26  const
+   byte  2: min   0 max   0  const
+   byte  3: min   0 max 148  <span class="k">96 values</span>
+   byte  4: min  78 max  78  const
+   ...
+<span class="k">python3</span> tools/analyze_log.py ride.log \
+   --group "C 3a 08" --byte 3</pre>
+<pre class="term"><span class="d">// src/config.h, filled in from the example</span>
+<span class="k">#define</span> PROTO_BAUD       9600
+<span class="k">#define</span> PROTO_HEADER     0x3a
+<span class="k">#define</span> PROTO_FRAME_LEN  8
+<span class="k">#define</span> PROTO_CHECKSUM   2   <span class="d">// 8-bit sum</span>
+<span class="k">#define</span> SPEED_OFFSET     3
+<span class="k">#define</span> SPEED_BYTES      1
+<span class="k">#define</span> SPEED_KIND       0
+<span class="k">#define</span> SPEED_SCALE      0.1f <span class="d">// tune it</span></pre>
+  </div>
+  <ol class="do" style="margin-top:20px">
+    <li>Pick the group from the controller (<code>C</code>) with the most frames.</li>
+    <li>Look for the byte with many values that follows your speed in <code>--byte</code> output.</li>
+    <li>Fill in <code>config.h</code>, upload, and send <code>mode dash</code>.</li>
+    <li>Calibrate: ride at a steady speed next to the stock display (or a GPS app) and adjust <code>SPEED_SCALE</code> until they match. If the number falls as you speed up, set <code>SPEED_KIND 1</code> (it's wheel period, not speed) and measure <code>WHEEL_CIRCUMFERENCE_M</code>.</li>
+    <li>Calibrate the battery: compare with a multimeter on the battery and adjust <code>BATT_CALIBRATION</code>.</li>
+  </ol>
+  <div class="tip">Stuck? Send the <code>ride.log</code> file and the analyser output for help working out the protocol.</div>
+</article>
+
+<article class="step" id="s-mount" data-t="Mount it">
+  <div class="sh"><span class="num">10</span><h3>Mount it and do a final check</h3></div>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 330" aria-label="Case mounted on the handlebar">
+      <rect x="20" y="70" width="600" height="34" rx="17" fill="#3a3a3a"/><rect x="20" y="70" width="600" height="10" rx="5" fill="#5a5a5a"/>
+      <rect x="290" y="104" width="60" height="226" fill="#3a3a3a"/>
+      <rect x="40" y="62" width="70" height="50" rx="14" fill="#1b1b1b"/><rect x="530" y="62" width="70" height="50" rx="14" fill="#1b1b1b"/>
+      <rect x="380" y="20" width="150" height="40" rx="8" fill="#222"/><text class="c" x="455" y="45" style="fill:#ddd;stroke:none;font-size:13px">stock display</text>
+      <rect x="140" y="10" width="140" height="110" rx="12" fill="#d8d8d8" stroke="#999" stroke-width="2"/><rect x="150" y="20" width="120" height="90" rx="6" fill="#f2c230"/><rect x="160" y="28" width="100" height="74" rx="3" fill="#0b0b0b"/><text class="c" x="210" y="80" style="fill:#fff;stroke:none;font:700 34px 'Inter Tight'">24</text>
+      <rect x="196" y="66" width="28" height="44" fill="#999" opacity=".001"/>
+      <path d="M210 120v40c0 40 80 20 80 70v60" fill="none" stroke="#1a1a1a" stroke-width="7"/>
+      <path d="M210 160c0 30 -30 40 -10 60" fill="none" stroke="#1a1a1a" stroke-width="0"/>
+      <g stroke="var(--yel)" stroke-width="5"><path d="M282 200h20M282 260h20"/></g>
+      <text x="40" y="200">drip loop: lowest point</text><text x="40" y="224">below the case</text>
+      <text x="360" y="230">zip ties, not too tight</text><text x="360" y="254">on the stem</text>
+    </svg><figcaption>Cable leaves the case downwards with a drip loop, so water runs off instead of in.</figcaption></figure>
+    <div>
+      <ol class="do">
+        <li>Put the CYD and buck converter in the IP65 case. Foam pads stop rattling.</li>
+        <li>Seal the cable entry with a gland or silicone.</li>
+        <li>Mount where it doesn't block the stock display, throttle or brake lever.</li>
+        <li>Follow the existing cable route down the stem. Leave slack where the stem folds.</li>
+      </ol>
+      <h4 style="font-size:20px;margin-top:22px">Final check</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="c1"><label for="c1">Throttle, brake and lights work exactly as before</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Screen turns off with the scooter</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">No wire can rub through when the stem folds</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Speed matches the stock display</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Fuse fitted at the battery tap</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">All joints insulated with heat-shrink</label></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+    </div>
+  </div>
+</div></section>
+<footer><div class="in"><span>TORQ 0.9.0-beta. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
+
+<script>
+{
+/* connector face pins */
+const pins=document.getElementById('pins');let ph='';[[120,130],[180,130],[240,130],[120,185],[180,185],[240,185]].forEach(([x,y],i)=>{ph+=`<circle cx="${x}" cy="${y}" r="16" fill="#c9a33a"/><circle cx="${x}" cy="${y}" r="7" fill="#7a5c08"/><text x="${x}" y="${y-24}" class="c" style="font-size:14px;fill:#fff;stroke:none">${i+1}</text>`});pins.innerHTML=ph;
+/* CYD back connectors */
+const conns=[{n:'P1',x:160,y:90,p:['VIN','TX','RX','GND'],c:['var(--pur)','','','var(--blk)'],side:-1},{n:'CN1',x:160,y:200,p:['GND','IO22','IO27','3V3'],c:['','var(--blu)','var(--org)',''],side:-1},{n:'P3',x:420,y:90,p:['GND','IO35','IO22','IO21'],c:['var(--blk)','var(--grn)','',''],side:1}];
+let ch='';conns.forEach(k=>{const w=60,h=72;ch+=`<rect x="${k.x}" y="${k.y}" width="${w}" height="${h}" rx="5" fill="#f4f1e6" stroke="#8a7a3a"/><text x="${k.x+w/2}" y="${k.y-8}" class="c" style="font-weight:700;font-size:15px;fill:#4a3c0a;stroke:none">${k.n}</text>`;
+ k.p.forEach((p,i)=>{const yy=k.y+11+i*17;ch+=`<rect x="${k.x+6}" y="${yy-5}" width="10" height="10" fill="#b0a070"/><text x="${k.x+20}" y="${yy+5}" style="font-size:12px;fill:#2a2a2a;stroke:none">${p}</text>`;
+ if(k.c[i]){const x0=k.side<0?k.x:k.x+w,x1=k.side<0?20:620;ch+=`<path d="M${x0} ${yy}H${(x0+x1)/2}V${yy+i*4}H${x1}" fill="none" stroke="${k.c[i]}" stroke-width="4"/><text x="${k.side<0?24:616}" y="${yy-6+i*4}" style="font-size:13px;text-anchor:${k.side<0?'start':'end'}">${p}</text>`}})});
+document.getElementById('conns').innerHTML=ch;
+
+/* table of contents + scroll spy */
+const steps=[...document.querySelectorAll('.step')];
+document.getElementById('toc').innerHTML=steps.map((s,i)=>`<li><a href="#${s.id}">${i+1}. ${s.dataset.t}</a></li>`).join('');
+const links=[...document.querySelectorAll('#toc a')];
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
+steps.forEach(s=>spy.observe(s));
+
+/* checklist memory */
+document.querySelectorAll('.check input').forEach(c=>{try{c.checked=localStorage.getItem('g2-'+c.id)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem('g2-'+c.id,c.checked?'1':'0')}catch(e){}})});
+
+/* live demo screen: same layouts, settings and controls as the firmware (main.cpp) */
+const scr=document.getElementById('scr'),bootEl=document.getElementById('boot');
+const MAXV=[30,40,50,60,80],WARNV=[0,20,25,30,35,40],STYLEN=['Digital','Needle','Arc'],
+  COLN=['Red','Orange','Lime','Cyan','Purple','White'],COLV=['#ff0000','#ff8000','#80ff00','#00ffff','#a000ff','#ffffff'],
+  BR=[.35,.55,.78,1],KEY=['style','gmax','warn','color','mph','bright'],NV=[3,5,6,6,2,4],
+  LAB=['SPEEDOMETER','GAUGE MAX','WARNING','COLOUR','UNITS','BRIGHTNESS'];
+const PANEL='#242455',MUT='#9292aa',INK='#fff',YEL='#ffff00',RED='#ff0000',OK='#00ff00';
+const S={style:1,gmax:2,warn:2,color:0,mph:0,bright:3};
+try{const j=JSON.parse(localStorage.getItem('g2-set2')||'null');if(j)KEY.forEach((k,i)=>{if(j[k]>=0&&j[k]<NV[i])S[k]=j[k]})}catch(e){}
+const saveSet=()=>{try{localStorage.setItem('g2-set2',JSON.stringify(S))}catch(e){}};
+let page=0,trip=3.42,odo=412.7,ride=1385,max=31.2,battRest=53.6,last=performance.now(),light=true,auto=true,thr=18,sp=0,load=.2,toast='',toastT=0,hold=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sweepT0=null;const SWEEP=reduce?0:1100;
+const uf=()=>S.mph?0.621371:1,su=()=>S.mph?'MPH':'KM/H',du=()=>S.mph?'MI':'KM',acc=()=>COLV[S.color];
+const hot=()=>S.color===0?YEL:RED,onAcc=()=>(S.color===0||S.color===4)?INK:'#000';
+const dim=c=>{if(c===INK)return PANEL;const n=parseInt(c.slice(1),16);return `rgb(${(n>>16)/4|0},${(n>>8&255)/4|0},${(n&255)/4|0})`};
+const over=v=>WARNV[S.warn]&&v>WARNV[S.warn];
+const fmt=s=>s<3600?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,'0')}`;
+const F="font-family=\"Inter,sans-serif\"",FB="font-family=\"'Inter Tight',Inter,sans-serif\" font-weight=\"800\" font-style=\"italic\"";
+const TX=(x,y,sz,fill,txt,extra='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${fill}" ${F} ${extra}>${txt}</text>`;
+const TB=(x,y,sz,fill,txt,extra='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${fill}" ${FB} ${extra}>${txt}</text>`;
+const slant=(x,y,w,h,k,c)=>`<path d="M${x+k} ${y}H${x+w+k}L${x+w} ${y+h}H${x}Z" fill="${c}"/>`;
+const panel=(x,y,w,h,l,v)=>slant(x,y,w,h,8,PANEL)+slant(x,y,4,h,8,acc())+TX(x+18,y+16,12,MUT,l)+TB(x+13,y+h-9,21,INK,v);
+const lamp=(x,y,c)=>`<path d="M${x+8} ${y}a8 8 0 0 1 0 17Z" fill="${c}"/><rect x="${x+6}" y="${y}" width="3" height="17" fill="${c}"/>`+[0,1,2].map(i=>`<rect x="${x-9}" y="${y+2+i*6}" width="7" height="2" fill="${c}"/>`).join('');
+const GX=160,GY=118,R0=72,R1=88,A0=150,SW=240,NSEG=24;
+const P=(a,r)=>[GX+r*Math.cos(a*Math.PI/180),GY+r*Math.sin(a*Math.PI/180)];
+const f1=n=>n.toFixed(1);
+function sector(a0,a1,r0,r1,c){const[x0,y0]=P(a0,r1),[x1,y1]=P(a1,r1),[x2,y2]=P(a1,r0),[x3,y3]=P(a0,r0),L=a1-a0>180?1:0;
+  return `<path d="M${f1(x0)} ${f1(y0)}A${r1} ${r1} 0 ${L} 1 ${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}A${r0} ${r0} 0 ${L} 0 ${f1(x3)} ${f1(y3)}Z" fill="${c}"/>`}
+const segCol=(sv,v,live,m,n)=>{const w=WARNV[S.warn],red=w&&sv>=w,on=live&&v>sv+m/n*.5;return on?(red||over(v)?hot():acc()):dim(red?hot():acc())};
+function topBar(v,battV,pct,sweep){
+  const bc=pct>40?OK:pct>15?YEL:RED,lit=sweep?10:Math.ceil(pct/10);let s='';
+  for(let i=0;i<10;i++)s+=slant(8+i*9,7,6,16,3,i<lit?bc:PANEL);
+  s+=TB(106,20,14,INK,pct+'%')+TX(152,20,12,MUT,battV.toFixed(1)+'V');
+  if(light)s+=lamp(214,7,'#5ab8ff');
+  const[t,bg,fg]=sweep?['READY',acc(),onAcc()]:['LIVE',OK,'#000'];
+  return s+slant(238,5,70,20,6,bg)+TX(276,20,12,fg,t,'text-anchor="middle" font-weight="600"');
+}
+function gauge(v,needle,live){
+  const m=MAXV[S.gmax],w=WARNV[S.warn],st=SW/NSEG;let g='';
+  for(let i=0;i<NSEG;i++)g+=sector(A0+i*st+1.2,A0+(i+1)*st-1.2,R0,R1,segCol(m*i/NSEG,v,live,m,NSEG));
+  g+=sector(A0,A0+SW,R0-6,R0-4,PANEL);
+  for(let t=0;t<=m;t+=10){if(!needle&&t!==0&&t!==m)continue;
+    const a=A0+SW*t/m;let[x,y]=P(a,needle?R0-18:(R0+R1)/2);if(!needle)y+=7;
+    g+=TX(x,y+4,12,w&&t>w?hot():MUT,t,'text-anchor="middle"')}
+  const nc=live&&over(v)?hot():INK;
+  if(needle){const a=A0+SW*Math.min(Math.max(v,0),m)/m,[tx,ty]=P(a,R1+3),[lx,ly]=P(a+90,5),[bx,by]=P(a+180,14),[rx,ry]=P(a-90,5);
+    g+=`<path d="M${f1(tx)} ${f1(ty)}L${f1(lx)} ${f1(ly)}L${f1(bx)} ${f1(by)}L${f1(rx)} ${f1(ry)}Z" fill="${over(v)?hot():acc()}"/>`;
+    g+=`<circle cx="${GX}" cy="${GY}" r="11" fill="${PANEL}" stroke="${acc()}" stroke-width="1.5"/><circle cx="${GX}" cy="${GY}" r="3" fill="#fff"/>`;
+    g+=TX(GX,162,28,nc,Math.round(v),'text-anchor="middle" font-weight="700"')+TX(GX+32,168,12,MUT,su());
+  }else g+=TX(GX,GY+22,62,nc,Math.round(v),'text-anchor="middle" font-weight="500" letter-spacing="-2"')+TX(GX,166,12,MUT,su(),'text-anchor="middle"');
+  return g;
+}
+function digital(v,live){
+  let s=TX(102,124,98,live&&over(v)?hot():acc(),Math.round(v),'text-anchor="middle" font-weight="500" letter-spacing="-4"');
+  s+=TX(200,54,12,MUT,'PEAK')+TB(198,88,32,INK,Math.round(max*uf()))+TB(200,140,22,MUT,su());
+  const m=MAXV[S.gmax];for(let i=0;i<19;i++)s+=slant(12+i*14,150,10,14,5,segCol(m*i/19,v,live,m,19));
+  return s;
+}
+function power(p){let s='';const lit=Math.ceil(Math.min(1,Math.max(0,p))*10);
+  for(let i=0;i<10;i++){let c=i<6?acc():i<8?YEL:RED;if(S.color===0&&i<8)c=i<6?INK:YEL;s+=slant(298,152-i*11,12,8,3,i<lit?c:dim(c))}
+  return s+TX(306,40,8,MUT,'PWR','text-anchor="middle"')}
+function setVal(i){const u=S.mph?'mph':'km/h';
+  switch(i){case 0:return STYLEN[S.style];case 1:return MAXV[S.gmax]+' '+u;case 2:return WARNV[S.warn]?WARNV[S.warn]+' '+u:'Off';
+    case 3:return COLN[S.color];case 4:return S.mph?'mph':'km/h';default:return (S.bright+1)*25+'%'}}
+function frame(now){
+  if(sweepT0===null)sweepT0=now;
+  const dt=Math.min(.5,(now-last)/1000);last=now;const t=now/1000;
+  const target=auto?(reduce?22:Math.max(0,18+12*Math.sin(t/6)+3*Math.sin(t*1.3))):thr;
+  const prev=sp;sp+=auto?(target-sp):(target-sp)*Math.min(1,dt*1.6);if(sp<.3)sp=0;
+  const lt=Math.min(1,Math.max(0,.15+(sp-prev)/Math.max(dt,.01)*.08+sp/110));load+=(lt-load)*.3;
+  if(sp>1){ride+=dt;trip+=sp/3600*dt;odo+=sp/3600*dt;max=Math.max(max,sp)}
+  battRest=Math.max(39,battRest-.00004);const battV=battRest-load*.8;
+  const pct=Math.round(Math.min(100,Math.max(0,(battRest/13-3.3)/.9*100)));
+  const sweep=now-sweepT0<SWEEP&&page===0,live=true;
+  const v=sweep?MAXV[S.gmax]*Math.sin(Math.PI*(now-sweepT0)/SWEEP):sp*uf();
+  let s=`<rect width="320" height="240" fill="#000"/>`;
+  if(page<2)s+=topBar(v,battV,pct,sweep);
+  if(page===0){
+    s+=S.style===0?digital(v,live):gauge(v,S.style===1,live);
+    s+=power(sweep?v/MAXV[S.gmax]:load);
+    s+=panel(4,176,96,58,'TRIP '+du(),(trip*uf()).toFixed(2))+panel(108,176,96,58,'ODO '+du(),Math.floor(odo*uf()))+panel(212,176,96,58,'RIDE',fmt(ride));
+    if(!sweep&&over(v)&&Math.floor(now/200)%2)s+=`<rect x="1" y="1" width="318" height="238" fill="none" stroke="${hot()}" stroke-width="2"/>`;
+  }else if(page===1){
+    const avg=trip/(ride/3600);
+    s+=panel(4,34,142,54,'MAX '+su(),(max*uf()).toFixed(1))+panel(164,34,142,54,'AVG '+su(),(avg*uf()).toFixed(1))
+      +panel(4,94,142,54,'TRIP '+du(),(trip*uf()).toFixed(2))+panel(164,94,142,54,'RIDE TIME',fmt(ride))
+      +panel(4,154,142,54,'ODOMETER '+du(),(odo*uf()).toFixed(1))+panel(164,154,142,54,'BATTERY',battV.toFixed(1)+' V');
+    s+=TX(160,232,11,MUT,'Hold screen: settings     Hold BOOT: reset trip','text-anchor="middle" style="white-space:pre"');
+  }else{
+    s+=slant(-12,4,176,28,10,acc())+TB(12,25,19,onAcc(),'SETTINGS')+slant(232,6,74,24,6,PANEL)+TX(272,23,12,INK,'DONE','text-anchor="middle" font-weight="600"');
+    LAB.forEach((l,i)=>{const y=40+i*33,cy=y+16;
+      s+=TX(12,cy+4,12,INK,l)+slant(168,y+5,124,23,6,PANEL)+(i===3?slant(172,y+9,8,15,3,acc()):'')
+        +TB(233,cy+5,14,acc(),setVal(i),'text-anchor="middle"')+`<path d="M304 ${cy-5}L310 ${cy}L304 ${cy+5}Z" fill="${MUT}"/>`});
+  }
+  if(hold&&hold.kind==='screen'&&page!==2){const f=Math.min(1,(now-hold.t)/1000),r=18,c=2*Math.PI*r;
+    s+=`<circle cx="${hold.x}" cy="${hold.y}" r="${r}" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="3" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 ${hold.x} ${hold.y})"/>`}
+  if(toast&&now<toastT)s+=slant(86,96,140,34,10,'#fff')+TB(161,119,15,'#000',toast,'text-anchor="middle"');
+  if(S.bright<3)s+=`<rect width="320" height="240" fill="#000" opacity="${1-BR[S.bright]}" pointer-events="none"/>`;
+  scr.innerHTML=s;
+}
+const loop=now=>{frame(now);setTimeout(()=>requestAnimationFrame(loop),hold||now-(sweepT0||now)<SWEEP?33:100)};
+const redraw=()=>frame(performance.now());
+const setPage=p=>{page=p;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===p));redraw()};
+const say=m=>{toast=m;toastT=performance.now()+1400;redraw()};
+function tap(x,y){
+  if(page!==2){setPage(page^1);return}
+  if(x>=226&&y<38){setPage(0);return}
+  const row=Math.floor((y-40)/33);
+  if(y>=40&&row>=0&&row<6){const k=KEY[row];S[k]=(S[k]+1)%NV[row];saveSet();redraw()}
+}
+const pt=e=>{const r=scr.getBoundingClientRect();return[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*240]};
+scr.addEventListener('pointerdown',e=>{const[x,y]=pt(e);hold={kind:'screen',t:performance.now(),x,y,done:false};try{scr.setPointerCapture(e.pointerId)}catch(_){}
+  hold.timer=setTimeout(()=>{if(hold&&page!==2){hold.done=true;setPage(2)}},1000)});
+scr.addEventListener('pointerup',()=>{if(!hold)return;clearTimeout(hold.timer);const h=hold;hold=null;if(!h.done)tap(h.x,h.y);redraw()});
+scr.addEventListener('pointercancel',()=>{if(hold){clearTimeout(hold.timer);hold=null}});
+const bootDown=()=>{hold={kind:'boot',done:false};hold.timer=setTimeout(()=>{if(hold&&page!==2){hold.done=true;trip=0;ride=0;max=0;say('Trip reset')}},2000)};
+const bootUp=()=>{if(!hold||hold.kind!=='boot')return;clearTimeout(hold.timer);const d=hold.done;hold=null;if(!d)setPage((page+1)%3)};
+bootEl.addEventListener('pointerdown',e=>{e.preventDefault();bootDown()});
+bootEl.addEventListener('pointerup',bootUp);
+bootEl.addEventListener('pointerleave',()=>{if(hold&&hold.kind==='boot'){clearTimeout(hold.timer);hold=null}});
+bootEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!hold){e.preventDefault();bootDown()}});
+bootEl.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')bootUp()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setPage(+b.dataset.p)));
+const autoB=document.getElementById('dauto'),thrI=document.getElementById('dthr'),thrO=document.getElementById('dthrv'),lightB=document.getElementById('dlight');
+const showThr=()=>{thrO.textContent=Math.round(thr*uf())+(S.mph?' mph':' km/h')};
+autoB.addEventListener('click',()=>{auto=!auto;autoB.setAttribute('aria-pressed',auto);if(!auto)thr=Math.round(sp),thrI.value=thr;showThr()});
+thrI.addEventListener('input',()=>{thr=+thrI.value;if(auto){auto=false;autoB.setAttribute('aria-pressed','false')}showThr()});
+lightB.addEventListener('click',()=>{light=!light;lightB.setAttribute('aria-pressed',light);redraw()});
+setInterval(showThr,500);showThr();
+requestAnimationFrame(loop);
+}
+</script>
+
+<script type="module" src="vendor/esp-web-tools/install-button.js"></script>
+<script>
+(function () {
+  if (!("serial" in navigator)) { var n = document.getElementById("nowebserial"); if (n) n.hidden = false;
+    var b = document.querySelector("esp-web-install-button [slot=activate]"); if (b) b.hidden = true; }
+  var f = document.getElementById("cform"), st = document.getElementById("cstatus");
+  if (!f) return;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    st.className = "cstatus"; st.textContent = "";
+    if (!f.checkValidity()) { st.className = "cstatus err"; st.textContent = "Please fill in your name, a valid email and a message."; return; }
+    var url = f.getAttribute("data-endpoint");
+    if (url.indexOf("YOUR_FORM_ID") >= 0) { st.className = "cstatus err"; st.textContent = "The contact form isn't connected yet."; return; }
+    var btn = f.querySelector("button[type=submit]"); btn.disabled = true; st.textContent = "Sending…";
+    fetch(url, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); f.reset(); st.className = "cstatus ok"; st.textContent = "Thanks! Your message is sent. You'll get an answer by email."; })
+      .catch(function () { st.className = "cstatus err"; st.textContent = "Sending failed. Check your connection and try again."; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+
+</body>
+</html>
