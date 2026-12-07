@@ -1,21 +1,221 @@
 # TORQ
 
 **A free racing-style dashboard for the Kukirin G2 e-scooter.**
-Install it on a ~150 kr ESP32 "Cheap Yellow Display" straight from your browser. Speed, battery,
-motor power, headlight and ride stats over Bluetooth, with no wires into the scooter.
 
-**Website and installer: https://officialtilteddev.github.io/TORQ/**
+TORQ turns a ~150 kr ESP32 touch screen, the 2.8" "Cheap Yellow Display", into a bright,
+racing-style speedometer for your G2. Speed, battery, motor power, headlight and ride stats come
+straight from the scooter over Bluetooth. Nothing is wired into the scooter and nothing on it is
+changed.
+
+### [Install TORQ from your browser →](https://officialtilteddev.github.io/TORQ/)
 
 ![TORQ](og.png)
 
-- Three speedometer styles (needle, digital, arc), six colours, km/h or mph
-- Warning speed: the gauge changes colour and the screen edge flashes
-- Battery, motor power bar, headlight, trip, odometer, ride time and peak speed
-- TORQ intro and needle sweep every time the scooter powers on
-- Only listens to the scooter: it never sends commands or changes settings
+<p>
+  <img src="docs/screen-needle.png" width="32%" alt="Needle gauge">
+  <img src="docs/screen-digital.png" width="32%" alt="Digital speedometer">
+  <img src="docs/screen-arc.png" width="32%" alt="Arc gauge">
+</p>
 
-**Status: beta (0.9.0).** Not made by or affiliated with Kukirin. Use at your own risk.
+> **Beta (0.9.0).** TORQ is new and still being tested on real scooters. Expect rough edges,
+> and screens and settings may change. Updates are free and installed the same way.
 
-## Licence
+---
 
-GPL-3.0, see [LICENSE](LICENSE). The installer is ESP Web Tools (Apache 2.0).
+## Contents
+
+- [Features](#features)
+- [What you need](#what-you-need)
+- [Install](#install)
+- [First ride](#first-ride)
+- [Controls](#controls)
+- [Settings](#settings)
+- [What the screen shows](#what-the-screen-shows)
+- [Which scooters work](#which-scooters-work)
+- [Troubleshooting](#troubleshooting)
+- [Safety and privacy](#safety-and-privacy)
+- [Help and feedback](#help-and-feedback)
+- [Credits and licence](#credits-and-licence)
+
+---
+
+## Features
+
+- **Three speedometer styles:** a needle gauge, big digital numbers with a segmented bar, or an arc gauge
+- **Warning speed:** above your chosen speed the gauge changes colour and the edge of the screen flashes
+- **Six colours:** red, orange, lime, cyan, purple and white
+- **km/h or mph**
+- **Battery:** voltage from the scooter, shown as a percentage of the 48 V pack, smoothed so it doesn't jump under load
+- **Motor power bar** from the load the scooter reports
+- **Headlight indicator** while the light is on
+- **Trip, odometer and ride time;** the odometer is saved and survives power-off
+- **Ride stats page:** top speed, moving average, trip, ride time, odometer and battery voltage
+- **TORQ intro** with a needle sweep every time the scooter powers on
+- **Settings on the touch screen,** saved between rides
+- **Wireless:** connects the same way the Kukirin Manager app does
+
+<p>
+  <img src="docs/screen-warning.png" width="32%" alt="Warning speed">
+  <img src="docs/screen-stats.png" width="32%" alt="Ride stats">
+  <img src="docs/screen-arc-cyan.png" width="32%" alt="Arc gauge in cyan">
+</p>
+
+## What you need
+
+| Part | Notes | Price |
+|---|---|---|
+| **ESP32-2432S028R** "Cheap Yellow Display" | 2.8" touch screen. Get the version with **one micro-USB port**. Boards with two USB ports use a different screen chip and aren't supported yet. | ~150 kr |
+| USB data cable | Micro-USB. Many phone-charging cables only carry power and won't work for installing. | |
+| Small USB power bank | Powers the screen on the handlebar. | |
+| A mount | Any phone or handlebar mount that holds a 2.8" board. | |
+| A computer with Chrome or Edge | Only for installing. Windows, Mac, Linux or ChromeOS. | |
+
+## Install
+
+1. Open **[officialtilteddev.github.io/TORQ](https://officialtilteddev.github.io/TORQ/)** in **Chrome** or **Edge** on a computer.
+2. Plug the screen into the computer with the USB data cable.
+3. Click **Install TORQ** and choose the port called *USB Serial*, *CH340* or *wchusbserial*.
+4. Click **Install** and wait about a minute. The screen restarts with the TORQ intro.
+
+**Updating** works the same way. When the installer asks to erase the device, choose **No** to
+keep your odometer and settings.
+
+Installing uses Web Serial, which phones, Safari and Firefox don't support. Once TORQ is
+installed, the screen doesn't need a computer.
+
+## First ride
+
+1. Mount the screen and power it from the USB power bank.
+2. **Fully close the Kukirin Manager app** on your phone (swipe it away). The G2 accepts only one
+   Bluetooth connection at a time.
+3. Switch the scooter on. TORQ plays its intro, searches for the scooter and shows **LIVE** in the
+   top corner when it's connected, usually within a few seconds.
+4. Check the speed against the stock display on a short ride.
+
+## Controls
+
+| Action | What it does |
+|---|---|
+| Tap the screen | Switch between the speed page and the ride stats page |
+| Hold the screen for 1 second | Open settings |
+| In settings: tap a row | Change that setting |
+| In settings: tap **DONE** | Back to the speed page |
+| Tap **BOOT** (button on the back) | Next page: speed → stats → settings |
+| Hold **BOOT** for 2 seconds | Reset the trip, ride time and top speed |
+| Tap the screen or press **BOOT** during the intro | Skip the intro |
+| Hold **BOOT** for 6 seconds | Opens *Relay / Learn*, a tool for developers. Hold **BOOT** for 3 seconds to go back. |
+
+## Settings
+
+<img src="docs/screen-settings.png" width="48%" align="right" alt="Settings page">
+
+| Setting | Choices |
+|---|---|
+| Speedometer | Needle, Digital, Arc |
+| Gauge max | 30, 40, 50, 60, 80 km/h |
+| Warning | Off, 20, 25, 30, 35, 40 km/h |
+| Colour | Red, Orange, Lime, Cyan, Purple, White |
+| Units | km/h, mph |
+| Brightness | 25, 50, 75, 100 % |
+
+The default warning speed is 25 km/h. Every choice is saved right away and kept after power-off.
+You can try all the settings in the demo on the
+[website](https://officialtilteddev.github.io/TORQ/) before installing.
+
+<br clear="right">
+
+## What the screen shows
+
+**Top bar:** battery cells and percentage, battery voltage, the headlight symbol when the light is
+on, and a status tag:
+
+| Tag | Meaning |
+|---|---|
+| **LIVE** | Connected and receiving data from the scooter |
+| **SEARCH** | Looking for the scooter. Close the Kukirin app and switch the scooter on. |
+| **NO DATA** | Connected, but no data has arrived for a moment |
+
+**Right edge:** the motor power bar. **Bottom:** trip distance, odometer and ride time.
+
+## Which scooters work
+
+| Scooter | Status |
+|---|---|
+| **Kukirin G2** that connects to the Kukirin Manager app | Works out of the box over Bluetooth |
+| Kukirin G2 Master 2025, Version C (controller `C-LENZOD52V25A-FM-G2-Master`) | Supported through a wired connection. Needs soldering and a custom build. |
+| G2 Pro, G2 Max, older G2 Master, G2 without the app | Not supported yet |
+
+A quick test: if your scooter connects to Kukirin Manager, TORQ should work with it. If you
+have a model that isn't supported yet, get in touch through the website.
+
+## Troubleshooting
+
+<details>
+<summary><b>The port doesn't show up when installing</b></summary>
+
+- Try another USB cable. Many cables only charge.
+- On Windows, install the [CH340 driver](https://www.wch-ic.com/downloads/CH341SER_EXE.html) and reload the page.
+- Try another USB port on the computer.
+</details>
+
+<details>
+<summary><b>The installer is stuck on "Connecting"</b></summary>
+
+Hold the **BOOT** button on the back of the screen while you click Install, and let go when
+installing starts.
+</details>
+
+<details>
+<summary><b>TORQ says SEARCH and never connects</b></summary>
+
+- Fully close the Kukirin Manager app. The scooter only accepts one connection.
+- Switch the scooter off and on again.
+- Keep the screen within a couple of metres of the scooter while it searches.
+</details>
+
+<details>
+<summary><b>The touch screen reacts in the wrong place</b></summary>
+
+Some boards have the touch panel mounted differently. Everything except changing settings also
+works with the BOOT button. Please report your board through the website so it can be supported.
+</details>
+
+<details>
+<summary><b>The colours look wrong or the screen stays white</b></summary>
+
+You probably have the two-USB-port version of the board, which uses a different screen chip and
+isn't supported yet.
+</details>
+
+<details>
+<summary><b>The speed doesn't match the stock display</b></summary>
+
+TORQ shows the speed value the scooter reports, so the two should match. If they don't, please
+report it with your scooter model.
+</details>
+
+## Safety and privacy
+
+- **TORQ only listens to the scooter.** It reads the data the G2 already sends to the Kukirin
+  app and never sends commands. It can't change settings, the speed limit or anything else on
+  the scooter.
+- **Nothing leaves the screen.** TORQ has no internet connection and collects no data.
+- Mount the screen securely and keep your eyes on the road. Don't change settings while riding.
+- TORQ shows the speed your scooter reports. Follow the speed limits where you ride.
+
+## Help and feedback
+
+- **Questions, problems or a scooter that isn't supported:** use the contact form on the
+  [website](https://officialtilteddev.github.io/TORQ/#contact).
+- **Bugs:** open an [issue](https://github.com/OfficialTiltedDEV/TORQ/issues) with your scooter
+  model, what you did and what happened. A photo of the screen helps.
+
+## Credits and licence
+
+TORQ is licensed under **GPL-3.0**, see [LICENSE](LICENSE).
+
+Built with [LovyanGFX](https://github.com/lovyan03/LovyanGFX) and the ESP32 Arduino core.
+The browser installer is [ESP Web Tools](https://esphome.github.io/esp-web-tools/) (Apache 2.0).
+
+TORQ is an independent hobby project. It isn't made, approved or supported by Kukirin.
+Use at your own risk.
