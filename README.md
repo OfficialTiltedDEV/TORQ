@@ -17,7 +17,7 @@ changed.
   <img src="docs/screen-arc.png" width="32%" alt="Arc gauge">
 </p>
 
-> **Beta (0.9.6).** TORQ is new and still being tested on real scooters. Expect rough edges,
+> **Beta (0.9.7).** TORQ is new and still being tested on real scooters. Expect rough edges,
 > and screens and settings may change. Updates are free and installed the same way.
 
 ---
@@ -137,7 +137,7 @@ home screen like an app. The phone keeps its own trip and odometer.
 | Units | km/h, mph |
 | Brightness | 25, 50, 75, 100 % |
 | Screen | Normal, Inverted, Swap R/B, Inv + swap. Fixes wrong colours on some boards. The screen restarts after each change. |
-| Scooter | Shows the scooter TORQ has remembered. TORQ saves the first G2 it gets data from and only connects to that one after. Tap twice to forget it, for example when you change scooters. |
+| Scooter | Shows the scooter TORQ has remembered: it saves the first G2 it gets data from and only connects to that one after. Tap it to open the **Bluetooth check**. |
 
 The default warning speed is 25 km/h. Every choice is saved right away and kept after power-off.
 You can try all the settings in the demo on the
@@ -192,6 +192,10 @@ installing starts.
 - Fully close any other app connected to the scooter. The scooter only accepts one connection.
 - Switch the scooter off and on again.
 - Keep the screen within a couple of metres of the scooter while it searches.
+- Open **Settings → SCOOTER** for the Bluetooth check. It shows whether TORQ is connected, which
+  scooter it has saved, and every Bluetooth device it can see, strongest first. A device marked
+  **G2** has the scooter's data service. If your scooter isn't marked, or a different one is saved,
+  tap **FORGET SCOOTER** (twice). A photo of this screen is the best thing to send when asking for help.
 </details>
 
 <details>
