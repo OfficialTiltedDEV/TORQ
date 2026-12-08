@@ -17,7 +17,7 @@ changed.
   <img src="docs/screen-arc.png" width="32%" alt="Arc gauge">
 </p>
 
-> **Beta (0.9.2).** TORQ is new and still being tested on real scooters. Expect rough edges,
+> **Beta (0.9.3).** TORQ is new and still being tested on real scooters. Expect rough edges,
 > and screens and settings may change. Updates are free and installed the same way.
 
 ---
@@ -44,7 +44,7 @@ changed.
 
 - **Three speedometer styles:** a needle gauge, big digital numbers with a segmented bar, or an arc gauge
 - **Warning speed:** above your chosen speed the gauge changes colour and the edge of the screen flashes
-- **Six colours:** red, orange, lime, cyan, purple and white
+- **Seven colours:** red, orange, lime, cyan, purple, white and silver
 - **km/h or mph**
 - **Battery:** voltage from the scooter, shown as a percentage of the 48 V pack, smoothed so it doesn't jump under load
 - **Motor power bar** from the load the scooter reports
@@ -133,7 +133,7 @@ home screen like an app. The phone keeps its own trip and odometer.
 | Speedometer | Needle, Digital, Arc |
 | Gauge max | 30, 40, 50, 60, 80 km/h |
 | Warning | Off, 20, 25, 30, 35, 40 km/h |
-| Colour | Red, Orange, Lime, Cyan, Purple, White |
+| Colour | Red, Orange, Lime, Cyan, Purple, White, Silver |
 | Units | km/h, mph |
 | Brightness | 25, 50, 75, 100 % |
 | Screen | Normal, Inverted, Swap R/B, Inv + swap. Fixes wrong colours on some boards. The screen restarts after each change. |
