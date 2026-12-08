@@ -118,7 +118,7 @@ button{font:inherit;color:inherit}
     <div class="btns">
       <button class="btn pri" id="bconn">Connect scooter</button>
       <button class="btn sec" id="bdemo">Try the demo</button>
-      <button class="link" id="ball" hidden>Scooter not in the list? Show all Bluetooth devices</button>
+      <button class="btn sec" id="ball">Scooter not in the list? Search all devices</button>
     </div>
     <p class="fine">Mount the phone securely and keep your eyes on the road. TORQ only reads data the scooter already sends; it can't change settings or the speed limit. <a href="../">TORQ for the ESP32 screen</a></p>
   </div>
@@ -274,7 +274,7 @@ async function connect(all){
   if(!navigator.bluetooth){showNoBt();return}
   try{
     dev=await navigator.bluetooth.requestDevice(all?{acceptAllDevices:true,optionalServices:[0xfff0]}:{filters:[{services:[0xfff0]}],optionalServices:[0xfff0]});
-  }catch(e){if(e.name!=='NotFoundError')toast(e.message||'Bluetooth error');document.getElementById('ball').hidden=false;return}
+  }catch(e){if(e.name!=='NotFoundError')toast(e.message||'Bluetooth error');return}
   dev.addEventListener('gattserverdisconnected',()=>{if(!want)return;link='search';toast('Connection lost. Reconnecting…');later()});
   want=true;R=real;begin('ble');gatt();
 }
@@ -329,7 +329,7 @@ function showNoBt(){
   const n=$('nobt');n.hidden=false;
   n.innerHTML=ios?'<b>iPhone:</b> Safari can\'t use Bluetooth from a web page. Install the free <b>Bluefy</b> browser from the App Store and open this page in it.'
     :'<b>This browser can\'t use Bluetooth.</b> Open this page in <b>Chrome</b> on Android (or Chrome / Edge on a computer).';
-  $('bconn').disabled=true;
+  $('bconn').disabled=true;$('ball').hidden=true;
 }
 if(!navigator.bluetooth)showNoBt();
 $('bconn').addEventListener('click',()=>connect(false));
