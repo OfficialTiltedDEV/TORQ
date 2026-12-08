@@ -89,6 +89,17 @@ button{font:inherit;color:inherit}
 @keyframes sw{0%{transform:rotate(-140deg)}60%{transform:rotate(20deg)}100%{transform:rotate(0)}}
 @keyframes fi{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.intro .nd,.intro .wd{animation:none;opacity:1}}
+/* owner editions (window.TORQ_EDITION): the owner's logo after the TORQ intro and on the start screen */
+.edhead{display:grid;justify-items:center;gap:16px;padding:4px 0 2px}
+.edhead .s{width:min(44vw,190px);height:auto}.edhead .t{width:min(84vw,400px);height:auto}
+.brand.small svg{width:44px}.brand.small b{font-size:28px}.brand.small::before{content:"Dashboard by";color:var(--mut);font-size:14px;margin-right:2px}
+.edi .wrap{display:grid;justify-items:center;gap:30px}
+.edi .s{width:min(56vw,280px);height:auto;animation:rise .75s cubic-bezier(.2,.7,.2,1) both,gl .6s 1.15s ease-in-out}
+.edi .t{width:min(86vw,460px);height:auto;animation:wipe .6s .5s ease-out both}
+@keyframes rise{from{transform:translateY(34px);clip-path:inset(100% 0 0 0)}to{transform:none;clip-path:inset(0)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes gl{50%{filter:brightness(1.7)}}
+@media (prefers-reduced-motion:reduce){.edi .s,.edi .t{animation:none}}
 </style>
 </head>
 <body>
@@ -142,10 +153,13 @@ button{font:inherit;color:inherit}
   <svg viewBox="0 0 300 140" aria-hidden="true"><g transform="translate(0,20)"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><g class="nd"><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/></g><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></g>
   <g class="wd"><text x="120" y="92" font-family="'Inter Tight',sans-serif" font-style="italic" font-weight="900" font-size="64" fill="#fff" letter-spacing="-2">TOR<tspan fill="#ff1a1a">Q</tspan></text><path d="M124 106h166l-4 8H120z" fill="#ff1a1a"/></g></svg>
 </div>
+<div class="intro edi" id="edintro" hidden><div class="wrap"><img class="s" alt=""><img class="t" alt=""></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
 "use strict";
+const ED=window.TORQ_EDITION||null;            // {id, name, star, text, color}: an owner's own edition of the app
+const SETKEY='torq-app-set'+(ED?'-'+ED.id:'');
 /* ---------- settings (same choices and indexes as the ESP32 firmware) ---------- */
 const MAXV=[30,40,50,60,80],WARNV=[0,20,25,30,35,40],STYLEN=['Digital','Needle','Arc'],
   COLN=['Red','Orange','Lime','Cyan','Purple','White','Silver'],COLV=['#ff0000','#ff8000','#80ff00','#00ffff','#a000ff','#ffffff','#c4c8cf'];
@@ -153,7 +167,8 @@ const S={style:1,gmax:2,warn:2,color:0,mph:0,awake:1};
 const LIM={style:3,gmax:5,warn:6,color:7,mph:2,awake:2};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-Object.assign(S,(o=>{const r={};for(const k in LIM)if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<LIM[k])r[k]=o[k];return r})(store.get('torq-app-set',{})));
+if(ED&&Number.isInteger(ED.color))S.color=ED.color;
+Object.assign(S,(o=>{const r={};for(const k in LIM)if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<LIM[k])r[k]=o[k];return r})(store.get(SETKEY,{})));
 
 /* ride stats: real ones persist, the demo has its own */
 const real=Object.assign({trip:0,odo:0,ride:0,max:0},store.get('torq-app-ride',{}));
@@ -321,8 +336,13 @@ function begin(m){
   show('dash');setMsg(m==='demo'?'Demo ride. Tap ✕ to go back.':'Looking for the scooter…');keepAwake();
   const intro=$('intro');intro.hidden=false;intro.style.opacity=1;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(()=>{intro.style.opacity=0;setTimeout(()=>{intro.hidden=true},360);sweepT0=performance.now()},reduce?400:1500);
-  sweepT0=performance.now()+(reduce?400:1500);
+  const T1=reduce?400:1500,T2=ED&&!reduce?2000:0;
+  setTimeout(()=>{intro.style.opacity=0;setTimeout(()=>{intro.hidden=true},360);
+    if(!T2){sweepT0=performance.now();return}
+    const e=$('edintro');e.hidden=false;e.style.opacity=1;
+    e.querySelectorAll('img').forEach(i=>{i.style.animation='none';void i.offsetWidth;i.style.animation=''});   // replay
+    setTimeout(()=>{e.style.opacity=0;setTimeout(()=>{e.hidden=true},360);sweepT0=performance.now()},T2)},T1);
+  sweepT0=performance.now()+T1+T2;
 }
 function showNoBt(){
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -340,12 +360,12 @@ $('bfull').addEventListener('click',()=>{const d=document;if(d.fullscreenElement
 if(!document.documentElement.requestFullscreen)$('bfull').hidden=true;
 
 /* tap the dashboard: change speedometer style */
-dashEl.addEventListener('click',()=>{S.style=(S.style+1)%3;store.set('torq-app-set',S);lastKey='';toast(STYLEN[S.style])});
+dashEl.addEventListener('click',()=>{S.style=(S.style+1)%3;store.set(SETKEY,S);lastKey='';toast(STYLEN[S.style])});
 
 /* settings sheet */
 function seg(id,key,labels,swatch){const el=$(id);el.innerHTML='';labels.forEach((l,i)=>{const b=document.createElement('button');b.type='button';
   b.setAttribute('aria-pressed',S[key]===i);if(swatch){b.style.setProperty('--c',COLV[i]);b.style.background=COLV[i];b.setAttribute('aria-label',l)}else b.textContent=l;
-  b.addEventListener('click',()=>{S[key]=i;store.set('torq-app-set',S);[...el.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));lastKey='';if(key==='awake'){i?keepAwake():releaseAwake()}});el.appendChild(b)})}
+  b.addEventListener('click',()=>{S[key]=i;store.set(SETKEY,S);[...el.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));lastKey='';if(key==='awake'){i?keepAwake():releaseAwake()}});el.appendChild(b)})}
 function buildSheet(){const u=S.mph?' mph':'';
   seg('s-style','style',STYLEN);seg('s-gmax','gmax',MAXV.map(v=>String(Math.round(v*uf()))));
   seg('s-warn','warn',WARNV.map(v=>v?String(Math.round(v*uf())):'Off'));seg('s-color','color',COLN,true);
@@ -363,6 +383,11 @@ addEventListener('pagehide',saveRide);
 if(matchMedia('(display-mode: standalone)').matches)$('installhint').hidden=true;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.TORQ={feed:d=>feed(Uint8Array.from(d)),start:m=>{R=m==='demo'?demo:real;begin(m)}};   // test hooks: push a captured packet, start without a device
+if(ED){document.title=ED.name;
+  const h=document.createElement('div');h.className='edhead';
+  h.innerHTML='<img class="s" alt=""><img class="t" alt="">';h.querySelector('.s').src=ED.star;h.querySelector('.t').src=ED.text;h.querySelector('.t').alt=ED.name;
+  const b=document.querySelector('.start .brand');b.classList.add('small');b.parentNode.insertBefore(h,b);
+  const ei=$('edintro');ei.querySelector('.s').src=ED.star;ei.querySelector('.t').src=ED.text}
 show('start');requestAnimationFrame(tick);
 </script>
 </body>
