@@ -233,6 +233,8 @@ report it with your scooter model.
 
 ## Help and feedback
 
+- **Community and quick help:** join the [TORQ Discord](https://discord.gg/gwgTDgt5Qh). Install and connection help,
+  builds, ride clips and news about updates.
 - **Questions, problems or a scooter that isn't supported:** use the contact form on the
   [website](https://officialtilteddev.github.io/TORQ/#contact).
 - **Bugs:** open an [issue](https://github.com/OfficialTiltedDEV/TORQ/issues) with your scooter
