@@ -204,6 +204,11 @@ report it with your scooter model.
 - **TORQ only listens to the scooter.** It reads the data the G2 already sends to the Kukirin
   app and never sends commands. It can't change settings, the speed limit or anything else on
   the scooter.
+- **The scooter's Bluetooth data is not authenticated.** The G2 uses no pairing, bonding or
+  signing, so anything nearby can read it, and nothing proves a packet really came from your
+  scooter. That's fine for a display, and it's why TORQ only uses it to show information. If you
+  build on TORQ, don't use this data to trigger anything that matters for security, such as
+  alarms, locking, unlocking or anti-theft.
 - **Nothing leaves the screen.** TORQ has no internet connection and collects no data.
 - Mount the screen securely and keep your eyes on the road. Don't change settings while riding.
 - TORQ shows the speed your scooter reports. Follow the speed limits where you ride.
