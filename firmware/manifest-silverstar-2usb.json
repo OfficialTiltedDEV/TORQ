@@ -1,13 +1,13 @@
 {
   "name": "TORQ Silverstar V1 classic (two-port board)",
-  "version": "0.9.5-beta",
+  "version": "0.9.6-beta",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "torq-0.9.5-beta-silverstar-2usb.bin",
+          "path": "torq-0.9.6-beta-silverstar-2usb.bin",
           "offset": 0
         }
       ]

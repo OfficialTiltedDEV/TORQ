@@ -17,7 +17,7 @@ changed.
   <img src="docs/screen-arc.png" width="32%" alt="Arc gauge">
 </p>
 
-> **Beta (0.9.5).** TORQ is new and still being tested on real scooters. Expect rough edges,
+> **Beta (0.9.6).** TORQ is new and still being tested on real scooters. Expect rough edges,
 > and screens and settings may change. Updates are free and installed the same way.
 
 ---
@@ -137,6 +137,7 @@ home screen like an app. The phone keeps its own trip and odometer.
 | Units | km/h, mph |
 | Brightness | 25, 50, 75, 100 % |
 | Screen | Normal, Inverted, Swap R/B, Inv + swap. Fixes wrong colours on some boards. The screen restarts after each change. |
+| Scooter | Shows the scooter TORQ has remembered. TORQ saves the first G2 it gets data from and only connects to that one after. Tap twice to forget it, for example when you change scooters. |
 
 The default warning speed is 25 km/h. Every choice is saved right away and kept after power-off.
 You can try all the settings in the demo on the
