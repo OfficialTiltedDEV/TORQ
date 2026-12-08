@@ -335,7 +335,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <div class="ibox">
       <svg class="ilogo" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></svg>
       <h3>TORQ firmware</h3>
-      <p class="ver">Version 0.9.1-beta · for ESP32-2432S028R · 1.3 MB</p>
+      <p class="ver">Version 0.9.2-beta · for ESP32-2432S028R · 1.3 MB</p>
       <div class="bpick" role="radiogroup" aria-label="Your board">
         <button type="button" role="radio" aria-checked="true" data-m="firmware/manifest.json"><b>One USB port</b><span>micro-USB</span></button>
         <button type="button" role="radio" aria-checked="false" data-m="firmware/manifest-2usb.json"><b>Two USB ports</b><span>micro-USB + USB-C</span></button>
@@ -632,8 +632,8 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <tbody>
         <tr><td>P1 · VIN</td><td><span style="color:var(--pur)">●</span> Buck OUT+ (5 V)</td></tr>
         <tr><td>P1 · GND</td><td>● Buck OUT− and battery −</td></tr>
-        <tr><td>CN1 · IO27</td><td><span style="color:var(--org)">●</span> Divider from controller → display line</td></tr>
-        <tr><td>CN1 · IO22</td><td><span style="color:var(--blu)">●</span> Divider from display → controller line</td></tr>
+        <tr><td>CN1 · IO22</td><td><span style="color:var(--org)">●</span> Divider from controller → display line</td></tr>
+        <tr><td>CN1 · IO27</td><td><span style="color:var(--blu)">●</span> Divider from display → controller line (optional, not read yet)</td></tr>
         <tr><td>P3 · IO35</td><td><span style="color:var(--grn)">●</span> Battery divider junction</td></tr>
         <tr><td>P3 · GND</td><td>● Divider grounds</td></tr>
         <tr><td>P1 · TX, RX</td><td>Leave empty (used by USB)</td></tr>
@@ -669,7 +669,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <rect x="430" y="250" width="180" height="140" rx="12" fill="#f2c230" stroke="#121211" stroke-width="2"/>
     <text class="c" x="520" y="290" style="fill:#121211;stroke:none;font-weight:700">CYD</text>
     <text x="440" y="276" style="fill:#121211;stroke:none;font-size:13px">VIN</text><text x="440" y="306" style="fill:#121211;stroke:none;font-size:13px">GND</text>
-    <text x="558" y="330" style="fill:#121211;stroke:none;font-size:13px">IO27</text><text x="558" y="345" style="fill:#121211;stroke:none;font-size:13px">IO22</text><text x="440" y="360" style="fill:#121211;stroke:none;font-size:13px">IO35</text>
+    <text x="558" y="330" style="fill:#121211;stroke:none;font-size:13px">IO22</text><text x="558" y="345" style="fill:#121211;stroke:none;font-size:13px">IO27</text><text x="440" y="360" style="fill:#121211;stroke:none;font-size:13px">IO35</text>
     <text x="680" y="270" style="font-size:14px">R = divider from step 3</text>
   </svg></div>
   <div class="legend"><span><i style="background:var(--red)"></i>Battery +</span><span><i style="background:var(--blk)"></i>Ground</span><span><i style="background:var(--pur)"></i>5 V</span><span><i style="background:var(--org)"></i>Controller → display data</span><span><i style="background:var(--blu)"></i>Display → controller data</span><span><i style="background:var(--grn)"></i>Battery sense</span></div>
@@ -804,14 +804,14 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     </div>
   </div>
 </div></section>
-<footer><div class="in"><span>TORQ 0.9.1-beta. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
+<footer><div class="in"><span>TORQ 0.9.2-beta. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
 
 <script>
 {
 /* connector face pins */
 const pins=document.getElementById('pins');let ph='';[[120,130],[180,130],[240,130],[120,185],[180,185],[240,185]].forEach(([x,y],i)=>{ph+=`<circle cx="${x}" cy="${y}" r="16" fill="#c9a33a"/><circle cx="${x}" cy="${y}" r="7" fill="#7a5c08"/><text x="${x}" y="${y-24}" class="c" style="font-size:14px;fill:#fff;stroke:none">${i+1}</text>`});pins.innerHTML=ph;
 /* CYD back connectors */
-const conns=[{n:'P1',x:160,y:90,p:['VIN','TX','RX','GND'],c:['var(--pur)','','','var(--blk)'],side:-1},{n:'CN1',x:160,y:200,p:['GND','IO22','IO27','3V3'],c:['','var(--blu)','var(--org)',''],side:-1},{n:'P3',x:420,y:90,p:['GND','IO35','IO22','IO21'],c:['var(--blk)','var(--grn)','',''],side:1}];
+const conns=[{n:'P1',x:160,y:90,p:['VIN','TX','RX','GND'],c:['var(--pur)','','','var(--blk)'],side:-1},{n:'CN1',x:160,y:200,p:['GND','IO22','IO27','3V3'],c:['','var(--org)','var(--blu)',''],side:-1},{n:'P3',x:420,y:90,p:['GND','IO35','IO22','IO21'],c:['var(--blk)','var(--grn)','',''],side:1}];
 let ch='';conns.forEach(k=>{const w=60,h=72;ch+=`<rect x="${k.x}" y="${k.y}" width="${w}" height="${h}" rx="5" fill="#f4f1e6" stroke="#8a7a3a"/><text x="${k.x+w/2}" y="${k.y-8}" class="c" style="font-weight:700;font-size:15px;fill:#4a3c0a;stroke:none">${k.n}</text>`;
  k.p.forEach((p,i)=>{const yy=k.y+11+i*17;ch+=`<rect x="${k.x+6}" y="${yy-5}" width="10" height="10" fill="#b0a070"/><text x="${k.x+20}" y="${yy+5}" style="font-size:12px;fill:#2a2a2a;stroke:none">${p}</text>`;
  if(k.c[i]){const x0=k.side<0?k.x:k.x+w,x1=k.side<0?20:620;ch+=`<path d="M${x0} ${yy}H${(x0+x1)/2}V${yy+i*4}H${x1}" fill="none" stroke="${k.c[i]}" stroke-width="4"/><text x="${k.side<0?24:616}" y="${yy-6+i*4}" style="font-size:13px;text-anchor:${k.side<0?'start':'end'}">${p}</text>`}})});

@@ -1,13 +1,13 @@
 {
   "name": "TORQ",
-  "version": "0.9.1-beta",
+  "version": "0.9.2-beta",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "torq-0.9.1-beta.bin",
+          "path": "torq-0.9.2-beta.bin",
           "offset": 0
         }
       ]
