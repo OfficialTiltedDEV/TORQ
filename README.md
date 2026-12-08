@@ -27,6 +27,7 @@ changed.
 - [Features](#features)
 - [What you need](#what-you-need)
 - [Install](#install)
+- [Phone app](#phone-app)
 - [First ride](#first-ride)
 - [Controls](#controls)
 - [Settings](#settings)
@@ -83,6 +84,23 @@ keep your odometer and settings.
 
 Installing uses Web Serial, which phones, Safari and Firefox don't support. Once TORQ is
 installed, the screen doesn't need a computer.
+
+## Phone app
+
+No screen yet? **[TORQ Ride](https://officialtilteddev.github.io/TORQ/app/)** runs the same dashboard
+in your phone's browser and connects to the G2 over Bluetooth. Nothing to buy or install.
+
+| Phone | Use |
+|---|---|
+| Android | **Chrome** |
+| iPhone | The free **Bluefy** browser from the App Store (Safari can't use Bluetooth from a web page) |
+
+1. Fully close the Kukirin Manager app and switch the scooter on.
+2. Open the link, tap **Connect scooter** and pick your scooter.
+3. Tap the dashboard to switch between needle, digital and arc. The gear button opens settings.
+
+It works in portrait and landscape, keeps the screen on while you ride, and can be added to the
+home screen like an app. The phone keeps its own trip and odometer.
 
 ## First ride
 

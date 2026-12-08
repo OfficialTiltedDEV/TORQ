@@ -172,6 +172,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 .pill.big{font-size:19px;padding:16px 40px;min-height:58px;border:0;cursor:pointer}
 esp-web-install-button{display:block}
 esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
+.phone{display:grid;gap:4px;margin-top:22px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acc);color:var(--mut);text-decoration:none;font-size:15px}
+.phone b{color:var(--ink);font:italic 800 19px "Inter Tight",sans-serif}
+.phone i{color:var(--acc);font-style:normal;font-weight:600}
+.phone:hover{border-color:var(--acc)}
 .bpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
 .bpick button{background:#1a0a0c;border:1px solid #3a1014;color:var(--mut);padding:10px 8px;cursor:pointer;font:inherit;min-height:56px;display:grid;gap:2px;place-content:center}
 .bpick button b{color:var(--ink);font:italic 800 16px "Inter Tight",sans-serif}
@@ -243,7 +247,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <path d="M743.23 768.00 L900.13 768.00 L889.81 809.29 L732.90 809.29Z" fill="#ff1a1a"/>
 <path d="M84.65 842.32 L964.13 842.32 L951.74 859.66 L72.26 859.66Z" fill="#ff1a1a"/>
 </svg>TORQ</a>
-  <div class="navl"><a href="#install">Install</a><a href="#watch">Video</a><a href="#features">Features</a><a href="#routes">Scooters</a><a href="#help">Help</a><a href="#contact">Contact</a></div>
+  <div class="navl"><a href="#install">Install</a><a href="app/">Phone app</a><a href="#watch">Video</a><a href="#features">Features</a><a href="#routes">Scooters</a><a href="#help">Help</a><a href="#contact">Contact</a></div>
   <a class="pill" href="#install">Install free</a>
 </div></div></nav>
 
@@ -284,7 +288,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <span class="chip"><b></b>Free · Beta · Only listens to your scooter</span>
     <h1>A racing dash for your Kukirin G2</h1>
     <p>TORQ turns a 150 kr touch screen into a bright, racing-style speedometer. Speed, battery, motor power, headlight and ride stats come from your G2 over Bluetooth. No wires into the scooter, nothing changed on it.</p>
-    <div class="row"><a class="pill" href="#install">Install free</a><a class="pill alt" href="#watch">Watch it ride</a></div>
+    <div class="row"><a class="pill" href="#install">Install free</a><a class="pill alt" href="app/">No screen? Use your phone</a></div>
     <div class="specs"><div><b>Free</b>firmware, updates included</div><div><b>~150 kr</b>for the screen</div><div><b>2 min</b>install from this page</div></div>
   </div>
   <div class="stage" id="stage">
@@ -325,6 +329,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <section class="sec" id="install"><div class="in">
   <h2>Install in two minutes</h2>
   <p class="lead">Free, straight from this page, nothing to download. Use Chrome or Edge on a computer (Windows, Mac, Linux or ChromeOS).</p>
+  <a class="phone" href="app/"><b>No screen yet? Use your phone.</b><span>TORQ Ride runs the same dashboard in your phone's browser and connects to the G2 over Bluetooth. Android: Chrome. iPhone: the free Bluefy browser.</span><i>Open TORQ Ride →</i></a>
   <div class="inst">
     <ol class="isteps">
       <li><b>Get the screen</b>Search for <strong>ESP32-2432S028R</strong> ("Cheap Yellow Display", 2.8"), about 150 kr on AliExpress. Both versions work: the one with <strong>one micro-USB port</strong>, and the newer one with <strong>two ports</strong> (micro-USB and USB-C). Count the ports, you'll pick the matching one in the installer.</li>

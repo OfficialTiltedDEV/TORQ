@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TORQ Ride</title>
+<meta name="description" content="TORQ Ride: your phone as a racing dashboard for the Kukirin G2. Connects over Bluetooth, nothing to buy.">
+<meta name="theme-color" content="#09090c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   occasion: a racing instrument you trust at 30 km/h
+   IDEA    the TORQ board's own screen, redrawn for a phone on the handlebar
+   PICTURE the live gauge, as large as the phone allows, in portrait or landscape
+   COLOUR  black ground, white ink, TORQ red #ff1a1a; the rider's accent colour drives the gauge
+   TYPE    Inter Tight black italic for numbers and titles, Inter for labels
+   LAYOUT  portrait: bar, gauge, power, two rows of panels. landscape: gauge left, panel grid right */
+:root{--bg:#09090c;--ink:#fff;--mut:#9898ae;--acc:#ff1a1a;--panel:#16161f;--line:#2a2a3c;--panel2:#242455}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{overflow:hidden}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.slant{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+
+/* dashboard */
+#dash{position:fixed;top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);bottom:calc(64px + env(safe-area-inset-bottom,0px));width:auto;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#dash svg{width:100%;height:100%;display:block}
+.ctl{position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom,0px));padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center}
+.ctl .msg{flex:1;min-width:0;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:48px;height:48px;flex:none;border:0;background:var(--panel2);display:grid;place-items:center;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.ib svg{width:22px;height:22px}
+.ib:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (orientation:landscape) and (max-height:560px){
+  #dash{bottom:env(safe-area-inset-bottom,0px);right:calc(68px + env(safe-area-inset-right,0px))}
+  .ctl{left:auto;top:0;width:calc(68px + env(safe-area-inset-right,0px));height:auto;flex-direction:column;justify-content:flex-end;padding:calc(10px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) 10px}
+  .ctl .msg{display:none}
+}
+
+/* start screen */
+.start{position:fixed;inset:0;overflow:auto;background:radial-gradient(700px 500px at 50% -10%,#3d0608 0%,transparent 65%),var(--bg);padding:calc(28px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));display:grid;place-items:start center}
+.start .in{width:100%;max-width:520px;display:grid;gap:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:72px;height:auto;flex:none}
+.brand b{font:italic 900 46px/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.brand b span{color:var(--acc)}
+.start h1{font:italic 900 clamp(32px,8vw,44px)/1.04 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:4px 0 0}
+.start p{margin:0;color:#c9c9d6;font-size:16.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border:0;cursor:pointer;font:italic 800 19px "Inter Tight",sans-serif;padding:0 28px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{background:var(--panel2);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:grid;gap:10px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);padding:12px 14px 12px 58px;position:relative;font-size:15px;color:#c9c9d6}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:11px;width:34px;height:28px;display:grid;place-items:center;background:var(--acc);color:#fff;font:italic 900 16px "Inter Tight",sans-serif;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.steps b{color:#fff}
+.note{background:#2a0b0e;border:1px solid #4a1418;color:#ffd6d6;padding:12px 14px;font-size:14.5px}
+.note b{color:#fff}
+.fine{font-size:13.5px;color:var(--mut)}
+.fine a,.note a{color:#fff}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:14px;justify-self:center}
+
+/* settings sheet */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet .card{width:100%;max-width:560px;max-height:92%;overflow:auto;background:#101017;border-top:3px solid var(--acc);padding:18px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:16px}
+.sheet h2{margin:0;font:italic 900 28px "Inter Tight",sans-serif;display:flex;justify-content:space-between;align-items:center}
+.row{display:grid;gap:7px}
+.row label,.row .lab{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 0;min-width:56px;min-height:44px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:15px;padding:0 8px}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.seg.sw button{min-width:44px;flex:0 0 44px;border-width:2px}
+.seg.sw button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px;background:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#fff;color:#000;font:italic 800 16px "Inter Tight",sans-serif;padding:10px 22px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);max-width:calc(100% - 32px);text-align:center;transition:opacity .25s}
+
+/* intro */
+.intro{position:fixed;inset:0;background:#000;display:grid;place-items:center;pointer-events:none;transition:opacity .35s}
+.intro svg{width:min(70vw,360px);height:auto}
+.intro .nd{transform-origin:60px 60px;animation:sw 1.1s cubic-bezier(.3,.7,.2,1) both}
+.intro .wd{opacity:0;animation:fi .5s .55s ease-out both}
+@keyframes sw{0%{transform:rotate(-140deg)}60%{transform:rotate(20deg)}100%{transform:rotate(0)}}
+@keyframes fi{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.intro .nd,.intro .wd{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+
+<div id="dash" aria-label="Speed dashboard" role="img"></div>
+<div class="ctl" id="ctl" hidden>
+  <button class="ib" id="bset" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+  <span class="msg" id="msg"></span>
+  <button class="ib" id="bfull" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <button class="ib" id="bstop" aria-label="Disconnect"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<section class="start" id="start">
+  <div class="in">
+    <div class="brand" aria-label="TORQ">
+      <svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></svg>
+      <b>TOR<span>Q</span></b>
+    </div>
+    <h1>Your phone is the dashboard.</h1>
+    <p>A racing dash for the Kukirin G2: speed, battery, motor power, headlight and ride stats, straight from the scooter over Bluetooth. Nothing to buy, nothing to wire.</p>
+    <div class="note" id="nobt" hidden></div>
+    <ol class="steps">
+      <li><b>Close the Kukirin app</b> completely (swipe it away). The scooter takes one connection at a time.</li>
+      <li><b>Switch the scooter on</b> and keep the phone close to it.</li>
+      <li><b>Tap Connect</b> and pick your scooter in the list.</li>
+    </ol>
+    <div class="btns">
+      <button class="btn pri" id="bconn">Connect scooter</button>
+      <button class="btn sec" id="bdemo">Try the demo</button>
+      <button class="link" id="ball" hidden>Scooter not in the list? Show all Bluetooth devices</button>
+    </div>
+    <p class="fine">Mount the phone securely and keep your eyes on the road. TORQ only reads data the scooter already sends; it can't change settings or the speed limit. <a href="../">TORQ for the ESP32 screen</a></p>
+  </div>
+</section>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="sth">
+    <h2 id="sth">Settings <button class="ib" id="bclose" aria-label="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h2>
+    <div class="row"><span class="lab" id="l-style">Speedometer</span><div class="seg" id="s-style" aria-labelledby="l-style"></div></div>
+    <div class="row"><span class="lab" id="l-gmax">Gauge max</span><div class="seg" id="s-gmax" aria-labelledby="l-gmax"></div></div>
+    <div class="row"><span class="lab" id="l-warn">Warning speed (the screen edge flashes above it)</span><div class="seg" id="s-warn" aria-labelledby="l-warn"></div></div>
+    <div class="row"><span class="lab" id="l-color">Colour</span><div class="seg sw" id="s-color" aria-labelledby="l-color"></div></div>
+    <div class="row"><span class="lab" id="l-mph">Units</span><div class="seg" id="s-mph" aria-labelledby="l-mph"></div></div>
+    <div class="row"><span class="lab" id="l-awake">Keep the screen on while riding</span><div class="seg" id="s-awake" aria-labelledby="l-awake"></div></div>
+    <div class="two"><button class="btn sec" id="breset">Reset trip</button><button class="btn sec" id="bodo">Reset odometer</button></div>
+    <p class="fine" id="installhint">Add TORQ to your home screen to open it like an app: browser menu, then <b>Add to Home screen</b>.</p>
+  </div>
+</div>
+
+<div class="intro" id="intro" hidden>
+  <svg viewBox="0 0 300 140" aria-hidden="true"><g transform="translate(0,20)"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><g class="nd"><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/></g><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></g>
+  <g class="wd"><text x="120" y="92" font-family="'Inter Tight',sans-serif" font-style="italic" font-weight="900" font-size="64" fill="#fff" letter-spacing="-2">TOR<tspan fill="#ff1a1a">Q</tspan></text><path d="M124 106h166l-4 8H120z" fill="#ff1a1a"/></g></svg>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+"use strict";
+/* ---------- settings (same choices and indexes as the ESP32 firmware) ---------- */
+const MAXV=[30,40,50,60,80],WARNV=[0,20,25,30,35,40],STYLEN=['Digital','Needle','Arc'],
+  COLN=['Red','Orange','Lime','Cyan','Purple','White'],COLV=['#ff0000','#ff8000','#80ff00','#00ffff','#a000ff','#ffffff'];
+const S={style:1,gmax:2,warn:2,color:0,mph:0,awake:1};
+const LIM={style:3,gmax:5,warn:6,color:6,mph:2,awake:2};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+Object.assign(S,(o=>{const r={};for(const k in LIM)if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<LIM[k])r[k]=o[k];return r})(store.get('torq-app-set',{})));
+
+/* ride stats: real ones persist, the demo has its own */
+const real=Object.assign({trip:0,odo:0,ride:0,max:0},store.get('torq-app-ride',{}));
+const demo={trip:3.42,odo:412.7,ride:1385,max:31.2};
+let R=real;
+
+/* ---------- live state ---------- */
+let mode='idle';            // idle | ble | demo
+let link='search';          // search | live
+let speed=0,disp=0,battV=0,load=0,light=false,lastPkt=0,sweepT0=0,demoBatt=53.6,dThr=0;
+const PANEL='#242455',MUT='#9292aa',INK='#fff',YEL='#ffff00',RED='#ff0000',OK='#00ff00';
+const uf=()=>S.mph?0.621371:1,su=()=>S.mph?'MPH':'KM/H',du=()=>S.mph?'MI':'KM',acc=()=>COLV[S.color];
+const hot=()=>S.color===0?YEL:RED,onAcc=()=>(S.color===0||S.color===4)?INK:'#000';
+const dim=c=>{if(c===INK)return PANEL;const n=parseInt(c.slice(1),16);return `rgb(${(n>>16)/4|0},${(n>>8&255)/4|0},${(n&255)/4|0})`};
+const over=v=>WARNV[S.warn]&&v>WARNV[S.warn]*uf();
+const fmt=s=>s<3600?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,'0')}`;
+function cellPct(v){const V=[3.3,3.4,3.5,3.6,3.7,3.8,3.9,4,4.1,4.2],P=[0,5,12,25,40,55,68,80,90,100];
+  if(v<=V[0])return 0;for(let i=1;i<10;i++)if(v<=V[i])return P[i-1]+(P[i]-P[i-1])*(v-V[i-1])/(V[i]-V[i-1]);return 100}
+
+/* ---------- drawing (the board's look, laid out for a phone) ---------- */
+const F="font-family=\"Inter,sans-serif\"",FB="font-family=\"'Inter Tight',Inter,sans-serif\" font-weight=\"800\" font-style=\"italic\"";
+const TX=(x,y,sz,fill,txt,ex='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${fill}" ${F} ${ex}>${txt}</text>`;
+const TB=(x,y,sz,fill,txt,ex='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${fill}" ${FB} ${ex}>${txt}</text>`;
+const slant=(x,y,w,h,k,c)=>`<path d="M${x+k} ${y}H${x+w+k}L${x+w} ${y+h}H${x}Z" fill="${c}"/>`;
+const f1=n=>n.toFixed(1);
+function panel(x,y,w,h,l,v,ls,vs){return slant(x,y,w,h,10,PANEL)+slant(x,y,5,h,10,acc())+TX(x+20,y+ls+8,ls,MUT,l,'font-weight="600"')+TB(x+16,y+h-12,vs,INK,v)}
+function lamp(x,y,c,k){return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M8 0a8 8 0 0 1 0 17Z" fill="${c}"/><rect x="6" width="3" height="17" fill="${c}"/>`+[0,1,2].map(i=>`<rect x="-9" y="${2+i*6}" width="7" height="2" fill="${c}"/>`).join('')+'</g>'}
+function sector(G,a0,a1,r0,r1,c){const P=(a,r)=>[G.x+r*Math.cos(a*Math.PI/180),G.y+r*Math.sin(a*Math.PI/180)];
+  const[x0,y0]=P(a0,r1),[x1,y1]=P(a1,r1),[x2,y2]=P(a1,r0),[x3,y3]=P(a0,r0),L=a1-a0>180?1:0;
+  return `<path d="M${f1(x0)} ${f1(y0)}A${r1} ${r1} 0 ${L} 1 ${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}A${r0} ${r0} 0 ${L} 0 ${f1(x3)} ${f1(y3)}Z" fill="${c}"/>`}
+const segCol=(sv,v,m,n)=>{const w=WARNV[S.warn]*uf(),red=w&&sv>=w,on=v>sv+m/n*.5;return on?(red||over(v)?hot():acc()):dim(red?hot():acc())};
+
+function topBar(W,v,sweep){
+  const pct=battV>1?Math.round(cellPct(battV/13)):0,bc=pct>40?OK:pct>15?YEL:RED,lit=sweep?10:Math.ceil(pct/10);let s='';
+  for(let i=0;i<10;i++)s+=slant(10+i*13,6,9,24,4,i<lit?bc:PANEL);
+  s+=TB(148,27,21,INK,battV>1?pct+'%':'--')+TX(204,26,15,MUT,battV>1?battV.toFixed(1)+'V':'');
+  if(light)s+=lamp(W-128,6,'#5ab8ff',1.3);
+  const[t,bg,fg]=sweep?['READY',acc(),onAcc()]:mode==='demo'?['DEMO',acc(),onAcc()]:link==='live'?['LIVE',OK,'#000']:link==='nodata'?['NO DATA',RED,'#fff']:['SEARCH',YEL,'#000'];
+  return s+slant(W-104,4,94,28,8,bg)+TX(W-57,24,15,fg,t,'text-anchor="middle" font-weight="700"');
+}
+function gauge(G,v,needle){
+  const m=MAXV[S.gmax],md=m*uf(),A0=150,SW=240,N=24,st=SW/N;let g='';
+  const vv=v/uf();                                         // the scale is in km/h; labels and number in the chosen unit
+  for(let i=0;i<N;i++)g+=sector(G,A0+i*st+1.2,A0+(i+1)*st-1.2,G.r0,G.r1,segCol(md*i/N,v,md,N));
+  g+=sector(G,A0,A0+SW,G.r0-8,G.r0-5,PANEL);
+  const P=(a,r)=>[G.x+r*Math.cos(a*Math.PI/180),G.y+r*Math.sin(a*Math.PI/180)];
+  for(let t=0;t<=m;t+=10){if(!needle&&t!==0&&t!==m)continue;
+    const a=A0+SW*t/m;let[x,y]=P(a,needle?G.r0-G.tk*1.6:(G.r0+G.r1)/2);if(!needle)y+=G.tk*1.1;
+    g+=TX(f1(x),f1(y+G.tk*.35),G.tk,WARNV[S.warn]&&t>WARNV[S.warn]?hot():MUT,Math.round(t*uf()),'text-anchor="middle" font-weight="600"')}
+  const nc=over(v)?hot():INK;
+  if(needle){const a=A0+SW*Math.min(Math.max(vv,0),m)/m,[tx,ty]=P(a,G.r1+4),[lx,ly]=P(a+90,G.r1*.06),[bx,by]=P(a+180,G.r1*.16),[rx,ry]=P(a-90,G.r1*.06);
+    g+=`<path d="M${f1(tx)} ${f1(ty)}L${f1(lx)} ${f1(ly)}L${f1(bx)} ${f1(by)}L${f1(rx)} ${f1(ry)}Z" fill="${over(v)?hot():acc()}"/>`;
+    g+=`<circle cx="${G.x}" cy="${G.y}" r="${G.r1*.13}" fill="${PANEL}" stroke="${acc()}" stroke-width="2"/><circle cx="${G.x}" cy="${G.y}" r="${G.r1*.035}" fill="#fff"/>`;
+    g+=TB(G.x,G.ny,G.ns,nc,Math.round(v),'text-anchor="middle" letter-spacing="-2"')+TX(G.x,G.ny+G.us+8,G.us,MUT,su(),'text-anchor="middle" font-weight="600"');
+  }else g+=TB(G.x,G.y+G.r1*.32,G.r1*.95,nc,Math.round(v),'text-anchor="middle" letter-spacing="-4"')+TX(G.x,G.y+G.r1*.32+G.us+12,G.us,MUT,su(),'text-anchor="middle" font-weight="600"');
+  return g;
+}
+function digital(D,v){
+  let s=TB(D.x,D.y,D.size,over(v)?hot():acc(),Math.round(v),'text-anchor="middle" letter-spacing="-6"')+TX(D.x,D.y+D.us+10,D.us,MUT,su(),'text-anchor="middle" font-weight="600"');
+  const m=MAXV[S.gmax]*uf(),n=19,w=(D.bw-n*3)/n;for(let i=0;i<n;i++)s+=slant(D.bx+i*(w+3),D.by,w,D.bh,5,segCol(m*i/n,v,m,n));
+  return s+TX(D.bx+D.bw,D.by+D.bh+26,16,MUT,`PEAK <tspan fill="#fff" font-weight="700">${Math.round(R.max*uf())}</tspan>`,'text-anchor="end" font-weight="600"');
+}
+function power(P,p){const lit=Math.ceil(Math.min(1,Math.max(0,p))*P.n);let s='';
+  for(let i=0;i<P.n;i++){let c=i<P.n*.6?acc():i<P.n*.8?YEL:RED;if(S.color===0&&i<P.n*.8)c=i<P.n*.6?INK:YEL;
+    s+=P.horiz?slant(P.x+i*(P.w+P.gap),P.y,P.w,P.h,4,i<lit?c:dim(c)):slant(P.x,P.y-i*(P.h+P.gap),P.w,P.h,4,i<lit?c:dim(c))}
+  return s+TX(P.lx,P.ly,12,MUT,'POWER','font-weight="700" letter-spacing="1"')}
+
+let VW=400,VH=700,lastKey='';
+function layout(){
+  const el=document.getElementById('dash'),w=el.clientWidth||innerWidth,h=el.clientHeight||innerHeight;
+  if(h>=w*1.15){VW=400;VH=Math.max(640,Math.min(860,Math.round(400*h/w)));return 'p'}
+  VW=Math.max(720,Math.min(900,Math.round(400*w/h)));VH=400;return 'l'
+}
+function frame(now){
+  const ori=layout(),W=VW,H=VH;
+  const sweep=now-sweepT0<1100;
+  const v=sweep?MAXV[S.gmax]*uf()*Math.sin(Math.PI*(now-sweepT0)/1100):disp*uf();
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#000"/>`;
+  s+=topBar(W,v,sweep);
+  const avg=R.ride>5?R.trip/(R.ride/3600):0;
+  const cards=[['TRIP '+du(),(R.trip*uf()).toFixed(2)],['ODO '+du(),Math.floor(R.odo*uf())],['RIDE',fmt(R.ride)],
+               ['MAX '+su(),(R.max*uf()).toFixed(1)],['AVG '+su(),(avg*uf()).toFixed(1)],['BATTERY',battV>1?battV.toFixed(1)+' V':'--']];
+  const pw=sweep?v/(MAXV[S.gmax]*uf()):load;
+  if(ori==='p'){
+    const oy=Math.max(0,(H-700)/2)*.5,g={x:200,y:250+oy,r0:132,r1:162,tk:18,ny:390+oy,ns:104,us:18};
+    s+=S.style===0?digital({x:200,y:300+oy,size:230,us:20,bx:16,by:350+oy,bw:368,bh:30},v):gauge(g,v,S.style===1);
+    s+=power({horiz:true,x:16,y:466+oy+(H-700)*.25,w:15.4,h:18,gap:3,n:20,lx:18,ly:456+oy+(H-700)*.25},pw);
+    const py=500+oy+(H-700)*.5;
+    cards.forEach(([l,val],i)=>{s+=panel(8+(i%3)*130,py+Math.floor(i/3)*96,118,84,l,val,13,i===5?24:32)});
+  }else{
+    const gx=Math.min(250,W*.29),g={x:gx,y:228,r0:124,r1:152,tk:16,ny:322,ns:70,us:15};
+    s+=S.style===0?digital({x:gx,y:250,size:200,us:17,bx:20,by:296,bw:gx*2-40,bh:26},v):gauge(g,v,S.style===1);
+    const px=gx*2+12;
+    s+=power({horiz:false,x:px,y:362,w:20,h:21,gap:9,n:10,lx:px-4,ly:56},pw);
+    const cx=px+44,cw=(W-cx-10-12)/2;
+    cards.forEach(([l,val],i)=>{s+=panel(cx+(i%2)*(cw+12),46+Math.floor(i/2)*118,cw,104,l,val,14,i===5?30:40)});
+  }
+  if(!sweep&&over(v)&&Math.floor(now/200)%2)s+=`<rect x="2" y="2" width="${W-4}" height="${H-4}" fill="none" stroke="${hot()}" stroke-width="6"/>`;
+  s+='</svg>';
+  if(s!==lastKey){dashEl.innerHTML=s;lastKey=s}
+}
+const dashEl=document.getElementById('dash');
+
+/* ---------- the scooter over Web Bluetooth ---------- */
+let dev=null,want=false,retry=0,retryT=null;
+function onPacket(e){
+  const v=e.target.value,d=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);feed(d);
+}
+function feed(d){                                     // same decoding as the firmware's g2_ble.h
+  if(d.length!==20)return;const u16=i=>d[i]|(d[i+1]<<8);
+  if(d[0]===0x27&&d[1]===0x22){const vb=u16(4)/100;if(vb>20&&vb<80)battV=battV<1?vb:battV*.9+vb*.1;
+    load=Math.min(1,u16(6)/500);const k=u16(12);if(k<=120)speed=k;light=!!(d[18]&8)}
+  else if(d[0]===0xF2&&d[1]===0xB0){load=Math.min(1,u16(5)/500);light=!!(d[17]&8)}
+  else return;
+  lastPkt=performance.now();if(mode==='ble'&&link!=='live'){link='live';setMsg('Connected to '+(dev&&dev.name||'scooter'))}
+}
+async function connect(all){
+  if(!navigator.bluetooth){showNoBt();return}
+  try{
+    dev=await navigator.bluetooth.requestDevice(all?{acceptAllDevices:true,optionalServices:[0xfff0]}:{filters:[{services:[0xfff0]}],optionalServices:[0xfff0]});
+  }catch(e){if(e.name!=='NotFoundError')toast(e.message||'Bluetooth error');document.getElementById('ball').hidden=false;return}
+  dev.addEventListener('gattserverdisconnected',()=>{if(!want)return;link='search';toast('Connection lost. Reconnecting…');later()});
+  want=true;R=real;begin('ble');gatt();
+}
+async function gatt(){
+  if(!want||!dev)return;link='search';setMsg('Connecting to '+(dev.name||'scooter')+'…');
+  try{const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(0xfff0),ch=await svc.getCharacteristic(0xfff2);
+    ch.addEventListener('characteristicvaluechanged',onPacket);await ch.startNotifications();retry=0;lastPkt=performance.now();link='live';
+    setMsg('Connected to '+(dev.name||'scooter'));
+  }catch(e){setMsg((e&&e.message)||'Could not connect');later()}
+}
+function later(){clearTimeout(retryT);if(want)retryT=setTimeout(gatt,Math.min(8000,1000*2**retry++))}
+function stop(){want=false;clearTimeout(retryT);try{dev&&dev.gatt.connected&&dev.gatt.disconnect()}catch(e){}
+  mode='idle';saveRide();releaseAwake();show('start')}
+
+/* ---------- screen on, full screen ---------- */
+let wl=null;
+async function keepAwake(){if(!S.awake||mode==='idle'||!('wakeLock' in navigator))return;try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function releaseAwake(){try{wl&&wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake();else saveRide()});
+
+/* ---------- main loop ---------- */
+let last=performance.now(),saveT=0;
+function tick(){
+  const now=performance.now(),dt=Math.min(.5,(now-last)/1000);last=now;
+  if(mode==='demo'){const t=now/1000,target=Math.max(0,18+12*Math.sin(t/6)+3*Math.sin(t*1.3));const prev=speed;speed+=(target-speed)*Math.min(1,dt*1.6);if(speed<.3)speed=0;
+    load+=(Math.min(1,Math.max(0,.15+(speed-prev)/Math.max(dt,.01)*.08+speed/110))-load)*.3;demoBatt=Math.max(39,demoBatt-.00004);battV=demoBatt-load*.8;light=true}
+  if(mode==='ble'&&link==='live'&&now-lastPkt>1500){link='nodata';setMsg('No data from the scooter. Is it switched on?')}
+  if(mode==='ble'&&link!=='live'){speed=0;if(load>0)load=0}
+  disp+=(speed-disp)*Math.min(1,dt*6);if(Math.abs(disp-speed)<.05)disp=speed;
+  if(mode!=='idle'&&speed>1&&(mode==='demo'||link==='live')){const km=speed/3600*dt;R.trip+=km;R.odo+=km;R.ride+=dt;R.max=Math.max(R.max,speed)}
+  if(mode!=='idle')frame(now);
+  if(mode==='ble'&&now-saveT>5000){saveT=now;saveRide()}
+  setTimeout(()=>requestAnimationFrame(tick),now-sweepT0<1100?16:50);
+}
+function saveRide(){if(R===real)store.set('torq-app-ride',real)}
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);
+function show(which){$('start').hidden=which!=='start';$('ctl').hidden=which!=='dash';$('dash').hidden=which!=='dash'}
+function setMsg(t){$('msg').textContent=t}
+let toastT;function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{el.style.opacity=0;setTimeout(()=>el.hidden=true,260)},2200)}
+function begin(m){
+  mode=m;speed=disp=0;load=0;battV=m==='demo'?demoBatt:0;light=false;link=m==='demo'?'live':'search';lastKey='';
+  show('dash');setMsg(m==='demo'?'Demo ride. Tap ✕ to go back.':'Looking for the scooter…');keepAwake();
+  const intro=$('intro');intro.hidden=false;intro.style.opacity=1;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>{intro.style.opacity=0;setTimeout(()=>{intro.hidden=true},360);sweepT0=performance.now()},reduce?400:1500);
+  sweepT0=performance.now()+(reduce?400:1500);
+}
+function showNoBt(){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const n=$('nobt');n.hidden=false;
+  n.innerHTML=ios?'<b>iPhone:</b> Safari can\'t use Bluetooth from a web page. Install the free <b>Bluefy</b> browser from the App Store and open this page in it.'
+    :'<b>This browser can\'t use Bluetooth.</b> Open this page in <b>Chrome</b> on Android (or Chrome / Edge on a computer).';
+  $('bconn').disabled=true;
+}
+if(!navigator.bluetooth)showNoBt();
+$('bconn').addEventListener('click',()=>connect(false));
+$('ball').addEventListener('click',()=>connect(true));
+$('bdemo').addEventListener('click',()=>{R=demo;begin('demo')});
+$('bstop').addEventListener('click',stop);
+$('bfull').addEventListener('click',()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>{})});
+if(!document.documentElement.requestFullscreen)$('bfull').hidden=true;
+
+/* tap the dashboard: change speedometer style */
+dashEl.addEventListener('click',()=>{S.style=(S.style+1)%3;store.set('torq-app-set',S);lastKey='';toast(STYLEN[S.style])});
+
+/* settings sheet */
+function seg(id,key,labels,swatch){const el=$(id);el.innerHTML='';labels.forEach((l,i)=>{const b=document.createElement('button');b.type='button';
+  b.setAttribute('aria-pressed',S[key]===i);if(swatch){b.style.setProperty('--c',COLV[i]);b.style.background=COLV[i];b.setAttribute('aria-label',l)}else b.textContent=l;
+  b.addEventListener('click',()=>{S[key]=i;store.set('torq-app-set',S);[...el.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));lastKey='';if(key==='awake'){i?keepAwake():releaseAwake()}});el.appendChild(b)})}
+function buildSheet(){const u=S.mph?' mph':'';
+  seg('s-style','style',STYLEN);seg('s-gmax','gmax',MAXV.map(v=>String(Math.round(v*uf()))));
+  seg('s-warn','warn',WARNV.map(v=>v?String(Math.round(v*uf())):'Off'));seg('s-color','color',COLN,true);
+  seg('s-mph','mph',['km/h','mph']);seg('s-awake','awake',['Off','On'])}
+$('bset').addEventListener('click',()=>{buildSheet();$('sheet').hidden=false;$('bclose').focus()});
+$('s-mph').addEventListener('click',()=>setTimeout(buildSheet,0));
+const closeSheet=()=>{$('sheet').hidden=true;$('bset').focus()};
+$('bclose').addEventListener('click',closeSheet);
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+$('breset').addEventListener('click',()=>{R.trip=0;R.ride=0;R.max=0;saveRide();lastKey='';toast('Trip reset')});
+$('bodo').addEventListener('click',()=>{if($('bodo').dataset.sure){R.odo=0;saveRide();lastKey='';toast('Odometer reset');delete $('bodo').dataset.sure;$('bodo').textContent='Reset odometer'}
+  else{$('bodo').dataset.sure=1;$('bodo').textContent='Tap again to reset';setTimeout(()=>{delete $('bodo').dataset.sure;$('bodo').textContent='Reset odometer'},3000)}});
+addEventListener('pagehide',saveRide);
+if(matchMedia('(display-mode: standalone)').matches)$('installhint').hidden=true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.TORQ={feed:d=>feed(Uint8Array.from(d)),start:m=>{R=m==='demo'?demo:real;begin(m)}};   // test hooks: push a captured packet, start without a device
+show('start');requestAnimationFrame(tick);
+</script>
+</body>
+</html>
