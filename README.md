@@ -53,7 +53,7 @@ changed.
 - **Ride stats page:** top speed, moving average, trip, ride time, odometer and battery voltage
 - **TORQ intro** with a needle sweep every time the scooter powers on
 - **Settings on the touch screen,** saved between rides
-- **Wireless:** connects the same way the Kukirin Manager app does
+- **Wireless:** connects to the scooter over Bluetooth, no wires
 
 <p>
   <img src="docs/screen-warning.png" width="32%" alt="Warning speed">
@@ -95,7 +95,7 @@ in your phone's browser and connects to the G2 over Bluetooth. Nothing to buy or
 | Android | **Chrome** |
 | iPhone | The free **Bluefy** browser from the App Store (Safari can't use Bluetooth from a web page) |
 
-1. Fully close the Kukirin Manager app and switch the scooter on.
+1. Fully close any other app connected to the scooter and switch the scooter on.
 2. Open the link, tap **Connect scooter** and pick your scooter.
 3. Tap the dashboard to switch between needle, digital and arc. The gear button opens settings.
 
@@ -105,7 +105,7 @@ home screen like an app. The phone keeps its own trip and odometer.
 ## First ride
 
 1. Mount the screen and power it from the USB power bank.
-2. **Fully close the Kukirin Manager app** on your phone (swipe it away). The G2 accepts only one
+2. **Fully close any other app connected to the scooter** on your phone (swipe it away). The G2 accepts only one
    Bluetooth connection at a time.
 3. Switch the scooter on. TORQ plays its intro, searches for the scooter and shows **LIVE** in the
    top corner when it's connected, usually within a few seconds.
@@ -152,7 +152,7 @@ on, and a status tag:
 | Tag | Meaning |
 |---|---|
 | **LIVE** | Connected and receiving data from the scooter |
-| **SEARCH** | Looking for the scooter. Close the Kukirin app and switch the scooter on. |
+| **SEARCH** | Looking for the scooter. Close other apps connected to it and switch the scooter on. |
 | **NO DATA** | Connected, but no data has arrived for a moment |
 
 **Right edge:** the motor power bar. **Bottom:** trip distance, odometer and ride time.
@@ -161,11 +161,11 @@ on, and a status tag:
 
 | Scooter | Status |
 |---|---|
-| **Kukirin G2** that connects to the Kukirin Manager app | Works out of the box over Bluetooth |
+| **Kukirin G2** with Bluetooth | Works out of the box over Bluetooth |
 | Kukirin G2 Master 2025, Version C (controller `C-LENZOD52V25A-FM-G2-Master`) | Supported through a wired connection. Needs soldering and a custom build. |
-| G2 Pro, G2 Max, older G2 Master, G2 without the app | Not supported yet |
+| G2 Pro, G2 Max, older G2 Master, G2 without Bluetooth | Not supported yet |
 
-A quick test: if your scooter connects to Kukirin Manager, TORQ should work with it. If you
+A quick test: if your scooter connects to a phone over Bluetooth, TORQ should work with it. If you
 have a model that isn't supported yet, get in touch through the website.
 
 ## Troubleshooting
@@ -188,7 +188,7 @@ installing starts.
 <details>
 <summary><b>TORQ says SEARCH and never connects</b></summary>
 
-- Fully close the Kukirin Manager app. The scooter only accepts one connection.
+- Fully close any other app connected to the scooter. The scooter only accepts one connection.
 - Switch the scooter off and on again.
 - Keep the screen within a couple of metres of the scooter while it searches.
 </details>

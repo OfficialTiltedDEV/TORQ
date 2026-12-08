@@ -335,7 +335,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <li><b>Get the screen</b>Search for <strong>ESP32-2432S028R</strong> ("Cheap Yellow Display", 2.8"), about 150 kr on AliExpress. Both versions work: the one with <strong>one micro-USB port</strong>, and the newer one with <strong>two ports</strong> (micro-USB and USB-C). Count the ports, you'll pick the matching one in the installer.</li>
       <li><b>Plug it in</b>Connect it to your computer with a USB cable that carries data. Many phone-charging cables don't.</li>
       <li><b>Pick your board and click Install</b>Choose how many USB ports your board has, click Install, then choose the port called <em>USB Serial</em>, <em>CH340</em> or <em>wchusbserial</em>, then Install. It takes about a minute. The screen restarts with the TORQ intro.</li>
-      <li><b>Ride</b>Power the screen from a small USB power bank on the handlebar. Close the Kukirin app, switch the scooter on, and wait for <strong>LIVE</strong> in the top corner.</li>
+      <li><b>Ride</b>Power the screen from a small USB power bank on the handlebar. Close any other app connected to the scooter, switch it on, and wait for <strong>LIVE</strong> in the top corner.</li>
     </ol>
     <div class="ibox">
       <svg class="ilogo" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></svg>
@@ -372,24 +372,24 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <div class="tile"><h3>Power and light</h3><p>A power bar from the motor load the scooter reports, and a lamp icon while the headlight is on.</p></div>
     <div class="tile s2"><h3>TORQ intro</h3><p>A logo animation and needle sweep every time the scooter powers on. Tap to skip it.</p></div>
     <div class="tile s2"><h3>Settings on the screen</h3><p>Hold the touch screen for a second. Every choice is saved, so it's still there next ride.</p></div>
-    <div class="tile s2"><h3>Wireless, and safe</h3><p>Connects to the G2 over Bluetooth the same way the Kukirin app does, and only listens. It can't change your scooter's settings or speed limit.</p></div>
+    <div class="tile s2"><h3>Wireless, and safe</h3><p>Connects to the G2 over Bluetooth and only listens. It can't change your scooter's settings or speed limit.</p></div>
   </div>
 </div></section>
 <section class="sec" id="routes" style="padding-top:0"><div class="in">
   <h2>Does it fit my scooter?</h2>
-  <p class="lead">The G2 family uses different electronics depending on model and year. The easiest test: if your scooter connects to the Kukirin Manager app, TORQ works out of the box.</p>
+  <p class="lead">The G2 family uses different electronics depending on model and year. The easiest test: if your scooter connects to a phone over Bluetooth, TORQ works out of the box.</p>
   <div class="routes">
-    <article class="route rec"><span class="tag">Works out of the box</span><h3>Kukirin G2 with the app</h3><p>The regular G2 that pairs with Kukirin Manager. TORQ connects over Bluetooth like the app does. Nothing to wire or open up.</p><dl><dt>You need</dt><dd>The screen and a USB power bank</dd><dt>Setup</dt><dd>Install from this page</dd></dl><a class="pill" href="#install">Install</a></article>
+    <article class="route rec"><span class="tag">Works out of the box</span><h3>Kukirin G2 with Bluetooth</h3><p>The regular G2 that connects to a phone. TORQ reads it over Bluetooth. Nothing to wire or open up.</p><dl><dt>You need</dt><dd>The screen and a USB power bank</dd><dt>Setup</dt><dd>Install from this page</dd></dl><a class="pill" href="#install">Install</a></article>
     <article class="route"><span class="tag ok">Advanced</span><h3>G2 Master 2025 Version C</h3><p>Controller labelled <code>C-LENZOD52V25A-FM-G2-Master</code>. Works through one data wire, so it needs soldering and a firmware build of your own.</p><dl><dt>You need</dt><dd>Screen, resistors, a 5 V converter</dd><dt>Setup</dt><dd>Wired guide below</dd></dl><a class="pill alt" href="#guide">Wired guide</a></article>
-    <article class="route"><span class="tag">Not yet</span><h3>Other G2 versions</h3><p>G2 Pro, G2 Max, older G2 Master, or a G2 without the app. Support can be added once someone records their scooter's data.</p><dl><dt>You can</dt><dd>Tell us your model</dd></dl><a class="pill alt" href="#contact">Tell us</a></article>
+    <article class="route"><span class="tag">Not yet</span><h3>Other G2 versions</h3><p>G2 Pro, G2 Max, older G2 Master, or a G2 without Bluetooth. Support can be added once someone records their scooter's data.</p><dl><dt>You can</dt><dd>Tell us your model</dd></dl><a class="pill alt" href="#contact">Tell us</a></article>
   </div>
 </div></section>
 <section class="sec" id="help"><div class="in">
   <h2>Help</h2>
   <div class="faq">
-    <details><summary>Can TORQ change or damage my scooter?</summary><p>No. On the scooter it only listens: it subscribes to the data the G2 already sends to the Kukirin app and never sends commands. It can't change settings, the speed limit or anything else.</p></details>
-    <details><summary>Which scooters does it work with?</summary><p>The regular Kukirin G2 that connects to the Kukirin Manager app. The G2 Master 2025 Version C works through the wired guide. Other versions aren't supported yet. <a href="#contact">Tell us your model</a>.</p></details>
-    <details><summary>It says SEARCH and never connects.</summary><p>The G2 accepts one Bluetooth connection at a time, so fully close the Kukirin app (swipe it away) and switch the scooter off and on. Keep the screen within a couple of metres while it searches.</p></details>
+    <details><summary>Can TORQ change or damage my scooter?</summary><p>No. On the scooter it only listens: it subscribes to the data the G2 already sends over Bluetooth and never sends commands. It can't change settings, the speed limit or anything else.</p></details>
+    <details><summary>Which scooters does it work with?</summary><p>The regular Kukirin G2 with Bluetooth. The G2 Master 2025 Version C works through the wired guide. Other versions aren't supported yet. <a href="#contact">Tell us your model</a>.</p></details>
+    <details><summary>It says SEARCH and never connects.</summary><p>The G2 accepts one Bluetooth connection at a time, so fully close any other app connected to the scooter (swipe it away) and switch the scooter off and on. Keep the screen within a couple of metres while it searches.</p></details>
     <details><summary>Which browser do I need to install it?</summary><p>Chrome or Edge on a computer. Installing uses Web Serial, which phones, Safari and Firefox don't offer. Once installed, the screen needs no computer.</p></details>
     <details><summary>How do I power it on the scooter?</summary><p>The easiest way is a small USB power bank with a short cable, strapped to the handlebar. To power it from the scooter's battery you need a 5 V converter; see the wired guide.</p></details>
     <details><summary>My board has two USB ports. Does it work?</summary><p>Yes. Boards with micro-USB and USB-C use an ST7789 screen chip instead of the ILI9341, so choose <strong>Two USB ports</strong> above the Install button. If the colours still look wrong, hold the screen for 1 second, open settings and tap <strong>SCREEN</strong> until they look right. The board restarts after each change and remembers it.</p></details>
@@ -435,7 +435,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 </div></section>
 <section class="sec guide" id="bluetooth"><div class="in">
   <h2>How it talks to the G2</h2>
-  <p class="lead">The cheapest way in for a G2 that pairs with a phone app. The scooter sends its data on Bluetooth service <code>FFF0</code>, characteristic <code>FFF2</code>, about three times a second. The CYD only has to subscribe; it never sends anything.</p>
+  <p class="lead">The cheapest way in for a G2 with Bluetooth. The scooter sends its data on Bluetooth service <code>FFF0</code>, characteristic <code>FFF2</code>, about three times a second. The CYD only has to subscribe; it never sends anything.</p>
   <div class="cols" style="margin-top:28px">
     <figure class="ill"><svg viewBox="0 0 640 300" aria-label="CYD connecting to the scooter over Bluetooth">
       <rect x="20" y="70" width="190" height="140" rx="12" fill="#f2c230"/><rect x="34" y="82" width="162" height="116" rx="4" fill="#0b0b0b"/>
@@ -450,11 +450,11 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <text class="c" x="520" y="296" class="m">Kukirin G2</text>
       <rect x="560" y="170" width="54" height="96" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M572 200l30 36M602 200l-30 36" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
       <text class="c" x="587" y="160" style="font-size:14px">app closed</text>
-    </svg><figcaption>One connection at a time: close the phone app so the CYD can connect.</figcaption></figure>
+    </svg><figcaption>One connection at a time: close other apps connected to the scooter so the CYD can connect.</figcaption></figure>
     <div>
       <ol class="do">
         <li>Install TORQ with the button in <a href="#install">Install</a>.</li>
-        <li>Close the phone app completely. The scooter takes one connection at a time.</li>
+        <li>Close any other app connected to the scooter completely. The scooter takes one connection at a time.</li>
         <li>Switch the scooter on. The CYD finds it within a few seconds and the corner shows <b>LIVE</b>.</li>
         <li>Check the speed against the stock display on a short ride.</li>
         <li>Not found? Send <code>mode ble</code> over USB serial to list nearby devices, then pick yours with <code>ble aa:bb:cc:dd:ee:ff</code>.</li>
