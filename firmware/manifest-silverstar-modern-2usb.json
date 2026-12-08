@@ -1,0 +1,16 @@
+{
+  "name": "TORQ Silverstar V1 modern (two-port board)",
+  "version": "0.9.4-beta",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "torq-0.9.4-beta-silverstar-modern-2usb.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

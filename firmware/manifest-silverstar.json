@@ -1,13 +1,13 @@
 {
-  "name": "TORQ Silverstar V1",
-  "version": "0.9.3-beta",
+  "name": "TORQ Silverstar V1 classic",
+  "version": "0.9.4-beta",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "torq-0.9.3-beta-silverstar.bin",
+          "path": "torq-0.9.4-beta-silverstar.bin",
           "offset": 0
         }
       ]
