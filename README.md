@@ -17,7 +17,7 @@ changed.
   <img src="docs/screen-arc.png" width="32%" alt="Arc gauge">
 </p>
 
-> **Beta (0.9.0).** TORQ is new and still being tested on real scooters. Expect rough edges,
+> **Beta (0.9.1).** TORQ is new and still being tested on real scooters. Expect rough edges,
 > and screens and settings may change. Updates are free and installed the same way.
 
 ---
@@ -64,8 +64,8 @@ changed.
 
 | Part | Notes | Price |
 |---|---|---|
-| **ESP32-2432S028R** "Cheap Yellow Display" | 2.8" touch screen. Get the version with **one micro-USB port**. Boards with two USB ports use a different screen chip and aren't supported yet. | ~150 kr |
-| USB data cable | Micro-USB. Many phone-charging cables only carry power and won't work for installing. | |
+| **ESP32-2432S028R** "Cheap Yellow Display" | 2.8" touch screen. Both versions work: **one micro-USB port**, or **two ports** (micro-USB + USB-C). Count the ports; the installer asks which one you have. | ~150 kr |
+| USB data cable | Micro-USB (or USB-C on two-port boards). Many phone-charging cables only carry power and won't work for installing. | |
 | Small USB power bank | Powers the screen on the handlebar. | |
 | A mount | Any phone or handlebar mount that holds a 2.8" board. | |
 | A computer with Chrome or Edge | Only for installing. Windows, Mac, Linux or ChromeOS. | |
@@ -74,8 +74,9 @@ changed.
 
 1. Open **[officialtilteddev.github.io/TORQ](https://officialtilteddev.github.io/TORQ/)** in **Chrome** or **Edge** on a computer.
 2. Plug the screen into the computer with the USB data cable.
-3. Click **Install TORQ** and choose the port called *USB Serial*, *CH340* or *wchusbserial*.
-4. Click **Install** and wait about a minute. The screen restarts with the TORQ intro.
+3. Choose your board, **One USB port** or **Two USB ports**.
+4. Click **Install TORQ** and choose the port called *USB Serial*, *CH340* or *wchusbserial*.
+5. Click **Install** and wait about a minute. The screen restarts with the TORQ intro.
 
 **Updating** works the same way. When the installer asks to erase the device, choose **No** to
 keep your odometer and settings.
@@ -117,6 +118,7 @@ installed, the screen doesn't need a computer.
 | Colour | Red, Orange, Lime, Cyan, Purple, White |
 | Units | km/h, mph |
 | Brightness | 25, 50, 75, 100 % |
+| Screen | Normal, Inverted, Swap R/B, Inv + swap. Fixes wrong colours on some boards. The screen restarts after each change. |
 
 The default warning speed is 25 km/h. Every choice is saved right away and kept after power-off.
 You can try all the settings in the demo on the
@@ -183,8 +185,11 @@ works with the BOOT button. Please report your board through the website so it c
 <details>
 <summary><b>The colours look wrong or the screen stays white</b></summary>
 
-You probably have the two-USB-port version of the board, which uses a different screen chip and
-isn't supported yet.
+- **Colours wrong** (for example red shows as blue, or everything looks like a negative): hold the
+  screen for 1 second to open settings and tap **SCREEN** until the colours look right. The screen
+  restarts after each change and remembers your choice.
+- **Screen stays white or black:** you probably installed the version for the other board. Count
+  the USB ports on your board and install again with the matching choice.
 </details>
 
 <details>

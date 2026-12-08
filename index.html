@@ -172,6 +172,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 .pill.big{font-size:19px;padding:16px 40px;min-height:58px;border:0;cursor:pointer}
 esp-web-install-button{display:block}
 esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
+.bpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.bpick button{background:#1a0a0c;border:1px solid #3a1014;color:var(--mut);padding:10px 8px;cursor:pointer;font:inherit;min-height:56px;display:grid;gap:2px;place-content:center}
+.bpick button b{color:var(--ink);font:italic 800 16px "Inter Tight",sans-serif}
+.bpick button span{font-size:13px}
+.bpick button[aria-checked=true]{border-color:var(--acc);background:#3d0608;box-shadow:inset 0 0 0 1px var(--acc)}
+.bpick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .inote{display:block;font-size:14.5px;color:#ffd0d0;background:#2a0b0e;border:1px solid #4a1418;padding:12px 14px;margin-top:6px;text-align:left}
 .inotes{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid #3a1014;display:grid;gap:10px;text-align:left;font-size:14px;color:var(--mut)}
 .inotes b{color:var(--ink)}
@@ -321,16 +327,20 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   <p class="lead">Free, straight from this page, nothing to download. Use Chrome or Edge on a computer (Windows, Mac, Linux or ChromeOS).</p>
   <div class="inst">
     <ol class="isteps">
-      <li><b>Get the screen</b>Search for <strong>ESP32-2432S028R</strong> ("Cheap Yellow Display", 2.8"), about 150 kr on AliExpress. Pick the version with <strong>one micro-USB port</strong>: boards with two USB ports use a different screen chip and aren't supported yet.</li>
+      <li><b>Get the screen</b>Search for <strong>ESP32-2432S028R</strong> ("Cheap Yellow Display", 2.8"), about 150 kr on AliExpress. Both versions work: the one with <strong>one micro-USB port</strong>, and the newer one with <strong>two ports</strong> (micro-USB and USB-C). Count the ports, you'll pick the matching one in the installer.</li>
       <li><b>Plug it in</b>Connect it to your computer with a USB cable that carries data. Many phone-charging cables don't.</li>
-      <li><b>Click Install</b>Choose the port called <em>USB Serial</em>, <em>CH340</em> or <em>wchusbserial</em>, then Install. It takes about a minute. The screen restarts with the TORQ intro.</li>
+      <li><b>Pick your board and click Install</b>Choose how many USB ports your board has, click Install, then choose the port called <em>USB Serial</em>, <em>CH340</em> or <em>wchusbserial</em>, then Install. It takes about a minute. The screen restarts with the TORQ intro.</li>
       <li><b>Ride</b>Power the screen from a small USB power bank on the handlebar. Close the Kukirin app, switch the scooter on, and wait for <strong>LIVE</strong> in the top corner.</li>
     </ol>
     <div class="ibox">
       <svg class="ilogo" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></svg>
       <h3>TORQ firmware</h3>
-      <p class="ver">Version 0.9.0-beta · for ESP32-2432S028R · 1.3 MB</p>
-      <esp-web-install-button manifest="firmware/manifest.json">
+      <p class="ver">Version 0.9.1-beta · for ESP32-2432S028R · 1.3 MB</p>
+      <div class="bpick" role="radiogroup" aria-label="Your board">
+        <button type="button" role="radio" aria-checked="true" data-m="firmware/manifest.json"><b>One USB port</b><span>micro-USB</span></button>
+        <button type="button" role="radio" aria-checked="false" data-m="firmware/manifest-2usb.json"><b>Two USB ports</b><span>micro-USB + USB-C</span></button>
+      </div>
+      <esp-web-install-button id="instbtn" manifest="firmware/manifest.json">
         <button slot="activate" type="button" class="pill big">Install TORQ</button>
         <span slot="unsupported" class="inote">Your browser can't install firmware. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer. Phones, Safari and Firefox can't do it.</span>
         <span slot="not-allowed" class="inote">Installing needs a secure (https) page.</span>
@@ -338,6 +348,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <p class="inote" id="nowebserial" hidden>Your browser can't install firmware here. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
       <ul class="inotes">
         <li><b>Updating?</b> Use the same button. When it asks to erase the device, choose <em>No</em> to keep your odometer and settings.</li>
+        <li><b>Odd colours or a white screen?</b> Hold the screen for 1 second to open settings and tap <b>SCREEN</b> until the colours look right. Picked the wrong board? Install again with the other one.</li>
         <li><b>Port not listed?</b> Try another cable, or install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" rel="noopener">CH340 driver</a> (Windows) and reload the page.</li>
         <li><b>Stuck on "Connecting"?</b> Hold the <b>BOOT</b> button on the back of the screen while you click Install.</li>
       </ul>
@@ -376,6 +387,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <details><summary>It says SEARCH and never connects.</summary><p>The G2 accepts one Bluetooth connection at a time, so fully close the Kukirin app (swipe it away) and switch the scooter off and on. Keep the screen within a couple of metres while it searches.</p></details>
     <details><summary>Which browser do I need to install it?</summary><p>Chrome or Edge on a computer. Installing uses Web Serial, which phones, Safari and Firefox don't offer. Once installed, the screen needs no computer.</p></details>
     <details><summary>How do I power it on the scooter?</summary><p>The easiest way is a small USB power bank with a short cable, strapped to the handlebar. To power it from the scooter's battery you need a 5 V converter; see the wired guide.</p></details>
+    <details><summary>My board has two USB ports. Does it work?</summary><p>Yes. Boards with micro-USB and USB-C use an ST7789 screen chip instead of the ILI9341, so choose <strong>Two USB ports</strong> above the Install button. If the colours still look wrong, hold the screen for 1 second, open settings and tap <strong>SCREEN</strong> until they look right. The board restarts after each change and remembers it.</p></details>
     <details><summary>The touch screen reacts in the wrong place.</summary><p>Some boards have their touch panel mounted differently. Everything except changing settings also works with the BOOT button (tap: next page, hold 2 s: reset trip). <a href="#contact">Let us know</a> so we can add your board.</p></details>
     <details><summary>Does the speed match the stock display?</summary><p>It should: TORQ shows the speed value the scooter itself reports. In a recorded ride that value read 55 when the stock display showed 55 km/h.</p></details>
     <details><summary>What does beta mean?</summary><p>TORQ is new and is still being tested on real scooters, so expect rough edges, and screens and settings may change. Updates are free and installed with the same button. <a href="#contact">Report anything odd</a>.</p></details>
@@ -677,7 +689,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         <li>Click the arrow (Upload) in the blue status bar, or run the commands on the right.</li>
         <li>The screen shows a demo ride. Tap BOOT to see the stats page.</li>
       </ol>
-      <div class="tip">Screen white, mirrored or wrong colours? Your board has an ST7789 display. Set <code>#define CYD_ST7789 1</code> in <code>src/config.h</code> and upload again.</div>
+      <div class="tip">Board with two USB ports (micro-USB and USB-C)? It has an ST7789 display: upload with <code>pio run -e cyd2usb -t upload</code>. Colours still off? Change <strong>SCREEN</strong> in the settings.</div>
     </div>
     <div>
 <pre class="term"><span class="d"># in the project folder</span>
@@ -792,7 +804,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     </div>
   </div>
 </div></section>
-<footer><div class="in"><span>TORQ 0.9.0-beta. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
+<footer><div class="in"><span>TORQ 0.9.1-beta. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
 
 <script>
 {
@@ -954,6 +966,11 @@ requestAnimationFrame(loop);
 (function () {
   if (!("serial" in navigator)) { var n = document.getElementById("nowebserial"); if (n) n.hidden = false;
     var b = document.querySelector("esp-web-install-button [slot=activate]"); if (b) b.hidden = true; }
+  var ib = document.getElementById("instbtn"), bp = document.querySelectorAll(".bpick button");
+  bp.forEach(function (x) { x.addEventListener("click", function () {
+    bp.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); });
+    if (ib) ib.setAttribute("manifest", x.dataset.m);
+  }); });
   var f = document.getElementById("cform"), st = document.getElementById("cstatus");
   if (!f) return;
   f.addEventListener("submit", function (e) {
