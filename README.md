@@ -9,6 +9,8 @@ changed.
 
 ### [Install TORQ from your browser →](https://officialtilteddev.github.io/TORQ/)
 
+**What's new:** see the [release notes](https://officialtilteddev.github.io/TORQ/news/) for every version, with screenshots.
+
 ![TORQ](og.png)
 
 <p>

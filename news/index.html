@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TORQ release notes: what is new, changed, fixed and removed in every version of the TORQ dashboard firmware.">
+<meta name="theme-color" content="#060608">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>TORQ News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,700;1,800;1,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  the TORQ site's motorsport voice, as a team's race-by-race log
+   IDEA   a pit wall timing sheet: each release a lap, newest at the top
+   PICTURE the real screens of each release, drawn by the firmware itself
+   COLOUR near-black, white ink, TORQ red leads; new green, changed blue, fixed amber, removed red
+   TYPE   Inter Tight black italic for titles, Inter for text, JetBrains Mono for versions
+   LAYOUT laptop: version column left, notes right; phone: one column */
+:root{color-scheme:dark;--bg:#060608;--ink:#f4f4f6;--mut:#a2a2ad;--line:#25252d;--panel:#111116;--acc:#ff1a1a;--new:#2fd472;--chg:#4b9bff;--fix:#ffb21f;--rem:#ff5050}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 80% -10%,#3a0507 0%,transparent 60%),var(--bg);background-color:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;z-index:9;padding-top:max(10px,env(safe-area-inset-top,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 900 20px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.brand img{width:26px;height:26px}
+.navl{display:flex;gap:20px;font-size:14px;font-weight:500}.navl a{text-decoration:none;opacity:.7}.navl a:hover,.navl a[aria-current]{opacity:1}
+@media(max-width:700px){.navl{display:none}}
+.pill{display:inline-flex;align-items:center;background:var(--acc);color:#fff;text-decoration:none;font:italic 800 15px "Inter Tight",sans-serif;padding:10px 24px;min-height:44px;white-space:nowrap;clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+.pill.alt{background:#1c1c22}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-style:italic;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:0}
+header{padding-block:clamp(40px,7vw,80px) clamp(24px,4vw,40px)}
+h1{font-size:clamp(44px,7vw,80px)}
+h1::after{content:"";display:block;width:96px;height:8px;background:var(--acc);margin-top:20px;transform:skewX(-28deg);transform-origin:0 100%}
+.lead{color:var(--mut);font-size:18px;max-width:60ch;margin:22px 0 0}
+.latest{margin-top:clamp(28px,4vw,44px);display:grid;gap:22px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);padding:clamp(18px,3vw,30px)}
+@media(min-width:860px){.latest{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}}
+.latest .k{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.06em}
+.latest h2{font-size:clamp(30px,4vw,44px);margin-top:8px}
+.latest p{color:var(--mut);margin:12px 0 18px}
+.latest .row{display:flex;gap:10px;flex-wrap:wrap}
+.shot{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;image-rendering:pixelated;border:10px solid #0c0c0e;border-radius:8px;box-shadow:0 0 0 3px #d9a514,0 20px 50px rgba(0,0,0,.5);background:#000}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:40px 0 8px;color:var(--mut);font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.tag{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;color:#000;white-space:nowrap}
+.t-new{background:var(--new)}.t-chg{background:var(--chg)}.t-fix{background:var(--fix)}.t-rem{background:var(--rem)}
+.log{list-style:none;margin:0;padding:0 0 60px}
+.rel{display:grid;gap:12px 40px;padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+@media(min-width:860px){.rel{grid-template-columns:180px minmax(0,1fr)}}
+.ver{font:500 15px "JetBrains Mono",monospace}
+.ver a{text-decoration:none}.ver a:hover{color:var(--acc)}
+.ver time{display:block;color:var(--mut);font:400 14px Inter,sans-serif;margin-top:2px}
+.ver .beta{display:inline-block;margin-top:8px;font:600 11px Inter,sans-serif;letter-spacing:.08em;color:var(--mut);border:1px solid var(--line);padding:2px 7px}
+.rel h2{font-size:clamp(24px,3vw,32px)}
+.rel .sum{color:var(--mut);margin:10px 0 0;max-width:68ch}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));max-width:760px;gap:18px;margin:22px 0 4px}
+.shots figure{margin:0}.shots figcaption{color:var(--mut);font-size:13px;margin-top:10px}
+.notes{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.notes li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:baseline}
+.notes .tag{justify-self:start}
+.quiet .sum{font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:14px}
+footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav><div class="in"><div class="bar">
+  <a class="brand" href="../"><img src="../favicon.svg" alt="">TORQ</a>
+  <div class="navl"><a href="../#install">Install</a><a href="../app/">Phone app</a><a href="../#features">Features</a><a href="./" aria-current="page">News</a><a href="../#help">Help</a><a href="https://discord.gg/gwgTDgt5Qh" rel="noopener">Discord</a></div>
+  <a class="pill" href="../#install">Install free</a>
+</div></div></nav>
+
+<main class="in">
+<header>
+  <h1>News</h1>
+  <p class="lead">Every TORQ release: what's new, what changed, and what got fixed or removed. All screenshots are drawn by the firmware itself, at the screen's real 320 × 240 pixels.</p>
+
+  <section class="latest" aria-labelledby="latest-h">
+    <div>
+      <span class="k">LATEST · 0.14.0-BETA · 9 DEC 2026</span>
+      <h2 id="latest-h">Two new themes: Moto and Racing</h2>
+      <p>Two whole new looks for the dash, each with its own power-on animation, ride stats and settings. Classic stays the default.</p>
+      <div class="row"><a class="pill" href="../#install">Install or update</a><a class="pill alt" href="#v0-14-0">Read the notes</a></div>
+    </div>
+    <img class="shot" src="img/0.14.0-racing.png" alt="The Racing theme: shift lights, a huge italic speed number and angled panels" width="640" height="480">
+  </section>
+
+  <div class="legend" aria-label="Kinds of change">
+    <span><i class="tag t-new">New</i> something you can use now</span>
+    <span><i class="tag t-chg">Changed</i> works differently</span>
+    <span><i class="tag t-fix">Fixed</i> a bug is gone</span>
+    <span><i class="tag t-rem">Removed</i> no longer there</span>
+  </div>
+</header>
+
+<ol class="log" reversed>
+
+<li class="rel" id="v0-14-0">
+  <div class="ver"><a href="#v0-14-0">0.14.0</a><time datetime="2026-12-09">9 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>Two new themes: Moto and Racing</h2>
+    <p class="sum">Hold the screen for 1 second, tap <b>SPEEDOMETER</b> and pick <b>Moto</b> or <b>Racing</b>. Nothing changes unless you choose one: Classic stays the default.</p>
+    <div class="shots">
+      <figure><img class="shot" src="img/0.14.0-moto.png" alt="Moto theme dash" width="640" height="480" loading="lazy"><figcaption>Moto: curved bar tach, power and battery tiles</figcaption></figure>
+      <figure><img class="shot" src="img/0.14.0-moto-stats.png" alt="Moto theme ride stats" width="640" height="480" loading="lazy"><figcaption>Moto ride stats with a 90 second speed graph</figcaption></figure>
+      <figure><img class="shot" src="img/0.14.0-racing.png" alt="Racing theme dash" width="640" height="480" loading="lazy"><figcaption>Racing: shift lights and a huge italic number</figcaption></figure>
+      <figure><img class="shot" src="img/0.14.0-start-lights.png" alt="Racing theme start lights at power-on" width="640" height="480" loading="lazy"><figcaption>Racing power-on: F1 start lights, then GO</figcaption></figure>
+    </div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><b>Moto</b> theme, like a motorcycle display: a curved bar tach, a big speed number, power and battery tiles, trip and odometer along the bottom.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Racing</b> theme, like a race car wheel: 15 shift lights, a huge italic number, battery and power bars on the sides, and F1 start lights when the screen powers on.</span></li>
+      <li><i class="tag t-new">New</i><span>Each theme has its own ride stats and settings screens, follows your <b>COLOUR</b> setting and shows the low battery warning.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>SPEEDOMETER now offers Digital, Needle, Arc, Moto and Racing.</span></li>
+    </ul>
+  </div>
+</li>
+
+<li class="rel" id="v0-13-0">
+  <div class="ver"><a href="#v0-13-0">0.13.0</a><time datetime="2026-12-09">9 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>Low battery warning</h2>
+    <p class="sum">When the battery runs low, TORQ tells you to charge. The screen keeps working as normal.</p>
+    <div class="shots"><figure><img class="shot" src="img/0.13.0-low-battery.png" alt="Needle gauge with an amber Battery low panel at the bottom" width="640" height="480" loading="lazy"><figcaption>The bottom panel turns amber</figcaption></figure></div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span>Below 15 % the trip, odometer and ride panels make way for an amber <b>Battery low · Charge soon</b> panel with a blinking battery.</span></li>
+      <li><i class="tag t-new">New</i><span>It waits 8 seconds before showing, so hard acceleration doesn't set it off, and clears by itself above 18 %.</span></li>
+    </ul>
+  </div>
+</li>
+
+<li class="rel" id="v0-12-0">
+  <div class="ver"><a href="#v0-12-0">0.12.0</a><time datetime="2026-12-09">9 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>SD card: ride logs and updates</h2>
+    <p class="sum">Put a microSD card (FAT32, up to 32 GB) in the slot on the back of the screen. Without a card everything works as before.</p>
+    <div class="shots"><figure><img class="shot" src="img/0.12.0-sd-update.png" alt="Update from SD card screen with a progress bar" width="640" height="480" loading="lazy"><figcaption>Installing an update from the card</figcaption></figure></div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><b>Ride logs:</b> every ride is saved as a CSV file in a <code>rides</code> folder, one row a second: speed, battery, trip, odometer and power. Opens in Excel or Google Sheets.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Update from the card:</b> copy a TORQ .bin to the card and switch on. It installs once and renames the file to <code>.done</code>.</span></li>
+      <li><i class="tag t-new">New</i><span>The card's status is shown on the UPDATE screen.</span></li>
+      <li><i class="tag t-new">New</i><span>Download links that always give the newest version: <a href="../firmware/torq-latest.bin">torq-latest.bin</a> (one USB port) and <a href="../firmware/torq-latest-2usb.bin">torq-latest-2usb.bin</a> (two ports).</span></li>
+      <li><i class="tag t-chg">Changed</i><span>The touch screen now has its own connection so the SD card can use the board's other one. Touch should feel the same.</span></li>
+      <li><i class="tag t-fix">Fixed</i><span>The TORQ Ride phone app could keep showing an older version. It now loads the newest one whenever you're online.</span></li>
+    </ul>
+  </div>
+</li>
+
+<li class="rel" id="v0-11-0">
+  <div class="ver"><a href="#v0-11-0">0.11.0</a><time datetime="2026-12-09">9 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>Update over Wi-Fi</h2>
+    <p class="sum">Update from your phone, without a cable or a computer. Works on iPhone and Android.</p>
+    <div class="shots">
+      <figure><img class="shot" src="img/0.11.0-settings.png" alt="Settings page with the new UPDATE button" width="640" height="480" loading="lazy"><figcaption>The UPDATE button in settings</figcaption></figure>
+      <figure><img class="shot" src="img/0.11.0-wifi-update.png" alt="Update screen showing the Wi-Fi name, password and address" width="640" height="480" loading="lazy"><figcaption>Join the Wi-Fi it shows, open 192.168.4.1</figcaption></figure>
+    </div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><b>UPDATE</b> in settings: the screen starts its own Wi-Fi network. Join it, open <b>192.168.4.1</b> in the browser and choose the update file.</span></li>
+      <li><i class="tag t-new">New</i><span>A failed update never leaves the screen broken: the old version keeps running.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>New memory layout with room for two copies of the firmware. <b>Coming from an older version? Install 0.11 or newer once with a cable.</b> After that, Wi-Fi and SD card updates work.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>The install file is now about 1.9 MB.</span></li>
+    </ul>
+  </div>
+</li>
+
+<li class="rel quiet" id="v0-10-0">
+  <div class="ver"><a href="#v0-10-0">0.10.0</a><time datetime="2026-12-09">9 December 2026</time><span class="beta">BETA</span></div>
+  <div><h2>Edition update</h2><p class="sum">No changes to standard TORQ. This release only updated an owner edition.</p></div>
+</li>
+
+<li class="rel quiet" id="v0-9-9">
+  <div class="ver"><a href="#v0-9-9">0.9.9</a><time datetime="2026-12-08">8 December 2026</time><span class="beta">BETA</span></div>
+  <div><h2>Forget scooter fix</h2>
+    <ul class="notes"><li><i class="tag t-fix">Fixed</i><span><b>FORGET SCOOTER</b> now works while connected. Before, the scooter was saved again straight away.</span></li></ul></div>
+</li>
+
+<li class="rel" id="v0-9-7">
+  <div class="ver"><a href="#v0-9-7">0.9.7</a><time datetime="2026-12-08">8 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>Bluetooth check screen</h2>
+    <p class="sum">For when the screen says SEARCH and you don't know why. (0.9.8 changed an owner edition only.)</p>
+    <div class="shots"><figure><img class="shot" src="img/0.9.7-bluetooth-check.png" alt="Bluetooth check: connection status and nearby devices with signal strength" width="640" height="480" loading="lazy"><figcaption>Everything TORQ sees, in one photo</figcaption></figure></div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span>Tap <b>SCOOTER</b> in settings: connection status, the saved scooter, and every Bluetooth device nearby with its signal strength. A photo of it helps when you ask for help.</span></li>
+      <li><i class="tag t-new">New</i><span><b>FORGET SCOOTER</b> button (tap twice) to pair with a different G2.</span></li>
+    </ul>
+  </div>
+</li>
+
+<li class="rel quiet" id="v0-9-6">
+  <div class="ver"><a href="#v0-9-6">0.9.6</a><time datetime="2026-12-08">8 December 2026</time><span class="beta">BETA</span></div>
+  <div><h2>Remember my scooter</h2>
+    <ul class="notes"><li><i class="tag t-new">New</i><span>TORQ saves the first G2 it gets data from and after that only connects to that one, so it never picks up a friend's scooter. The SCOOTER row in settings shows which one.</span></li></ul></div>
+</li>
+
+<li class="rel quiet" id="v0-9-5">
+  <div class="ver"><a href="#v0-9-5">0.9.5</a><time datetime="2026-12-08">8 December 2026</time><span class="beta">BETA</span></div>
+  <div><h2>Faster connection</h2>
+    <ul class="notes"><li><i class="tag t-chg">Changed</i><span>TORQ looks for the scooter while the intro plays, so it's usually LIVE as soon as the dash appears. (0.9.4 changed an owner edition only.)</span></li></ul></div>
+</li>
+
+<li class="rel quiet" id="v0-9-3">
+  <div class="ver"><a href="#v0-9-3">0.9.3</a><time datetime="2026-12-08">8 December 2026</time><span class="beta">BETA</span></div>
+  <div><h2>Silver, and a fix for the phone app</h2>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><b>Silver</b> colour.</span></li>
+      <li><i class="tag t-new">New</i><span>The <a href="https://discord.gg/gwgTDgt5Qh" rel="noopener">TORQ Discord</a> for help, builds and news.</span></li>
+      <li><i class="tag t-fix">Fixed</i><span>On some phones TORQ Ride didn't list the scooter. It now always offers a search of all Bluetooth devices.</span></li>
+    </ul></div>
+</li>
+
+<li class="rel quiet" id="v0-9-2">
+  <div class="ver"><a href="#v0-9-2">0.9.2</a><time datetime="2026-12-08">8 December 2026</time><span class="beta">BETA</span></div>
+  <div><h2>TORQ Ride, the phone app</h2>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><a href="../app/">TORQ Ride</a>: the same dashboard in your phone's browser, connected to the G2 over Bluetooth. No screen needed.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>Wired builds read the scooter on IO22. The board's RGB LED now stays off.</span></li>
+      <li><i class="tag t-rem">Removed</i><span>Mentions of the Kukirin app.</span></li>
+    </ul></div>
+</li>
+
+<li class="rel" id="v0-9-1">
+  <div class="ver"><a href="#v0-9-1">0.9.1</a><time datetime="2026-12-08">8 December 2026</time><span class="beta">BETA</span></div>
+  <div><h2>Two-port boards</h2>
+    <div class="shots"><figure><img class="shot" src="img/0.9.1-arc-cyan.png" alt="Arc gauge in cyan" width="640" height="480" loading="lazy"><figcaption>Arc gauge in cyan</figcaption></figure></div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span>Support for the newer screen with <b>two USB ports</b> (micro-USB and USB-C). Pick your board in the installer.</span></li>
+      <li><i class="tag t-new">New</i><span><b>SCREEN</b> setting that fixes inverted or swapped colours on some batches.</span></li>
+    </ul></div>
+</li>
+
+<li class="rel" id="v0-9-0">
+  <div class="ver"><a href="#v0-9-0">0.9.0</a><time datetime="2026-12-07">7 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>First release</h2>
+    <p class="sum">TORQ is born: a racing dash for the Kukirin G2 on a 150 kr touch screen, installed straight from the browser.</p>
+    <div class="shots">
+      <figure><img class="shot" src="img/0.9.0-needle.png" alt="Needle gauge" width="640" height="480" loading="lazy"><figcaption>Needle gauge</figcaption></figure>
+      <figure><img class="shot" src="img/0.9.0-digital.png" alt="Digital speedometer" width="640" height="480" loading="lazy"><figcaption>Digital</figcaption></figure>
+    </div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span>Three speedometer styles: needle, digital and arc. Warning speed, six colours, km/h or mph.</span></li>
+      <li><i class="tag t-new">New</i><span>Battery, motor power, headlight, trip, odometer and ride time, plus a ride stats page.</span></li>
+      <li><i class="tag t-new">New</i><span>The TORQ intro, touch settings saved between rides, and a Bluetooth connection to the G2.</span></li>
+    </ul>
+  </div>
+</li>
+</ol>
+</main>
+
+<footer><div class="in"><span>TORQ is free. Not made by or affiliated with Kukirin.</span><span><a href="../">Home</a> · <a href="../#install">Install</a> · <a href="https://github.com/OfficialTiltedDEV/TORQ" rel="noopener">GitHub</a></span></div></footer>
+</body>
+</html>
