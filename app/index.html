@@ -481,7 +481,9 @@ $('bodo').addEventListener('click',()=>{if($('bodo').dataset.sure){R.odo=0;saveR
   else{$('bodo').dataset.sure=1;$('bodo').textContent='Tap again to reset';setTimeout(()=>{delete $('bodo').dataset.sure;$('bodo').textContent='Reset odometer'},3000)}});
 addEventListener('pagehide',saveRide);
 if(matchMedia('(display-mode: standalone)').matches)$('installhint').hidden=true;
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;   // a new version took over: show it now, once
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded&&mode!=='ble'){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 window.TORQ={feed:d=>feed(Uint8Array.from(d)),start:m=>{R=m==='demo'?demo:real;begin(m)}};   // test hooks: push a captured packet, start without a device
 if(ED){document.title=ED.name;if(ED.modern)document.body.classList.add('ed-modern');
   const h=document.createElement('div');h.className='edhead';
