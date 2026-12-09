@@ -86,8 +86,14 @@ installed, the screen doesn't need a computer.
 
 ## Updating
 
-Download the update file for your board from the **[latest release](https://github.com/OfficialTiltedDEV/TORQ/releases/latest)**
-(or from the website): `torq-<version>.bin` for one USB port, `torq-<version>-2usb.bin` for two.
+Download the update file for your board. These links always give the newest version:
+
+| Your board | Update file |
+|---|---|
+| One USB port (micro-USB) | **[torq-latest.bin](https://officialtilteddev.github.io/TORQ/firmware/torq-latest.bin)** |
+| Two USB ports (micro-USB + USB-C) | **[torq-latest-2usb.bin](https://officialtilteddev.github.io/TORQ/firmware/torq-latest-2usb.bin)** |
+
+Older versions and the files with version numbers are in the [`firmware`](firmware/) folder.
 Then pick one way:
 
 - **Over Wi-Fi, from a phone.** Hold the screen for 1 second to open settings and tap **UPDATE**.
