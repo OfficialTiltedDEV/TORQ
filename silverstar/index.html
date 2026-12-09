@@ -73,11 +73,12 @@ footer{font-size:13px;color:#6c6c78}
     <li><b>Both designs are in both versions.</b> The choice above is what the screen starts on. Switch any time: hold the screen for 1 second, then <b>SPEEDOMETER</b> → <b>Silverstar</b> (modern) or Needle, Digital, Arc.</li>
     <li><b>New: Warp.</b> Under <b>SPEEDOMETER</b>, pick <b>Warp</b>: stars stream out of a ring gauge and speed up gradually with you, from drifting dots to light-speed streaks.</li>
     <li><b>Already installed?</b> Your saved settings are kept, so after updating, pick <b>Silverstar</b> under SPEEDOMETER to see the modern dash. For Classic, set <b>COLOUR</b> to <b>Silver</b>.</li>
-    <li><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="../firmware/torq-0.11.0-beta-silverstar-modern.bin" download>download the update file</a> for the choices above, even on your iPhone. Then on the screen: hold for 1 second, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows (name and password are on the screen), open <b>192.168.4.1</b> in Safari and choose the file. Your settings and odometer stay.</li>
+    <li><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="../firmware/torq-0.12.0-beta-silverstar-modern.bin" download>download the update file</a> for the choices above, even on your iPhone. Then on the screen: hold for 1 second, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows (name and password are on the screen), open <b>192.168.4.1</b> in Safari and choose the file. Your settings and odometer stay.</li>
+    <li><b>SD card</b> (optional, FAT32, up to 32 GB, in the slot on the back): every ride is saved as a spreadsheet file in the <b>rides</b> folder: speed, battery, distance and power, once a second. To update, copy the downloaded file to the card and switch on: it installs by itself.</li>
     <li><b>Updating later?</b> Use this page again, not the main site, or the logo goes away. Choose <em>No</em> when it asks to erase, to keep your odometer.</li>
     <li><b>Odd colours on the screen?</b> Change <b>SCREEN</b> in the settings until they look right.</li>
   </ul>
-  <footer>Version 0.11.0-beta · <a href="../">TORQ</a></footer>
+  <footer>Version 0.12.0-beta · <a href="../">TORQ</a></footer>
 </main>
 <script type="module" src="../vendor/esp-web-tools/install-button.js"></script>
 <script>
@@ -90,7 +91,7 @@ footer{font-size:13px;color:#6c6c78}
     bs.forEach(function (x) { x.addEventListener("click", function () {
       bs.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); });
       pick[id] = x.dataset.v; ib.setAttribute("manifest", "../firmware/manifest-silverstar" + pick.look + pick.board + ".json");
-      document.getElementById("dlbin").href = "../firmware/torq-0.11.0-beta-silverstar" + pick.look + pick.board + ".bin";
+      document.getElementById("dlbin").href = "../firmware/torq-0.12.0-beta-silverstar" + pick.look + pick.board + ".bin";
     }); });
   });
 })();
