@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,700;1,800;1,900&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE   occasion: a racing instrument you trust at 30 km/h
    IDEA    the TORQ board's own screen, redrawn for a phone on the handlebar
@@ -89,6 +89,12 @@ button{font:inherit;color:inherit}
 @keyframes sw{0%{transform:rotate(-140deg)}60%{transform:rotate(20deg)}100%{transform:rotate(0)}}
 @keyframes fi{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.intro .nd,.intro .wd{animation:none;opacity:1}}
+/* modern owner editions: dark glass controls with silver highlights instead of TORQ navy and red */
+.ed-modern .ib{background:#16171d;box-shadow:inset 0 0 0 1px #2c2d36;clip-path:none;border-radius:12px}
+.ed-modern .seg button{background:#121318;border-color:#2a2b33}
+.ed-modern .seg button[aria-pressed=true]{background:linear-gradient(#eceef3,#b9bcc6);border-color:#cfd2da;color:#0b0b0f}
+.ed-modern .sheet .card{background:#0d0e12;border-top:1px solid #3a3b45}
+.ed-modern .btn.sec{background:#16171d;box-shadow:inset 0 0 0 1px #2c2d36;clip-path:none;border-radius:12px}
 /* owner editions (window.TORQ_EDITION): the owner's logo after the TORQ intro and on the start screen */
 .edhead{display:grid;justify-items:center;gap:16px;padding:4px 0 2px}
 .edhead .s{width:min(44vw,190px);height:auto}.edhead .t{width:min(84vw,400px);height:auto}
@@ -159,15 +165,16 @@ button{font:inherit;color:inherit}
 <script>
 "use strict";
 const ED=window.TORQ_EDITION||null;            // {id, name, star, text, color}: an owner's own edition of the app
-const SETKEY='torq-app-set'+(ED?'-'+ED.id:'');
+const SETKEY='torq-app-set'+(ED?'-'+ED.id+(ED.setv||''):'');
 /* ---------- settings (same choices and indexes as the ESP32 firmware) ---------- */
-const MAXV=[30,40,50,60,80],WARNV=[0,20,25,30,35,40],STYLEN=['Digital','Needle','Arc'],
+const MAXV=[30,40,50,60,80],WARNV=[0,20,25,30,35,40],STYLEN=['Digital','Needle','Arc'].concat(ED&&ED.modern?['Silverstar']:[]),
   COLN=['Red','Orange','Lime','Cyan','Purple','White','Silver'],COLV=['#ff0000','#ff8000','#80ff00','#00ffff','#a000ff','#ffffff','#c4c8cf'];
 const S={style:1,gmax:2,warn:2,color:0,mph:0,awake:1};
-const LIM={style:3,gmax:5,warn:6,color:7,mph:2,awake:2};
+const LIM={style:STYLEN.length,gmax:5,warn:6,color:7,mph:2,awake:2};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 if(ED&&Number.isInteger(ED.color))S.color=ED.color;
+if(ED&&Number.isInteger(ED.style))S.style=ED.style;
 Object.assign(S,(o=>{const r={};for(const k in LIM)if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<LIM[k])r[k]=o[k];return r})(store.get(SETKEY,{})));
 
 /* ride stats: real ones persist, the demo has its own */
@@ -237,12 +244,104 @@ function power(P,p){const lit=Math.ceil(Math.min(1,Math.max(0,p))*P.n);let s='';
   return s+TX(P.lx,P.ly,12,MUT,'POWER','font-weight="700" letter-spacing="1"')}
 
 let VW=400,VH=700,lastKey='';
+
+/* ---------- the modern Silverstar dash (style 3, owner editions only): hairline gauge, chrome numerals, glass cards ---------- */
+const hist=Array(90).fill(0);let histT=0;
+const SV={SIL:'#d9dce4',SIL2:'#8d919c',DARK:'#1c1d24',RED:'#ff2d2d',GRN:'#34e07a',YEL:'#ffd23a',BLUE:'#6cc4ff'};
+let mcv=null,mx=null,mStar=null,glowK=0,glowT=0;
+function mCanvas(){
+  if(!mcv){mcv=document.createElement('canvas');mcv.style.cssText='display:block;width:100%;height:100%';mx=mcv.getContext('2d');
+    if(ED&&ED.star){mStar=new Image();mStar.src=ED.star}}
+  if(mcv.parentNode!==dashEl){dashEl.innerHTML='';dashEl.appendChild(mcv)}
+  lastKey='';
+  const r=dashEl.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+  if(mcv.width!==w||mcv.height!==h){mcv.width=w;mcv.height=h}
+  return d;
+}
+function mTrack(t,px,py,size,color,weight,align='left',sp=0){const x=mx;x.font=`${weight} ${size}px Inter,sans-serif`;x.fillStyle=color;x.textAlign='left';
+  const ch=[...String(t)],w=ch.reduce((a,c)=>a+x.measureText(c).width+sp,-sp);let cx=align==='center'?px-w/2:align==='right'?px-w:px;
+  for(const c of ch){x.fillText(c,cx,py);cx+=x.measureText(c).width+sp}return w}
+function mChrome(t,px,py,size,k){const x=mx;x.font=`200 ${size}px Inter,sans-serif`;x.textAlign='center';
+  const g=x.createLinearGradient(0,py-size*.76,0,py),m=(a,b)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
+  g.addColorStop(0,m([255,255,255],[255,210,210]));g.addColorStop(.5,m([228,230,238],[255,74,74]));g.addColorStop(.56,m([150,154,166],[205,36,36]));g.addColorStop(1,m([242,243,247],[255,140,140]));
+  x.fillStyle=g;x.fillText(t,px,py)}
+function mGlass(px,py,w,h,r=14){const x=mx;x.beginPath();x.roundRect(px,py,w,h,r);const g=x.createLinearGradient(0,py,0,py+h);
+  g.addColorStop(0,'rgba(255,255,255,.075)');g.addColorStop(1,'rgba(255,255,255,.025)');x.fillStyle=g;x.fill();x.strokeStyle='rgba(255,255,255,.11)';x.lineWidth=1;x.stroke()}
+function mCards(px,py,w,h,items){mGlass(px,py,w,h);const n=items.length,cw=w/n;
+  items.forEach(([l,v,u],i)=>{const cx=px+cw*i+cw/2;if(i){mx.fillStyle='rgba(255,255,255,.09)';mx.fillRect(px+cw*i,py+14,1,h-28)}
+    mTrack(l,cx,py+h*.36,10,SV.SIL2,500,'center',2.2);
+    mx.font='300 26px Inter,sans-serif';const vw=mx.measureText(v).width;mx.font='300 12px Inter,sans-serif';const uw=u?mx.measureText(u).width+3:0;
+    mTrack(v,cx-uw/2,py+h*.78,26,'#fff',300,'center');if(u)mTrack(u,cx+vw/2-uw/2+3,py+h*.78,12,SV.SIL2,300)})}
+function mGraph(px,py,w,h){const x=mx;mGlass(px,py,w,h);mTrack('SPEED · LAST 90 S',px+16,py+22,10,SV.SIL2,500,'left',2);
+  const gx=px+16,gy=py+32,gw=w-32,gh=h-44,m=MAXV[S.gmax],sc=gh/m;
+  if(WARNV[S.warn]){const wy=gy+gh-WARNV[S.warn]*sc;x.strokeStyle='rgba(255,45,45,.6)';x.setLineDash([4,4]);x.lineWidth=1;x.beginPath();x.moveTo(gx,wy);x.lineTo(gx+gw,wy);x.stroke();x.setLineDash([])}
+  x.save();x.beginPath();hist.forEach((v,i)=>{const X=gx+i/(hist.length-1)*gw,Y=gy+gh-Math.min(m,v)*sc;i?x.lineTo(X,Y):x.moveTo(X,Y)});
+  x.strokeStyle='#e6e8f0';x.lineWidth=1.6;x.shadowColor='rgba(255,255,255,.7)';x.shadowBlur=6;x.stroke();x.restore()}
+function mGauge(cx,cy,r,kmh,sweep,numSize){const x=mx,m=MAXV[S.gmax],warn=WARNV[S.warn]||999,a0=150,sw=240,rad=a=>a*Math.PI/180;
+  const f=Math.min(1,Math.max(0,kmh/m)),aw=a0+sw*Math.min(1,warn/m),av=a0+sw*f,over=kmh>warn;
+  x.lineCap='round';x.strokeStyle=SV.DARK;x.lineWidth=4;x.beginPath();x.arc(cx,cy,r,rad(a0),rad(a0+sw));x.stroke();
+  const step=m<=40?5:10;
+  for(let t=0;t<=m;t+=step/2){const a=rad(a0+sw*t/m),big=t%step===0,l=big?10:5;x.strokeStyle=t>warn?'rgba(255,45,45,.6)':'rgba(255,255,255,.32)';x.lineWidth=big?1.5:1;
+    x.beginPath();x.moveTo(cx+(r-14)*Math.cos(a),cy+(r-14)*Math.sin(a));x.lineTo(cx+(r-14-l)*Math.cos(a),cy+(r-14-l)*Math.sin(a));x.stroke()}
+  for(let t=0;t<=m;t+=step){const a=rad(a0+sw*t/m);mTrack(String(Math.round(t*uf())),cx+(r-40)*Math.cos(a),cy+(r-40)*Math.sin(a)+5,14,t>warn?'#ff6a6a':SV.SIL2,300,'center')}
+  if(WARNV[S.warn]&&warn<m){x.strokeStyle='rgba(255,45,45,.65)';x.lineWidth=1.4;x.beginPath();x.arc(cx,cy,r+10,rad(aw),rad(a0+sw));x.stroke()}
+  const seg=(s0,e0,c,glow)=>{if(e0<=s0)return;x.save();x.shadowColor=glow;x.shadowBlur=16;x.strokeStyle=c;x.lineWidth=4;x.beginPath();x.arc(cx,cy,r,rad(s0),rad(e0));x.stroke();x.restore()};
+  const sg=x.createLinearGradient(cx-r,0,cx+r,0);sg.addColorStop(0,'#6f737e');sg.addColorStop(1,'#fff');
+  seg(a0,Math.min(av,aw),sg,'rgba(220,225,240,.9)');if(over)seg(aw,av,SV.RED,'rgba(255,40,40,1)');
+  const ta=rad(av);x.save();x.shadowColor=over?SV.RED:'#fff';x.shadowBlur=18;x.fillStyle=over?SV.RED:'#fff';x.beginPath();x.arc(cx+r*Math.cos(ta),cy+r*Math.sin(ta),6,0,7);x.fill();x.restore();
+  mChrome(String(Math.round(kmh*uf())),cx,cy+numSize*.32,numSize,sweep?0:glowK);
+  mTrack(su(),cx,cy+numSize*.32+28,12,SV.SIL2,500,'center',3);
+  const pw=r*.7,py=cy+numSize*.32+46;x.fillStyle=SV.DARK;x.beginPath();x.roundRect(cx-pw/2,py,pw,4,2);x.fill();
+  const pg=x.createLinearGradient(cx-pw/2,0,cx+pw/2,0);pg.addColorStop(0,'#7d818c');pg.addColorStop(1,'#fff');
+  x.save();x.shadowColor='#fff';x.shadowBlur=8;x.fillStyle=pg;x.beginPath();x.roundRect(cx-pw/2,py,Math.max(3,pw*Math.min(1,sweep?f:load)),4,2);x.fill();x.restore()}
+function mHeader(W,sweep,wide){const x=mx;
+  if(mStar&&mStar.complete&&mStar.naturalWidth)x.drawImage(mStar,16,12,28,28);
+  const tw=mTrack(ED?ED.name.toUpperCase():'TORQ',54,33,12,SV.SIL,500,'left',3.4);
+  const pct=battV>1?Math.round(cellPct(battV/13)):null;
+  x.strokeStyle=SV.SIL2;x.lineWidth=1.2;x.beginPath();x.roundRect(W-58,18,36,17,4);x.stroke();x.fillStyle=SV.SIL2;x.fillRect(W-21,23,3,7);
+  x.fillStyle=pct!==null&&pct<=20?SV.RED:SV.SIL;x.beginPath();x.roundRect(W-55.5,20.5,31*((pct||0)/100),12,2.5);x.fill();
+  mTrack(pct===null?'--':pct+'%',W-68,32,15,'#fff',300,'right');
+  const [t,c]=sweep?['READY',SV.GRN]:mode==='demo'?['DEMO',SV.BLUE]:link==='live'?['LIVE',SV.GRN]:link==='nodata'?['NO DATA',SV.RED]:['SEARCH',SV.YEL];
+  const sx=wide?54+tw+28:18,sy=wide?28:66;
+  x.fillStyle=c;x.beginPath();x.arc(sx+4,sy-4,4,0,7);x.fill();mTrack(t,sx+14,sy,10.5,SV.SIL2,500,'left',2);
+  if(light){const lx=wide?W-128:W-44,ly=wide?17:52;x.strokeStyle=SV.BLUE;x.lineWidth=1.6;x.beginPath();x.arc(lx+12,ly+8,6.5,-Math.PI/2,Math.PI/2);x.closePath();x.stroke();
+    for(let i=0;i<3;i++){x.beginPath();x.moveTo(lx-2,ly+3+i*5);x.lineTo(lx+5,ly+3+i*5);x.stroke()}}}
+function mEdgeGlow(W,H,now){if(glowK<.01)return;const x=mx,p=glowK*(.72+.28*Math.sin(now/1000*2*Math.PI*.9)),d=Math.min(W,H)*.075;
+  for(const [x0,y0,x1,y1,rx,ry,rw,rh] of [[0,0,0,d,0,0,W,d],[0,H,0,H-d,0,H-d,W,d],[0,0,d,0,0,0,d,H],[W,0,W-d,0,W-d,0,d,H]]){
+    const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,`rgba(255,30,30,${(.42*p).toFixed(3)})`);g.addColorStop(1,'rgba(255,30,30,0)');x.fillStyle=g;x.fillRect(rx,ry,rw,rh)}}
+let mLastT=0;
+function drawModern(now){
+  const ori=layout(),W=VW,H=VH,d=mCanvas(),x=mx;
+  const dt=mLastT?Math.min(.25,(now-mLastT)/1000):0;mLastT=now;
+  const sweep=now-sweepT0<1100,kmh=sweep?MAXV[S.gmax]*Math.sin(Math.PI*Math.min(1,Math.max(0,(now-sweepT0)/1100))):disp;
+  const over=!sweep&&WARNV[S.warn]&&kmh>WARNV[S.warn];glowK+=((over?1:0)-glowK)*Math.min(1,dt*(over?2.2:3.5));
+  const s=Math.min(mcv.width/W,mcv.height/H),ox=(mcv.width-W*s)/2,oy=(mcv.height-H*s)/2;
+  x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,mcv.width,mcv.height);x.setTransform(s,0,0,s,ox,oy);
+  const g=x.createRadialGradient(W/2,H*.4,10,W/2,H*.4,Math.max(W,H)*.7);g.addColorStop(0,'#15161d');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,W,H);
+  mEdgeGlow(W,H,now);
+  const avg=R.ride>5?R.trip/(R.ride/3600):0,u=du().toLowerCase(),sp=su().toLowerCase();
+  const row1=[['TRIP',(R.trip*uf()).toFixed(2),u],['RIDE',fmt(R.ride),''],['ODO',String(Math.floor(R.odo*uf())),u]];
+  const row2=[['TOP',(R.max*uf()).toFixed(1),sp],['AVERAGE',(avg*uf()).toFixed(1),sp],['BATTERY',battV>1?battV.toFixed(1):'--','V']];
+  if(ori==='p'){
+    mHeader(W,sweep,false);
+    mGauge(W/2,268,148,kmh,sweep,128);
+    mCards(16,404,W-32,70,row1);mCards(16,484,W-32,70,row2);
+    mGraph(16,564,W-32,Math.max(72,H-580));
+  }else{
+    mHeader(W,sweep,true);
+    const gx=Math.min(250,W*.29);mGauge(gx,220,140,kmh,sweep,112);
+    const cx=gx*2+24,cw=W-cx-16;
+    mCards(cx,56,cw,70,row1);mCards(cx,136,cw,70,row2);mGraph(cx,216,cw,H-232);
+  }
+}
+
 function layout(){
   const el=document.getElementById('dash'),w=el.clientWidth||innerWidth,h=el.clientHeight||innerHeight;
   if(h>=w*1.15){VW=400;VH=Math.max(640,Math.min(860,Math.round(400*h/w)));return 'p'}
   VW=Math.max(720,Math.min(900,Math.round(400*w/h)));VH=400;return 'l'
 }
 function frame(now){
+  if(S.style===3){drawModern(now);return}
   const ori=layout(),W=VW,H=VH;
   const sweep=now-sweepT0<1100;
   const v=sweep?MAXV[S.gmax]*uf()*Math.sin(Math.PI*(now-sweepT0)/1100):disp*uf();
@@ -319,6 +418,7 @@ function tick(){
   if(mode==='ble'&&link==='live'&&now-lastPkt>1500){link='nodata';setMsg('No data from the scooter. Is it switched on?')}
   if(mode==='ble'&&link!=='live'){speed=0;if(load>0)load=0}
   disp+=(speed-disp)*Math.min(1,dt*6);if(Math.abs(disp-speed)<.05)disp=speed;
+  histT+=dt;if(histT>=1){histT=0;hist.push(speed);hist.shift()}
   if(mode!=='idle'&&speed>1&&(mode==='demo'||link==='live')){const km=speed/3600*dt;R.trip+=km;R.odo+=km;R.ride+=dt;R.max=Math.max(R.max,speed)}
   if(mode!=='idle')frame(now);
   if(mode==='ble'&&now-saveT>5000){saveT=now;saveRide()}
@@ -360,7 +460,7 @@ $('bfull').addEventListener('click',()=>{const d=document;if(d.fullscreenElement
 if(!document.documentElement.requestFullscreen)$('bfull').hidden=true;
 
 /* tap the dashboard: change speedometer style */
-dashEl.addEventListener('click',()=>{S.style=(S.style+1)%3;store.set(SETKEY,S);lastKey='';toast(STYLEN[S.style])});
+dashEl.addEventListener('click',()=>{S.style=(S.style+1)%STYLEN.length;store.set(SETKEY,S);lastKey='';toast(STYLEN[S.style])});
 
 /* settings sheet */
 function seg(id,key,labels,swatch){const el=$(id);el.innerHTML='';labels.forEach((l,i)=>{const b=document.createElement('button');b.type='button';
@@ -383,7 +483,7 @@ addEventListener('pagehide',saveRide);
 if(matchMedia('(display-mode: standalone)').matches)$('installhint').hidden=true;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.TORQ={feed:d=>feed(Uint8Array.from(d)),start:m=>{R=m==='demo'?demo:real;begin(m)}};   // test hooks: push a captured packet, start without a device
-if(ED){document.title=ED.name;
+if(ED){document.title=ED.name;if(ED.modern)document.body.classList.add('ed-modern');
   const h=document.createElement('div');h.className='edhead';
   h.innerHTML='<img class="s" alt=""><img class="t" alt="">';h.querySelector('.s').src=ED.star;h.querySelector('.t').src=ED.text;h.querySelector('.t').alt=ED.name;
   const b=document.querySelector('.start .brand');b.classList.add('small');b.parentNode.insertBefore(h,b);
