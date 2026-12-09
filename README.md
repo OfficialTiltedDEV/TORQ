@@ -27,6 +27,8 @@ changed.
 - [Features](#features)
 - [What you need](#what-you-need)
 - [Install](#install)
+- [Updating](#updating)
+- [SD card](#sd-card)
 - [Phone app](#phone-app)
 - [First ride](#first-ride)
 - [Controls](#controls)
@@ -79,11 +81,38 @@ changed.
 4. Click **Install TORQ** and choose the port called *USB Serial*, *CH340* or *wchusbserial*.
 5. Click **Install** and wait about a minute. The screen restarts with the TORQ intro.
 
-**Updating** works the same way. When the installer asks to erase the device, choose **No** to
-keep your odometer and settings.
-
 Installing uses Web Serial, which phones, Safari and Firefox don't support. Once TORQ is
 installed, the screen doesn't need a computer.
+
+## Updating
+
+Download the update file for your board from the **[latest release](https://github.com/OfficialTiltedDEV/TORQ/releases/latest)**
+(or from the website): `torq-<version>.bin` for one USB port, `torq-<version>-2usb.bin` for two.
+Then pick one way:
+
+- **Over Wi-Fi, from a phone.** Hold the screen for 1 second to open settings and tap **UPDATE**.
+  Join the Wi-Fi network it shows (name and password are on the screen), open **192.168.4.1**
+  in the browser and choose the file. Works on iPhone and Android, no app needed.
+- **From an SD card.** Copy the file to the top folder of the card, put it in the screen and
+  switch on. It installs by itself and renames the file to `.done`, so it only installs once.
+- **With a cable.** Use the installer on the website again. When it asks to erase the device,
+  choose **No** to keep your odometer and settings.
+
+Your settings, saved scooter and odometer are kept. If an update fails, the old version keeps running.
+
+> Coming from a version before **0.11**? Install once with a cable. 0.11 changed how the
+> memory is split up to make room for updates; after that, Wi-Fi and SD card updates work.
+
+## SD card
+
+Optional. A microSD card (FAT32, up to 32 GB) in the slot on the back of the screen adds:
+
+- **Ride logs.** Every ride is saved as a CSV file in a `rides` folder, one row a second:
+  time, speed, battery voltage and %, trip, odometer and motor power. Opens in Excel or
+  Google Sheets. A ride ends after 5 minutes standing still. About 50 KB per hour of riding.
+- **Updates from the card**, as above.
+
+The card's status is shown on the **UPDATE** screen. Without a card everything works as before.
 
 ## Phone app
 
@@ -138,6 +167,7 @@ home screen like an app. The phone keeps its own trip and odometer.
 | Brightness | 25, 50, 75, 100 % |
 | Screen | Normal, Inverted, Swap R/B, Inv + swap. Fixes wrong colours on some boards. The screen restarts after each change. |
 | Scooter | Shows the scooter TORQ has remembered: it saves the first G2 it gets data from and only connects to that one after. Tap it to open the **Bluetooth check**. |
+| **UPDATE** (top of the page) | Update over Wi-Fi, see [Updating](#updating). |
 
 The default warning speed is 25 km/h. Every choice is saved right away and kept after power-off.
 You can try all the settings in the demo on the
