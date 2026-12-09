@@ -340,7 +340,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <div class="ibox">
       <svg class="ilogo" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></svg>
       <h3>TORQ firmware</h3>
-      <p class="ver">Version 0.13.0-beta · for ESP32-2432S028R · 1.9 MB</p>
+      <p class="ver">Version 0.14.0-beta · for ESP32-2432S028R · 1.9 MB</p>
       <div class="bpick" role="radiogroup" aria-label="Your board">
         <button type="button" role="radio" aria-checked="true" data-m="firmware/manifest.json"><b>One USB port</b><span>micro-USB</span></button>
         <button type="button" role="radio" aria-checked="false" data-m="firmware/manifest-2usb.json"><b>Two USB ports</b><span>micro-USB + USB-C</span></button>
@@ -353,7 +353,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <p class="inote" id="nowebserial" hidden>Your browser can't install firmware here. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
       <ul class="inotes">
         <li><b>Updating?</b> Use the same button. When it asks to erase the device, choose <em>No</em> to keep your odometer and settings.</li>
-        <li><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-0.13.0-beta.bin" download>download the update file</a> for your board, even on a phone. Then on the screen open settings, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
+        <li><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-0.14.0-beta.bin" download>download the update file</a> for your board, even on a phone. Then on the screen open settings, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
         <li><b>Got a microSD card?</b> Put it in the slot on the back (FAT32, up to 32 GB). TORQ saves every ride as a CSV file in a <b>rides</b> folder, and installs any TORQ .bin you copy onto the card at power-on.</li>
         <li><b>Odd colours or a white screen?</b> Hold the screen for 1 second to open settings and tap <b>SCREEN</b> until the colours look right. Picked the wrong board? Install again with the other one.</li>
         <li><b>Port not listed?</b> Try another cable, or install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" rel="noopener">CH340 driver</a> (Windows) and reload the page.</li>
@@ -366,7 +366,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   <h2>Everything at a glance</h2>
   <p class="lead">Three pages: speed, ride stats and settings. Use the touch screen or the BOOT button. The demo at the top runs the same layouts as the real screen, so try your settings there first.</p>
   <div class="bento">
-    <div class="tile dark s2"><span class="big">24<small style="font-size:.4em"> km/h</small></span><h3>Your speedometer</h3><p>Big digits with a segmented bar, a needle gauge or an arc gauge. Pick the gauge range, the colour, km/h or mph, and a warning speed: above it the gauge changes colour and the screen edge flashes (25 km/h by default, the Norwegian limit).</p></div>
+    <div class="tile dark s2"><span class="big">24<small style="font-size:.4em"> km/h</small></span><h3>Your speedometer</h3><p>Big digits with a segmented bar, a needle gauge or an arc gauge. New: <b>Moto</b>, like a motorcycle dash, and <b>Racing</b>, with shift lights and F1 start lights at power-on. Pick the gauge range, the colour, km/h or mph, and a warning speed: above it the gauge changes colour and the screen edge flashes (25 km/h by default, the Norwegian limit).</p></div>
     <div class="tile yel"><h3>Battery</h3><p>Voltage straight from the scooter, as percent of the 48 V, 13-cell pack. Smoothed so it doesn't jump under load.</p></div>
     <div class="tile"><h3>Odometer</h3><p>Saved in flash, so it survives power-off.</p></div>
     <div class="tile"><h3>Trip</h3><p>Hold BOOT for 2 seconds to reset.</p></div>
@@ -812,7 +812,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     </div>
   </div>
 </div></section>
-<footer><div class="in"><span>TORQ 0.13.0-beta. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
+<footer><div class="in"><span>TORQ 0.14.0-beta. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
 
 <script>
 {
@@ -978,7 +978,7 @@ requestAnimationFrame(loop);
   bp.forEach(function (x) { x.addEventListener("click", function () {
     bp.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); });
     if (ib) ib.setAttribute("manifest", x.dataset.m);
-    var dl = document.getElementById("dlbin"); if (dl) dl.href = "firmware/torq-0.13.0-beta" + (x.dataset.m.indexOf("2usb") > 0 ? "-2usb" : "") + ".bin";
+    var dl = document.getElementById("dlbin"); if (dl) dl.href = "firmware/torq-0.14.0-beta" + (x.dataset.m.indexOf("2usb") > 0 ? "-2usb" : "") + ".bin";
   }); });
   var f = document.getElementById("cform"), st = document.getElementById("cstatus");
   if (!f) return;

@@ -17,7 +17,7 @@ changed.
   <img src="docs/screen-arc.png" width="32%" alt="Arc gauge">
 </p>
 
-> **Beta (0.13.0).** TORQ is new and still being tested on real scooters. Expect rough edges,
+> **Beta (0.14.0).** TORQ is new and still being tested on real scooters. Expect rough edges,
 > and screens and settings may change. Updates are free and installed the same way.
 
 ---
@@ -45,6 +45,7 @@ changed.
 ## Features
 
 - **Three speedometer styles:** a needle gauge, big digital numbers with a segmented bar, or an arc gauge
+- **Two themes:** **Moto**, like a motorcycle TFT with a curved bar tach, and **Racing**, with shift lights, a huge italic number and F1 start lights at power-on. Each has its own stats and settings screens
 - **Warning speed:** above your chosen speed the gauge changes colour and the edge of the screen flashes
 - **Seven colours:** red, orange, lime, cyan, purple, white and silver
 - **km/h or mph**
@@ -61,6 +62,11 @@ changed.
   <img src="docs/screen-warning.png" width="32%" alt="Warning speed">
   <img src="docs/screen-stats.png" width="32%" alt="Ride stats">
   <img src="docs/screen-arc-cyan.png" width="32%" alt="Arc gauge in cyan">
+</p>
+<p>
+  <img src="docs/screen-moto.png" width="32%" alt="Moto theme">
+  <img src="docs/screen-racing.png" width="32%" alt="Racing theme">
+  <img src="docs/screen-racing-start.png" width="32%" alt="Racing start lights at power-on">
 </p>
 
 ## What you need
@@ -165,7 +171,7 @@ home screen like an app. The phone keeps its own trip and odometer.
 
 | Setting | Choices |
 |---|---|
-| Speedometer | Needle, Digital, Arc |
+| Speedometer | Digital, Needle, Arc, Moto, Racing |
 | Gauge max | 30, 40, 50, 60, 80 km/h |
 | Warning | Off, 20, 25, 30, 35, 40 km/h |
 | Colour | Red, Orange, Lime, Cyan, Purple, White, Silver |
