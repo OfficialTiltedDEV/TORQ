@@ -1,13 +1,13 @@
 {
   "name": "TORQ (two-port board)",
-  "version": "0.10.0-beta",
+  "version": "0.11.0-beta",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "torq-0.10.0-beta-2usb.bin",
+          "path": "torq-0.11.0-beta-2usb.bin",
           "offset": 0
         }
       ]
