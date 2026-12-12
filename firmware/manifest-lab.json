@@ -1,13 +1,13 @@
 {
   "name": "TORQ Lab for Cardputer ADV",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "torq-lab-0.1.1-cardputer.bin",
+          "path": "torq-lab-0.1.2-cardputer.bin",
           "offset": 0
         }
       ]
