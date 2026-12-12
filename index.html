@@ -217,7 +217,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 .tilt.on .glare{opacity:1}
 /* 2 number pop-in */
 .pop span{display:inline-block;opacity:0;transform:translateY(.45em) scale(.9);filter:blur(4px)}
-.pop.in span{animation:popin .55s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(var(--i)*55ms)}
+.pop.popped span{animation:popin .55s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(var(--i)*55ms)}
 @keyframes popin{to{opacity:1;transform:none;filter:none}}
 /* 3 text swap with a soft blur */
 .swap-out{animation:swapout .16s ease-in forwards}.swap-in{animation:swapin .28s ease-out}
@@ -1098,8 +1098,8 @@ requestAnimationFrame(loop);
     [].forEach.call(t, function (c, i) { var s = document.createElement('span'); s.textContent = c === ' ' ? ' ' : c; s.style.setProperty('--i', i); f.appendChild(s); });
     el.replaceChild(f, n); el.classList.add('pop');
   });
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .6 }) : null;
-  document.querySelectorAll('.pop').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('popped'); io.unobserve(e.target); } }); }, { threshold: .6 }) : null;
+  document.querySelectorAll('.pop').forEach(function (el) { io ? io.observe(el) : el.classList.add('popped'); });
   // 3 text swaps with a soft blur
   window.torqSwap = function (el, html) { if (!el || el.innerHTML === html) return; if (reduce) { el.innerHTML = html; return; }
     el.classList.remove('swap-in'); el.classList.add('swap-out');
