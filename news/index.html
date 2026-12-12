@@ -98,6 +98,22 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 
 <ol class="log" reversed>
 
+<li class="rel" id="v0-15-0">
+  <div class="ver"><a href="#v0-15-0">0.15.0</a><time datetime="2026-12-12">12 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>Speed limit toggle</h2>
+    <p class="sum">Switch the scooter app's own 20 km/h limit on or off from TORQ. Hold the screen for 1 second, tap <b>SCOOTER</b>, then tap <b>LIMIT 20</b> twice.</p>
+    <div class="shots">
+      <figure><img class="shot" src="img/0.15.0-limit.png" alt="Bluetooth page with the LIMIT 20 button" width="640" height="480" loading="lazy"><figcaption>The Bluetooth page with the new LIMIT 20 button</figcaption></figure>
+    </div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><b>LIMIT 20</b> button on the Bluetooth page. It sends exactly what the KuKirin app sends: on caps the speed at 20 km/h, off restores the factory 25 / 35 km/h. TORQ never sends anything above the factory values.</span></li>
+      <li><i class="tag t-new">New</i><span>Tap once to arm it and again within 3 seconds to send, so a stray tap can't change it. It needs a Bluetooth connection to the scooter.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>The Bluetooth page lists one device fewer to make room for the button.</span></li>
+    </ul>
+  </div>
+</li>
+
 <li class="rel quiet" id="v0-14-1">
   <div class="ver"><a href="#v0-14-1">0.14.1</a><time datetime="2026-12-12">12 December 2026</time><span class="beta">BETA</span></div>
   <div><h2>Relay mode fix</h2>
