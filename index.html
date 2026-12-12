@@ -421,7 +421,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <div class="ibox">
       <svg class="ilogo" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></svg>
       <h3>TORQ firmware</h3>
-      <p class="ver">Version 0.14.0-beta · for ESP32-2432S028R · 1.9 MB</p>
+      <p class="ver">Version 0.14.1-beta · for ESP32-2432S028R · 1.9 MB</p>
       <div class="bpick" role="radiogroup" aria-label="Your board">
         <button type="button" role="radio" aria-checked="true" data-m="firmware/manifest.json"><b>One USB port</b><span>micro-USB</span></button>
         <button type="button" role="radio" aria-checked="false" data-m="firmware/manifest-2usb.json"><b>Two USB ports</b><span>micro-USB + USB-C</span></button>
@@ -434,7 +434,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <p class="inote" id="nowebserial" hidden>Your browser can't install firmware here. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
       <ul class="inotes">
         <li><b>Updating?</b> Use the same button. When it asks to erase the device, choose <em>No</em> to keep your odometer and settings.</li>
-        <li><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-0.14.0-beta.bin" download>download the update file</a> for your board, even on a phone. Then on the screen open settings, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
+        <li><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-0.14.1-beta.bin" download>download the update file</a> for your board, even on a phone. Then on the screen open settings, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
         <li><b>Got a microSD card?</b> Put it in the slot on the back (FAT32, up to 32 GB). TORQ saves every ride as a CSV file in a <b>rides</b> folder, and installs any TORQ .bin you copy onto the card at power-on.</li>
         <li><b>Odd colours or a white screen?</b> Hold the screen for 1 second to open settings and tap <b>SCREEN</b> until the colours look right. Picked the wrong board? Install again with the other one.</li>
         <li><b>Port not listed?</b> Try another cable, or install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" rel="noopener">CH340 driver</a> (Windows) and reload the page.</li>
@@ -893,7 +893,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     </div>
   </div>
 </div></section>
-<footer><div class="in"><span><a href="news/">What's new in TORQ 0.14.0-beta</a>. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
+<footer><div class="in"><span><a href="news/">What's new in TORQ 0.14.1-beta</a>. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
 
 <script>
 {
@@ -1059,7 +1059,7 @@ requestAnimationFrame(loop);
   bp.forEach(function (x) { x.addEventListener("click", function () {
     bp.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); });
     if (ib) ib.setAttribute("manifest", x.dataset.m);
-    var dl = document.getElementById("dlbin"); if (dl) dl.href = "firmware/torq-0.14.0-beta" + (x.dataset.m.indexOf("2usb") > 0 ? "-2usb" : "") + ".bin";
+    var dl = document.getElementById("dlbin"); if (dl) dl.href = "firmware/torq-0.14.1-beta" + (x.dataset.m.indexOf("2usb") > 0 ? "-2usb" : "") + ".bin";
   }); });
   var f = document.getElementById("cform"), st = document.getElementById("cstatus");
   if (!f) return;
@@ -1106,7 +1106,7 @@ requestAnimationFrame(loop);
     setTimeout(function () { el.innerHTML = html; el.classList.remove('swap-out'); void el.offsetWidth; el.classList.add('swap-in'); }, 160); };
   var ver = document.querySelector('.ibox .ver');
   document.querySelectorAll('.bpick button').forEach(function (b) { b.addEventListener('click', function () {
-    torqSwap(ver, 'Version 0.14.0-beta · ' + (b.dataset.m.indexOf('2usb') > 0 ? 'two USB ports' : 'one USB port') + ' · 1.9 MB'); }); });
+    torqSwap(ver, 'Version 0.14.1-beta · ' + (b.dataset.m.indexOf('2usb') > 0 ? 'two USB ports' : 'one USB port') + ' · 1.9 MB'); }); });
   // 16 + 6 phone menu
   var mb = document.getElementById('mbtn'), mm = document.getElementById('mmenu');
   if (mb) { var setM = function (o) { mb.setAttribute('aria-expanded', o); mm.classList.toggle('open', o); };

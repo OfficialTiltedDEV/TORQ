@@ -19,7 +19,7 @@ changed.
   <img src="docs/screen-arc.png" width="32%" alt="Arc gauge">
 </p>
 
-> **Beta (0.14.0).** TORQ is new and still being tested on real scooters. Expect rough edges,
+> **Beta (0.14.1).** TORQ is new and still being tested on real scooters. Expect rough edges,
 > and screens and settings may change. Updates are free and installed the same way.
 
 ---

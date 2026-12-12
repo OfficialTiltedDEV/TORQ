@@ -80,7 +80,7 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 
   <section class="latest" aria-labelledby="latest-h">
     <div>
-      <span class="k">LATEST · 0.14.0-BETA · 9 DEC 2026</span>
+      <span class="k">NEW IN 0.14 · 9 DEC 2026</span>
       <h2 id="latest-h">Two new themes: Moto and Racing</h2>
       <p>Two whole new looks for the dash, each with its own power-on animation, ride stats and settings. Classic stays the default.</p>
       <div class="row"><a class="pill" href="../#install">Install or update</a><a class="pill alt" href="#v0-14-0">Read the notes</a></div>
@@ -97,6 +97,14 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 </header>
 
 <ol class="log" reversed>
+
+<li class="rel quiet" id="v0-14-1">
+  <div class="ver"><a href="#v0-14-1">0.14.1</a><time datetime="2026-12-12">12 December 2026</time><span class="beta">BETA</span></div>
+  <div><h2>Relay mode fix</h2>
+    <ul class="notes">
+      <li><i class="tag t-fix">Fixed</i><span><b>Relay mode</b> could keep looking for the scooter forever. Two parts of the Bluetooth code had the same internal name, and the build quietly kept only one, so the scooter it found never reached relay mode.</span></li>
+    </ul></div>
+</li>
 
 <li class="rel" id="v0-14-0">
   <div class="ver"><a href="#v0-14-0">0.14.0</a><time datetime="2026-12-09">9 December 2026</time><span class="beta">BETA</span></div>
