@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>TORQ Lab</title>
+<meta name="theme-color" content="#060608">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@1,800;1,900&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE   a workshop page: tools for people taking the G2 apart, in TORQ's racing voice
+   IDEA    the Cardputer's own screens, shown at their real pixels, then one install button
+   PICTURE the four tool screens in a 2 x 2 grid
+   COLOUR  black, white, TORQ red; green only for raw data, like on the device
+   TYPE    Inter Tight black italic for titles, Inter for text, JetBrains Mono for keys
+   LAYOUT  one column: title, screens, install, how to use each tool */
+:root{--bg:#060608;--ink:#fff;--mut:#a2a2ad;--line:#25252f;--acc:#ff1a1a;--panel:#111116}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+main{max-width:720px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));display:grid;gap:26px}
+h1{margin:0;font:italic 900 clamp(44px,8vw,68px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+h1 span{color:var(--acc)}
+h1::after{content:"";display:block;width:90px;height:8px;background:var(--acc);margin-top:16px;transform:skewX(-28deg);transform-origin:0 100%}
+h2{margin:0;font:italic 900 26px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.lead{margin:0;color:var(--mut);font-size:18px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:240/135;image-rendering:pixelated;border:8px solid #1a1a1f;border-radius:10px;background:#000}
+.shots figcaption{color:var(--mut);font-size:13.5px;margin-top:6px}
+.ibox{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acc);padding:20px;display:grid;gap:12px}
+esp-web-install-button{display:block}
+esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
+.go{width:100%;min-height:58px;border:0;cursor:pointer;background:var(--acc);color:#fff;font:italic 900 20px "Inter Tight",sans-serif;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.go:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.warn{display:block;background:#2a0b0e;border:1px solid #4a1418;color:#ffd6d6;padding:12px 14px;font-size:14.5px}
+.small{margin:0;color:var(--mut);font-size:14px}
+.tool{display:grid;gap:8px;padding-top:18px;border-top:1px solid var(--line)}
+.tool p,.tool ol{margin:0;color:var(--mut)}
+.tool ol{padding-left:20px;display:grid;gap:4px}
+.tool b{color:var(--ink)}
+kbd{font:500 13px "JetBrains Mono",monospace;background:#1d1d24;border:1px solid #33333d;border-bottom-width:2px;padding:1px 6px;border-radius:4px;color:#fff}
+code{font:500 14px "JetBrains Mono",monospace;color:#7dff9c}
+a{color:#fff}
+footer{font-size:13px;color:#6c6c78}
+</style>
+</head>
+<body>
+<main>
+  <h1>TORQ <span>Lab</span></h1>
+  <p class="lead">Kukirin G2 tools for the <b>M5Stack Cardputer ADV</b>: see what's nearby, watch the scooter's data live, and record what the official app sends, with notes you type on the keyboard. Everything saves to the microSD card.</p>
+
+  <div class="shots">
+    <figure><img src="menu.png" alt="TORQ Lab menu with Scan, Live G2, Capture app and Files" width="480" height="270"><figcaption>The menu: <kbd>1</kbd>–<kbd>4</kbd>, or <kbd>;</kbd> <kbd>.</kbd> and <kbd>ENTER</kbd></figcaption></figure>
+    <figure><img src="scan.png" alt="Scan screen listing Bluetooth devices, the G2 highlighted" width="480" height="270"><figcaption>Scan: every device nearby, your G2 in red</figcaption></figure>
+    <figure><img src="live.png" alt="Live screen: speed, battery voltage, load, wheel rpm, flags and the raw packet" width="480" height="270"><figcaption>Live: decoded values and the raw packet</figcaption></figure>
+    <figure><img src="capture.png" alt="Capture screen: app writes logged, with a typed note" width="480" height="270"><figcaption>Capture: what the app sends, with your notes</figcaption></figure>
+  </div>
+
+  <div class="ibox">
+    <h2>Install</h2>
+    <p class="small">Plug the Cardputer into a computer with USB-C and open this page in <b>Chrome</b> or <b>Edge</b>. If it isn't found, switch it off, hold the <b>G0</b> button on the back and switch it on again, then try once more.</p>
+    <esp-web-install-button manifest="../firmware/manifest-lab.json">
+      <button slot="activate" type="button" class="go">Install TORQ Lab</button>
+      <span slot="unsupported" class="warn">This browser can't install firmware. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</span>
+      <span slot="not-allowed" class="warn">Installing needs a secure (https) page.</span>
+    </esp-web-install-button>
+    <p class="small">Using M5Launcher? Copy <a href="../firmware/torq-lab-0.1.0-cardputer-app.bin" download>the app file</a> to your SD card and open it from the launcher instead.</p>
+  </div>
+
+  <section class="tool"><h2>Scan</h2>
+    <p>Lists every Bluetooth device in range, strongest first, with signal bars. Anything that offers the G2's data service is marked <b>G2</b> in red. <kbd>S</kbd> saves the list to the card.</p></section>
+
+  <section class="tool"><h2>Live G2</h2>
+    <p>Connects to the scooter like the app does, but only listens. Shows speed, battery voltage, motor load, wheel rpm and the light and motor flags, with the raw packet underneath. <kbd>R</kbd> starts and stops recording every packet to a CSV file, so you can open it in a spreadsheet.</p></section>
+
+  <section class="tool"><h2>Capture app</h2>
+    <p>The Cardputer pretends to be your scooter, the official app connects to it, and it passes everything through to the real scooter while logging what the app writes. This is how new commands are found, for example the speed limit or police mode.</p>
+    <ol>
+      <li>Close the official app completely, then pick <b>Capture app</b>. Wait for <b>SCOOTER OK</b>.</li>
+      <li>Open the app and connect. Wait for <b>APP OK</b>.</li>
+      <li>Before each tap in the app, type what you're about to do, like <code>police on</code> or <code>limit 20</code>, and press <kbd>ENTER</kbd>. It's marked in the log.</li>
+      <li>Do the tap in the app. Its bytes appear on the screen, yellow <b>W</b> lines.</li>
+      <li>When done, press <kbd>`</kbd> to go back. Firmware update writes are always blocked (red <b>B</b>).</li>
+    </ol></section>
+
+  <section class="tool"><h2>Files</h2>
+    <p>All logs are in the <code>torqlab</code> folder on the card: <code>cap-…txt</code>, <code>live-…csv</code> and <code>scan-…txt</code>. Post a capture in the TORQ Discord to help decode new features.</p></section>
+
+  <footer>TORQ Lab 0.1.0 · beta · <a href="../">TORQ</a> · not made by or affiliated with Kukirin or M5Stack</footer>
+</main>
+<script type="module" src="../vendor/esp-web-tools/install-button.js"></script>
+</body>
+</html>
