@@ -53,43 +53,47 @@ footer{font-size:13px;color:#6c6c78}
   <p class="lead">Kukirin G2 tools for the <b>M5Stack Cardputer ADV</b>: see what's nearby, watch the scooter's data live, and record what the official app sends, with notes you type on the keyboard. Everything saves to the microSD card.</p>
 
   <div class="shots">
-    <figure><img src="menu.png" alt="TORQ Lab menu with Scan, Live G2, Capture app and Files" width="480" height="270"><figcaption>The menu: <kbd>1</kbd>–<kbd>4</kbd>, or <kbd>;</kbd> <kbd>.</kbd> and <kbd>ENTER</kbd></figcaption></figure>
-    <figure><img src="scan.png" alt="Scan screen listing Bluetooth devices, the G2 highlighted" width="480" height="270"><figcaption>Scan: every device nearby, your G2 in red</figcaption></figure>
+    <figure><img src="menu.png" alt="TORQ Lab menu with Scan, Live, Control, Capture and Files" width="480" height="270"><figcaption>The menu: <kbd>1</kbd>–<kbd>5</kbd>, or <kbd>;</kbd> <kbd>.</kbd> and <kbd>ENTER</kbd></figcaption></figure>
+    <figure><img src="scan.png" alt="Scan screen listing Bluetooth devices, the G2 highlighted" width="480" height="270"><figcaption>Scan: every device nearby, your G2 tagged</figcaption></figure>
     <figure><img src="live.png" alt="Live screen: speed, battery voltage, load, wheel rpm, flags and the raw packet" width="480" height="270"><figcaption>Live: decoded values and the raw packet</figcaption></figure>
+    <figure><img src="control.png" alt="Control screen: mode keys, limit, bytes sent and bytes that changed" width="480" height="270"><figcaption>Control: send a mode or the limit, see what changed</figcaption></figure>
     <figure><img src="capture.png" alt="Capture screen: app writes logged, with a typed note" width="480" height="270"><figcaption>Capture: what the app sends, with your notes</figcaption></figure>
   </div>
 
   <div class="ibox">
     <h2>Install</h2>
     <p class="small">Plug the Cardputer into a computer with USB-C and open this page in <b>Chrome</b> or <b>Edge</b>. If it isn't found, switch it off, hold the <b>G0</b> button on the back and switch it on again, then try once more.</p>
-    <esp-web-install-button manifest="../firmware/manifest-lab.json?v=0.1.12">
+    <esp-web-install-button manifest="../firmware/manifest-lab.json?v=0.2.0">
       <button slot="activate" type="button" class="go">Install TORQ Lab</button>
       <span slot="unsupported" class="warn">This browser can't install firmware. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</span>
       <span slot="not-allowed" class="warn">Installing needs a secure (https) page.</span>
     </esp-web-install-button>
-    <p class="small">Using M5Launcher? Copy <a href="../firmware/torq-lab-0.1.12-cardputer-app.bin" download>the app file</a> to your SD card and open it from the launcher instead.</p>
+    <p class="small">Using M5Launcher? Copy <a href="../firmware/torq-lab-0.2.0-cardputer-app.bin" download>the app file</a> to your SD card and open it from the launcher instead.</p>
   </div>
 
   <section class="tool"><h2>Scan</h2>
-    <p>Lists every Bluetooth device in range with signal bars, in a steady order: G2s on top, the rest where they first appeared. Anything that offers the G2's data service, or is named <b>G2</b>, is marked <b>G2</b> in red. Pick a device with <kbd>;</kbd> and <kbd>.</kbd> and press <kbd>ENTER</kbd> to connect to it in Live; it's remembered (green). <kbd>S</kbd> saves the list to the card.</p></section>
+    <p>Lists every Bluetooth device in range with signal bars, in a steady order: G2s on top, the rest where they first appeared. Anything that offers the G2's data service, or is named <b>G2</b>, is tagged <b>G2</b>. Pick a device with <kbd>;</kbd> and <kbd>.</kbd> and press <kbd>ENTER</kbd> to connect to it in Live; it's remembered (green). <kbd>S</kbd> saves the list to the card.</p></section>
 
-  <section class="tool"><h2>Live G2</h2>
+  <section class="tool"><h2>Live</h2>
     <p>Connects to the scooter like the app does, but only listens. Shows speed, battery voltage, motor load, wheel rpm and the light and motor flags, with the raw packet underneath. <kbd>R</kbd> starts and stops recording every packet to a CSV file, so you can open it in a spreadsheet. <kbd>X</kbd> forgets the scooter you picked in Scan.</p></section>
+
+  <section class="tool"><h2>Control</h2>
+    <p>Connects like Live and sends commands to the scooter, the same bytes TORQ uses. Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> for ECO, SPORT or RACE, or <kbd>L</kbd> to switch the 20 km/h limit on or off, then <kbd>ENTER</kbd> to send (any other key cancels). The screen shows the bytes sent and which bytes of the scooter's own packets changed afterwards, so you can see where it reports its mode. Everything, including every packet, is logged to <code>ctl-NNNN.txt</code> on the card.</p></section>
 
   <section class="tool"><h2>Capture app</h2>
     <p>The Cardputer pretends to be your scooter, the official app connects to it, and it passes everything through to the real scooter while logging what the app writes. This is how new commands are found, for example the speed limit or police mode.</p>
     <ol>
-      <li>Close the official app completely, then pick <b>Capture app</b>. A list of devices appears: select your scooter with <kbd>;</kbd> <kbd>.</kbd> and press <kbd>ENTER</kbd>. Wait for <b>SCOOTER OK</b>.</li>
-      <li>Open the app and connect. Wait for <b>APP OK</b>.</li>
-      <li>Before each tap in the app, type what you're about to do, like <code>police on</code> or <code>limit 20</code>, and press <kbd>ENTER</kbd>. It's marked in the log.</li>
-      <li>Do the tap in the app. Its bytes appear on the screen, yellow <b>W</b> lines.</li>
+      <li>Close the official app completely, then pick <b>Capture</b>. A list of devices appears: select your scooter with <kbd>;</kbd> <kbd>.</kbd> and press <kbd>ENTER</kbd>. Wait for <b>SCOOTER ok</b>.</li>
+      <li>Open the app and connect. Wait for <b>APP ok</b>.</li>
+      <li>Before each tap in the app, type what you're about to do, like <code>sport mode</code> or <code>limit 20</code>, and press <kbd>ENTER</kbd>. It's marked in the log.</li>
+      <li>Do the tap in the app. Its bytes appear on the screen, amber <b>W</b> lines.</li>
       <li>When done, press <kbd>`</kbd> to go back. Firmware update writes are always blocked (red <b>B</b>).</li>
     </ol></section>
 
   <section class="tool"><h2>Files</h2>
     <p>All logs are in the <code>torqlab</code> folder on the card: <code>cap-…txt</code>, <code>live-…csv</code> and <code>scan-…txt</code>. Post a capture in the TORQ Discord to help decode new features.</p></section>
 
-  <footer>TORQ Lab 0.1.12 · beta · <a href="../">TORQ</a> · not made by or affiliated with Kukirin or M5Stack</footer>
+  <footer>TORQ Lab 0.2.0 · beta · <a href="../">TORQ</a> · not made by or affiliated with Kukirin or M5Stack</footer>
 </main>
 <script type="module" src="../vendor/esp-web-tools/install-button.js"></script>
 </body>
