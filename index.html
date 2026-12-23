@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="TORQ: a free racing-style dashboard for the Kukirin G2 electric scooter. Install it on a 150 kr ESP32 touch screen straight from your browser.">
+<meta name="description" content="TORQ 2.0: a free dashboard with six looks for the Kukirin G2 electric scooter. Install it on a 150 kr ESP32 touch screen straight from your browser.">
 <meta name="theme-color" content="#060608">
-<meta property="og:title" content="TORQ: a racing dash for your Kukirin G2">
-<meta property="og:description" content="Free firmware for the ESP32 Cheap Yellow Display. Speed, battery, power and ride stats over Bluetooth.">
-<meta property="og:image" content="og.png">
+<meta property="og:title" content="TORQ 2.0: six dashes for your Kukirin G2">
+<meta property="og:description" content="Free firmware for a 150 kr touch screen. Six looks, speed, battery, power and your last rides, over Bluetooth. Try it live in your browser.">
+<meta property="og:image" content="https://officialtilteddev.github.io/TORQ/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>TORQ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -16,8 +17,8 @@
 <style>
 /* VOICE hardware project in a motorsport voice: the same look as the TORQ intro and video
    IDEA a pit-lane spec sheet at night: black, one red, italic type that leans forward like the logo
-   PICTURE the yellow CYD board glowing red on black, running the dashboard live; the video right under it
-   COLOUR near-black ground, white ink, TORQ red #ff1a1a leads, PCB yellow only on the board itself
+   PICTURE the screen in a black case on a red glow, running TORQ 2.0 live; its six looks under it
+   COLOUR near-black ground, white ink, TORQ red #ff1a1a leads, the six looks bring the other colours
    TYPE Inter Tight black italic (display, like the video captions) + Inter + JetBrains Mono
    (customer site: install, help and contact first; build guides last for tinkerers)
    LAYOUT hero: logo and title left, live device right on a red glow; phone: one column, device under the title */
@@ -43,8 +44,9 @@ nav.top .bar{display:flex;align-items:center;justify-content:space-between;gap:1
 .pill.alt{background:#1d1d24;color:var(--ink)}
 .pill.alt:hover{background:#fff;color:#060608}
 .hero{padding-block:clamp(32px,5vw,64px) clamp(40px,6vw,80px)}
-.hero .in{display:grid;gap:28px;align-items:center}
-@media(min-width:940px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.hero .in{display:grid;gap:26px}
+@media(min-width:940px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"t s" "b s";grid-template-rows:auto 1fr;gap:0 clamp(24px,4vw,56px)}.hero .ht{grid-area:t}.hero .hb{grid-area:b}.hero .stage{grid-area:s;align-self:start}}
+@media(max-width:939px){.hero{padding-top:22px}.hero .in .logo{display:none}.hero h1{margin-top:14px}.hero h1::after{margin-top:14px!important}}
 .chip{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
 .chip b{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px var(--grn)}
 .hero h1{font-size:clamp(44px,6vw,80px);margin-top:22px}
@@ -55,20 +57,34 @@ nav.top .bar{display:flex;align-items:center;justify-content:space-between;gap:1
 .specs div{border-top:3px solid var(--acc);padding-top:8px;font-size:13px;color:var(--mut);line-height:1.3}
 .specs b{display:block;font:italic 900 26px "Inter Tight",sans-serif;color:var(--ink);letter-spacing:-.03em}
 .stage{background:radial-gradient(70% 60% at 50% 42%,#4a0709 0%,#16070a 55%,var(--stage) 100%);border:1px solid #2a1013;border-radius:28px;padding:clamp(18px,4vw,48px);position:relative}
-.stage svg{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
-.stage .tabs{display:flex;gap:6px;justify-content:center;margin-top:16px}
-.stage .tabs button{font:italic 800 13.5px "Inter Tight",sans-serif;border:0;border-radius:0;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);padding:8px 18px;background:#1d1d24;color:var(--ink);cursor:pointer;min-height:36px}
-.stage .tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
-.stage .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:10px}
+.tilt .case{transform:translateZ(0)}
+.stage .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .stage .ctl button{font:600 13px Inter,sans-serif;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;background:transparent;color:var(--ink);cursor:pointer;min-height:36px}
 .stage .ctl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .stage .ctl label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
 .stage .ctl input{width:130px;accent-color:#ff1a1a}
 .stage .ctl output{font:600 13px "JetBrains Mono",monospace;min-width:7ch}
 .dhint{font-size:13.5px;color:var(--mut);text-align:center;margin:12px auto 0;max-width:52ch;line-height:1.5}
-#scr{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
-#boot{cursor:pointer}
-#boot:hover rect{fill:#f2f2f2}
+.case{position:relative;max-width:660px;margin:0 auto;padding:4.4%;border-radius:clamp(20px,5.6vw,36px);background:radial-gradient(circle at 2.6% 3.4%,#474a53 0 .5%,#050607 .62% .78%,transparent .9%),radial-gradient(circle at 97.4% 3.4%,#474a53 0 .5%,#050607 .62% .78%,transparent .9%),radial-gradient(circle at 2.6% 96.6%,#474a53 0 .5%,#050607 .62% .78%,transparent .9%),radial-gradient(circle at 97.4% 96.6%,#474a53 0 .5%,#050607 .62% .78%,transparent .9%),linear-gradient(165deg,#31343c,#191b20 38%,#0d0e11);box-shadow:inset 0 1.5px 0 #ffffff3d,inset 0 -2px 3px #000000b0,0 0 0 1px #00000090,0 34px 44px -22px #000}
+.case canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:5px;background:#000 url(torq2/drive-ride.webp) center/100% 100%;box-shadow:0 0 0 4px #000,0 0 0 5px #ffffff17;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:660px;margin:22px auto 0}
+@media(min-width:560px){.looks{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.looks button{border:0;background:transparent;color:var(--mut);padding:0;cursor:pointer;display:grid;gap:6px;font:600 13px Inter,sans-serif}
+.looks img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:6px;box-shadow:0 0 0 1px #ffffff1c;transition:box-shadow .15s,transform .2s}
+.looks button:hover img{transform:translateY(-2px)}
+.looks button[aria-pressed=true]{color:#fff}
+.looks button[aria-pressed=true] img{box-shadow:0 0 0 2px #16070a,0 0 0 4px var(--acc)}
+.looks button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
+.stage .ctl{margin-top:18px}
+.lkg{display:grid;gap:34px 20px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.lk h3{font:italic 900 28px "Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:14px}
+.lk p{margin:6px 0 0;color:var(--mut);font-size:15.5px}
+.lk .big,.lk .sm img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:8px;background:#000;box-shadow:0 0 0 1px #ffffff1a}
+.lk .sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.lk .sm img{border-radius:5px}
+.vnote{font-size:14px;color:#ffd9b8;background:#2a1606;border:1px solid #5a3110;padding:11px 14px;margin:0 0 16px;text-align:left}
+.blab{font-size:13px;color:var(--mut);text-align:left;margin:0 0 6px}
+
 .sec{padding-block:clamp(56px,8vw,104px)}
 .sec h2{font-size:clamp(36px,5vw,64px);max-width:16ch}
 .lead{color:var(--mut);font-size:18px;max-width:60ch;margin:14px 0 0}
@@ -324,15 +340,15 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <path d="M743.23 768.00 L900.13 768.00 L889.81 809.29 L732.90 809.29Z" fill="#ff1a1a"/>
 <path d="M84.65 842.32 L964.13 842.32 L951.74 859.66 L72.26 859.66Z" fill="#ff1a1a"/>
 </svg>TORQ</a>
-  <div class="navl"><a href="#install">Install</a><a href="app/">Phone app</a><a href="#watch">Video</a><a href="#features">Features</a><a href="#routes">Scooters</a><a href="#help">Help</a><a href="news/">News</a><a href="https://discord.gg/gwgTDgt5Qh" rel="noopener">Discord</a><a href="#contact">Contact</a></div>
+  <div class="navl"><a href="#install">Install</a><a href="app/">Phone app</a><a href="#looks">Looks</a><a href="#features">Features</a><a href="#routes">Scooters</a><a href="#help">Help</a><a href="news/">News</a><a href="https://discord.gg/gwgTDgt5Qh" rel="noopener">Discord</a><a href="#contact">Contact</a></div>
   <div class="navr"><a class="pill" href="#install">Install free</a>
     <button type="button" class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><svg class="h" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <div class="mmenu" id="mmenu"><a href="#install">Install</a><a href="app/">Phone app</a><a href="#watch">Video</a><a href="#features">Features</a><a href="#help">Help</a><a href="news/">News</a><a href="https://discord.gg/gwgTDgt5Qh" rel="noopener">Discord</a><a href="#contact">Contact</a></div>
+    <div class="mmenu" id="mmenu"><a href="#install">Install</a><a href="app/">Phone app</a><a href="#looks">Looks</a><a href="#features">Features</a><a href="#help">Help</a><a href="news/">News</a><a href="https://discord.gg/gwgTDgt5Qh" rel="noopener">Discord</a><a href="#contact">Contact</a></div>
   </div>
 </div></div></nav>
 
 <header class="hero"><div class="in">
-  <div>
+  <div class="ht">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344.0 408.0" class="logo" role="img" aria-label="TORQ">
 
 <path d="M47.46 293.36 L43.44 285.32 L39.82 277.09 L36.61 268.69 L33.82 260.15 L31.46 251.47 L29.52 242.69 L28.03 233.83 L26.97 224.90 L84.90 219.49 L85.62 225.56 L86.64 231.59 L87.95 237.56 L89.56 243.46 L91.46 249.27 L93.64 254.98 L96.10 260.58 L98.84 266.04Z" fill="#ffffff"/>
@@ -365,78 +381,77 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <path d="M1110.00 296.00 L1262.00 296.00 L1252.00 336.00 L1100.00 336.00Z" fill="#ff1a1a"/>
 <path d="M472.00 364.00 L1324.00 364.00 L1312.00 380.80 L460.00 380.80Z" fill="#ff1a1a"/>
 </svg>
-    <span class="chip"><b></b>Free · Beta · Only listens to your scooter</span><a class="newb" href="news/#v0-14-0"><em>New: Moto &amp; Racing themes</em> →</a>
-    <h1><span class="l l1">A racing dash</span> <span class="l l2">for your Kukirin G2</span></h1>
-    <p>TORQ turns a 150 kr touch screen into a bright, racing-style speedometer. Speed, battery, motor power, headlight and ride stats come from your G2 over Bluetooth. No wires into the scooter, nothing changed on it.</p>
-    <div class="row"><a class="pill" href="#install">Install free</a><a class="pill alt" href="app/">No screen? Use your phone</a></div>
-    <div class="specs"><div><b>Free</b>firmware, updates included</div><div><b>~150 kr</b>for the screen</div><div><b>2 min</b>install from this page</div></div>
+    <span class="chip"><b></b>Free · Beta</span><a class="newb" href="news/#v2-0-0"><em>What's new in 2.0</em> →</a>
+    <h1><span class="l l1">TORQ 2.0</span> <span class="l l2">Six dashes for your Kukirin G2</span></h1>
   </div>
   <div class="stage" id="stage">
-    <div class="tilt" id="tilt"><svg viewBox="0 0 420 300" role="img" aria-label="The Cheap Yellow Display running TORQ">
-      <rect x="6" y="10" width="408" height="284" rx="16" fill="#c99a12"/>
-      <rect x="6" y="6" width="408" height="282" rx="16" fill="#f2c230"/>
-      <g fill="#d9a91c"><circle cx="24" cy="24" r="8"/><circle cx="396" cy="24" r="8"/><circle cx="24" cy="270" r="8"/><circle cx="396" cy="270" r="8"/></g>
-      <g fill="#cfcabb"><circle cx="24" cy="24" r="4"/><circle cx="396" cy="24" r="4"/><circle cx="24" cy="270" r="4"/><circle cx="396" cy="270" r="4"/></g>
-      <rect x="40" y="20" width="340" height="256" rx="8" fill="#1d1d1d"/>
-      <svg id="scr" x="50" y="28" width="320" height="240" viewBox="0 0 320 240"></svg>
-      <path d="M50 28h320v70L50 160Z" fill="#fff" opacity=".035" pointer-events="none"/>
-      <g id="boot" role="button" tabindex="0" aria-label="BOOT button: tap for next page, hold 2 seconds to reset the trip"><rect x="384" y="112" width="28" height="52" rx="5" fill="#d4d4d4"/><rect x="390" y="122" width="16" height="32" rx="3" fill="#a9a9a9"/><text x="398" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#5a4600" font-family="Inter">BOOT</text></g>
-    </svg>
-    <i class="glare"></i></div>
-    <div class="tabs"><button type="button" data-p="0" aria-pressed="true">Speed</button><button type="button" data-p="1" aria-pressed="false">Stats</button><button type="button" data-p="2" aria-pressed="false">Settings</button></div>
+    <div class="tilt" id="tilt"><div class="case"><canvas id="dash" width="960" height="720" role="img" aria-label="TORQ 2.0 running live on a made-up ride. The buttons below control it."></canvas></div><i class="glare"></i></div>
+    <div class="looks" role="group" aria-label="Looks"><button type="button" data-l="0" aria-pressed="false"><img src="torq2/flood-t.webp" alt="" width="160" height="120">Flood</button><button type="button" data-l="1" aria-pressed="true"><img src="torq2/drive-t.webp" alt="" width="160" height="120">Drive</button><button type="button" data-l="2" aria-pressed="false"><img src="torq2/xray-t.webp" alt="" width="160" height="120">X-ray</button><button type="button" data-l="3" aria-pressed="false"><img src="torq2/blocks-t.webp" alt="" width="160" height="120">Blocks</button><button type="button" data-l="4" aria-pressed="false"><img src="torq2/halo-t.webp" alt="" width="160" height="120">Halo</button><button type="button" data-l="5" aria-pressed="false"><img src="torq2/arcade-t.webp" alt="" width="160" height="120">Arcade</button></div>
     <div class="ctl">
+      <button type="button" id="dmenu">Menu</button>
       <button type="button" id="dauto" aria-pressed="true">Auto ride</button>
-      <label for="dthr">Throttle <input type="range" id="dthr" min="0" max="60" step="1" value="18"><output id="dthrv">18 km/h</output></label>
-      <button type="button" id="dlight" aria-pressed="true">Headlight</button>
+      <label for="dthr">Throttle <input type="range" id="dthr" min="0" max="50" step="1" value="18"><output id="dthrv">18 km/h</output></label>
+      <button type="button" id="dlight" aria-pressed="false">Headlight</button>
     </div>
-    <p class="dhint">Try it: tap the screen to switch pages, hold it for 1 second to open Settings, then tap a row to change it. The BOOT button works too: tap for the next page, hold 2 seconds to reset the trip.</p>
+    <p class="dhint" id="dhint">This is the firmware's own code, running in your browser. Tap the screen for the menu, hold it to pick a look, swipe right to go back.</p>
+  </div>
+  <div class="hb">
+    <p>TORQ turns a 150 kr touch screen into a new dash for your G2. Pick one of six looks and swap it whenever you like. Speed, battery and motor power come over Bluetooth, with no wires into the scooter.</p>
+    <div class="row"><a class="pill" href="#install">Install free</a><a class="pill alt" href="app/">No screen? Use your phone</a></div>
+    <div class="specs"><div><b>Free</b>firmware, updates included</div><div><b>~150 kr</b>for the screen</div><div><b>6</b>looks, changed on the screen</div></div>
   </div>
 </div></header>
 
-
-
-
-
-
-
-<section class="watch" id="watch"><div class="in">
-  <h2 style="font-size:clamp(36px,5vw,64px);max-width:16ch">See it ride</h2>
-  <p class="lead">Every frame on the screen comes from the firmware's own drawing code: the power-on intro, the needle sweep, a ride past the warning speed, all three styles, ride stats and the touch settings.</p>
-  <div class="vids">
-    <figure class="vid"><video controls preload="metadata" playsinline poster="videos/demo_poster.jpg" src="videos/torq_demo.mp4"></video><figcaption><b>Full demo</b><span>37 s · with sound</span></figcaption></figure>
-    <figure class="vid tall"><video controls muted loop autoplay preload="metadata" playsinline poster="videos/tiktok_poster.jpg" src="videos/torq_tiktok.mp4"></video><figcaption><b>Vertical cut</b><span>for TikTok, Reels, Shorts</span></figcaption></figure>
+<section class="sec" id="looks"><div class="in">
+  <h2>Pick a look</h2>
+  <p class="lead">Each one is a complete dash with its own intro, menu, ride statistics, battery page and settings. Hold the ride page to change it.</p>
+  <div class="lkg">
+    <article class="lk"><img class="big" src="torq2/flood-ride.webp" alt="Flood: ride page" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/flood-menu.webp" alt="Flood: menu" width="320" height="240" loading="lazy"><img src="torq2/flood-stats.webp" alt="Flood: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/flood-modes.webp" alt="Flood: riding modes" width="320" height="240" loading="lazy"></div><h3>Flood</h3><p>The screen fills up with colour as you speed up. Above your warning speed it all turns red.</p></article>
+    <article class="lk"><img class="big" src="torq2/drive-ride.webp" alt="Drive: ride page" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/drive-menu.webp" alt="Drive: menu" width="320" height="240" loading="lazy"><img src="torq2/drive-stats.webp" alt="Drive: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/drive-modes.webp" alt="Drive: riding modes" width="320" height="240" loading="lazy"></div><h3>Drive</h3><p>Your scooter on the road ahead, with roughly the distance you need to stop. Goes dark with the headlight.</p></article>
+    <article class="lk"><img class="big" src="torq2/xray-ride.webp" alt="X-ray: ride page" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/xray-menu.webp" alt="X-ray: menu" width="320" height="240" loading="lazy"><img src="torq2/xray-stats.webp" alt="X-ray: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/xray-modes.webp" alt="X-ray: riding modes" width="320" height="240" loading="lazy"></div><h3>X-ray</h3><p>See inside your G2. The motor and the battery light up as they work.</p></article>
+    <article class="lk"><img class="big" src="torq2/blocks-ride.webp" alt="Blocks: ride page" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/blocks-menu.webp" alt="Blocks: menu" width="320" height="240" loading="lazy"><img src="torq2/blocks-stats.webp" alt="Blocks: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/blocks-modes.webp" alt="Blocks: riding modes" width="320" height="240" loading="lazy"></div><h3>Blocks</h3><p>Loud colours and simple shapes. Everything has its own block, so one glance is enough.</p></article>
+    <article class="lk"><img class="big" src="torq2/halo-ride.webp" alt="Halo: ride page" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/halo-menu.webp" alt="Halo: menu" width="320" height="240" loading="lazy"><img src="torq2/halo-stats.webp" alt="Halo: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/halo-modes.webp" alt="Halo: riding modes" width="320" height="240" loading="lazy"></div><h3>Halo</h3><p>Black and calm. Your speed is a line of light around the edge of the screen.</p></article>
+    <article class="lk"><img class="big" src="torq2/arcade-ride.webp" alt="Arcade: ride page" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/arcade-menu.webp" alt="Arcade: menu" width="320" height="240" loading="lazy"><img src="torq2/arcade-stats.webp" alt="Arcade: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/arcade-modes.webp" alt="Arcade: riding modes" width="320" height="240" loading="lazy"></div><h3>Arcade</h3><p>Your ride as a pixel game: hearts for the battery, and points for every metre.</p></article>
   </div>
 </div></section>
-<section class="sec" id="install"><div class="in">
+<section class="sec" id="install" style="padding-top:0"><div class="in">
   <h2>Install in two minutes</h2>
   <p class="lead">Free, straight from this page, nothing to download. Use Chrome or Edge on a computer (Windows, Mac, Linux or ChromeOS).</p>
-  <a class="phone" href="app/"><b>No screen yet? Use your phone.</b><span>TORQ Ride runs the same dashboard in your phone's browser and connects to the G2 over Bluetooth. Android: Chrome. iPhone: the free Bluefy browser.</span><i>Open TORQ Ride →</i></a>
+  <a class="phone" href="app/"><b>No screen yet? Use your phone.</b><span>TORQ Ride is a TORQ dash in your phone's browser. It connects to the G2 over Bluetooth. Android: Chrome. iPhone: the free Bluefy browser.</span><i>Open TORQ Ride →</i></a>
   <div class="inst">
     <ol class="isteps">
       <li><b>Get the screen</b>Search for <strong>ESP32-2432S028R</strong> ("Cheap Yellow Display", 2.8"), about 150 kr on AliExpress. Both versions work: the one with <strong>one micro-USB port</strong>, and the newer one with <strong>two ports</strong> (micro-USB and USB-C). Count the ports, you'll pick the matching one in the installer.</li>
       <li><b>Plug it in</b>Connect it to your computer with a USB cable that carries data. Many phone-charging cables don't.</li>
-      <li><b>Pick your board and click Install</b>Choose how many USB ports your board has, click Install, then choose the port called <em>USB Serial</em>, <em>CH340</em> or <em>wchusbserial</em>, then Install. It takes about a minute. The screen restarts with the TORQ intro.</li>
-      <li><b>Ride</b>Power the screen from a small USB power bank on the handlebar. Close any other app connected to the scooter, switch it on, and wait for <strong>LIVE</strong> in the top corner.</li>
+      <li><b>Pick a version and your board, then click Install</b>Choose TORQ 2.0 or 0.16 and how many USB ports your board has, click Install, then choose the port called <em>USB Serial</em>, <em>CH340</em> or <em>wchusbserial</em>, then Install. It takes about a minute. The screen restarts with the TORQ intro.</li>
+      <li><b>Ride</b>Power the screen from a small USB power bank on the handlebar. Close any other app connected to the scooter and switch the scooter on. TORQ finds it by itself and remembers it.</li>
     </ol>
     <div class="ibox">
       <svg class="ilogo" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></svg>
       <h3>TORQ firmware</h3>
-      <p class="ver">Version 0.16.0-beta · for ESP32-2432S028R · 1.9 MB</p>
-      <div class="bpick" role="radiogroup" aria-label="Your board">
-        <button type="button" role="radio" aria-checked="true" data-m="firmware/manifest.json"><b>One USB port</b><span>micro-USB</span></button>
-        <button type="button" role="radio" aria-checked="false" data-m="firmware/manifest-2usb.json"><b>Two USB ports</b><span>micro-USB + USB-C</span></button>
+      <p class="ver">For the ESP32-2432S028R · free</p>
+      <p class="blab" id="lab-v">Version</p>
+      <div class="bpick" role="radiogroup" aria-labelledby="lab-v" id="pver">
+        <button type="button" role="radio" aria-checked="false" data-v="2"><b>TORQ 2.0</b><span>new, six looks</span></button>
+        <button type="button" role="radio" aria-checked="false" data-v="1"><b>TORQ 0.16</b><span>the version before</span></button>
       </div>
-      <esp-web-install-button id="instbtn" manifest="firmware/manifest.json">
-        <button slot="activate" type="button" class="pill big">Install TORQ</button>
+      <p class="blab" id="lab-b">Your board</p>
+      <div class="bpick" role="radiogroup" aria-labelledby="lab-b" id="pboard">
+        <button type="button" role="radio" aria-checked="true" data-b=""><b>One USB port</b><span>micro-USB</span></button>
+        <button type="button" role="radio" aria-checked="false" data-b="-2usb"><b>Two USB ports</b><span>micro-USB + USB-C</span></button>
+      </div>
+      <p class="vnote" id="vnote">Pick a version first.</p>
+      <esp-web-install-button id="instbtn" manifest="firmware/manifest-v2.json" hidden>
+        <button slot="activate" type="button" class="pill big" id="instlab">Install TORQ 2.0</button>
         <span slot="unsupported" class="inote">Your browser can't install firmware. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer. Phones, Safari and Firefox can't do it.</span>
         <span slot="not-allowed" class="inote">Installing needs a secure (https) page.</span>
       </esp-web-install-button>
       <p class="inote" id="nowebserial" hidden>Your browser can't install firmware here. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
       <ul class="inotes">
         <li><b>Updating?</b> Use the same button. When it asks to erase the device, choose <em>No</em> to keep your odometer and settings.</li>
-        <li><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-0.16.0-beta.bin" download>download the update file</a> for your board, even on a phone. Then on the screen open settings, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
+        <li id="lidl" hidden><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-2.0.0-beta.bin" download>download the update file</a>, even on a phone. On the screen, open <b>UPDATE</b> (0.16: hold for 1 second first. 2.0: Settings, then System), join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
+        <li><b>Changing between 2.0 and 0.16?</b> Your odometer and saved scooter come along, and each version keeps its own settings.</li>
         <li><b>Got a microSD card?</b> Put it in the slot on the back (FAT32, up to 32 GB). TORQ saves every ride as a CSV file in a <b>rides</b> folder, and installs any TORQ .bin you copy onto the card at power-on.</li>
-        <li><b>Odd colours or a white screen?</b> Hold the screen for 1 second to open settings and tap <b>SCREEN</b> until the colours look right. Picked the wrong board? Install again with the other one.</li>
+        <li><b>Odd colours or a white screen?</b> Change <b>Screen colours</b> under Settings, System (0.16: hold for 1 second, then <b>SCREEN</b>). Still white? Install again with the other board.</li>
         <li><b>Port not listed?</b> Try another cable, or install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" rel="noopener">CH340 driver</a> (Windows) and reload the page.</li>
         <li><b>Stuck on "Connecting"?</b> Hold the <b>BOOT</b> button on the back of the screen while you click Install.</li>
       </ul>
@@ -444,18 +459,25 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   </div>
 </div></section>
 <section class="sec" id="features" style="padding-top:0"><div class="in">
-  <h2>Everything at a glance</h2>
-  <p class="lead">Three pages: speed, ride stats and settings. Use the touch screen or the BOOT button. The demo at the top runs the same layouts as the real screen, so try your settings there first.</p>
+  <h2>What it does</h2>
+  <p class="lead">The same in every look. Try it on the live screen at the top of this page.</p>
   <div class="bento">
-    <div class="tile dark s2"><span class="big">24<small style="font-size:.4em"> km/h</small></span><div class="stack" aria-hidden="true"><img src="news/img/0.9.0-needle.png" alt="" loading="lazy" width="640" height="480"><img src="news/img/0.14.0-moto.png" alt="" loading="lazy" width="640" height="480"><img src="news/img/0.14.0-racing.png" alt="" loading="lazy" width="640" height="480"></div><h3>Your speedometer</h3><p>Big digits with a segmented bar, a needle gauge or an arc gauge. New: <b>Moto</b>, like a motorcycle dash, and <b>Racing</b>, with shift lights and F1 start lights at power-on. Pick the gauge range, the colour, km/h or mph, and a warning speed: above it the gauge changes colour and the screen edge flashes (25 km/h by default, the Norwegian limit).</p></div>
-    <div class="tile yel"><h3>Battery</h3><p>Voltage straight from the scooter, as percent of the 48 V, 13-cell pack. Smoothed so it doesn't jump under load.</p></div>
-    <div class="tile"><h3>Odometer</h3><p>Saved in flash, so it survives power-off.</p></div>
-    <div class="tile"><h3>Trip</h3><p>Hold BOOT for 2 seconds to reset.</p></div>
-    <div class="tile"><h3>Ride stats</h3><p>Max speed, moving average and ride time.</p></div>
-    <div class="tile"><h3>Power and light</h3><p>A power bar from the motor load the scooter reports, and a lamp icon while the headlight is on.</p></div>
-    <div class="tile s2"><h3>TORQ intro</h3><p>A logo animation and needle sweep every time the scooter powers on. Tap to skip it.</p></div>
-    <div class="tile s2"><h3>Settings on the screen</h3><p>Hold the touch screen for a second. Every choice is saved, so it's still there next ride.</p></div>
-    <div class="tile s2"><h3>Wireless, and safe</h3><p>Connects to the G2 over Bluetooth and only listens. It can't change your scooter's settings or speed limit.</p></div>
+    <div class="tile dark s2"><h3>Speed first</h3><p>Big enough to read while the road shakes. Choose a warning speed and every look tells you in its own way when you pass it (25 km/h to begin with). km/h or mph.</p></div>
+    <div class="tile yel"><h3>Battery</h3><p>Percent and volts straight from the scooter. Below 15 % it asks you to charge.</p></div>
+    <div class="tile"><h3>Riding modes</h3><p>Eco, Sport and Race from the screen. Tap twice, so a bump can't switch it.</p></div>
+    <div class="tile"><h3>Last 10 rides</h3><p>Distance, time, top speed, average and a speed curve for each one.</p></div>
+    <div class="tile"><h3>Night look</h3><p>Drive, Blocks and Arcade go dark when you switch the headlight on.</p></div>
+    <div class="tile s2"><h3>Updates without a cable</h3><p>From your phone over Wi-Fi, or from a microSD card. If a new version doesn't start, the board goes back to the one before.</p></div>
+    <div class="tile s2"><h3>Ride log</h3><p>With a microSD card in the slot, every ride is saved as a spreadsheet file: speed, battery, distance and power, once a second.</p></div>
+    <div class="tile s2"><h3>Wireless</h3><p>Nothing to open or solder. TORQ listens to the G2 over Bluetooth and only sends something when you tap it, like a new riding mode.</p></div>
+  </div>
+</div></section>
+<section class="watch" id="watch"><div class="in">
+  <h2 style="font-size:clamp(30px,4vw,48px);max-width:18ch">The version before, on video</h2>
+  <p class="lead">TORQ 0.16 with its needle, digital and arc gauges. You can still install it: pick <b>TORQ 0.16</b> in the installer.</p>
+  <div class="vids">
+    <figure class="vid"><video controls preload="metadata" playsinline poster="videos/demo_poster.jpg" src="videos/torq_demo.mp4"></video><figcaption><b>Full demo</b><span>37 s · with sound</span></figcaption></figure>
+    <figure class="vid tall"><video controls muted loop autoplay preload="metadata" playsinline poster="videos/tiktok_poster.jpg" src="videos/torq_tiktok.mp4"></video><figcaption><b>Vertical cut</b><span>for TikTok, Reels, Shorts</span></figcaption></figure>
   </div>
 </div></section>
 <section class="sec" id="routes" style="padding-top:0"><div class="in">
@@ -463,20 +485,22 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   <p class="lead">The G2 family uses different electronics depending on model and year. The easiest test: if your scooter connects to a phone over Bluetooth, TORQ works out of the box.</p>
   <div class="routes">
     <article class="route rec"><span class="tag">Works out of the box</span><h3>Kukirin G2 with Bluetooth</h3><p>The regular G2 that connects to a phone. TORQ reads it over Bluetooth. Nothing to wire or open up.</p><dl><dt>You need</dt><dd>The screen and a USB power bank</dd><dt>Setup</dt><dd>Install from this page</dd></dl><a class="pill" href="#install">Install</a></article>
-    <article class="route"><span class="tag ok">Advanced</span><h3>G2 Master 2025 Version C</h3><p>Controller labelled <code>C-LENZOD52V25A-FM-G2-Master</code>. Works through one data wire, so it needs soldering and a firmware build of your own.</p><dl><dt>You need</dt><dd>Screen, resistors, a 5 V converter</dd><dt>Setup</dt><dd>Wired guide below</dd></dl><a class="pill alt" href="#guide">Wired guide</a></article>
+    <article class="route"><span class="tag ok">Advanced</span><h3>G2 Master 2025 Version C</h3><p>Controller labelled <code>C-LENZOD52V25A-FM-G2-Master</code>. Works through one data wire with TORQ 0.16, so it needs soldering and a firmware build of your own.</p><dl><dt>You need</dt><dd>Screen, resistors, a 5 V converter</dd><dt>Setup</dt><dd>Wired guide below</dd></dl><a class="pill alt" href="#guide">Wired guide</a></article>
     <article class="route"><span class="tag">Not yet</span><h3>Other G2 versions</h3><p>G2 Pro, G2 Max, older G2 Master, or a G2 without Bluetooth. Support can be added once someone records their scooter's data.</p><dl><dt>You can</dt><dd>Tell us your model</dd></dl><a class="pill alt" href="#contact">Tell us</a></article>
   </div>
 </div></section>
 <section class="sec" id="help"><div class="in">
   <h2>Help</h2>
   <div class="faq">
-    <details><summary>Can TORQ change or damage my scooter?</summary><p>No. On the scooter it only listens: it subscribes to the data the G2 already sends over Bluetooth and never sends commands. It can't change settings, the speed limit or anything else.</p></details>
-    <details><summary>Which scooters does it work with?</summary><p>The regular Kukirin G2 with Bluetooth. The G2 Master 2025 Version C works through the wired guide. Other versions aren't supported yet. <a href="#contact">Tell us your model</a>.</p></details>
-    <details><summary>It says SEARCH and never connects.</summary><p>The G2 accepts one Bluetooth connection at a time, so fully close any other app connected to the scooter (swipe it away) and switch the scooter off and on. Keep the screen within a couple of metres while it searches.</p></details>
+    <details><summary>Can TORQ change or damage my scooter?</summary><p>It mostly listens to the data the G2 already sends over Bluetooth. It only sends something when you change it on the screen: the riding mode, or the KuKirin app's own 20 km/h limit. Those are the same commands the app sends, and TORQ never goes above the factory speeds.</p></details>
+    <details><summary>TORQ 2.0 or 0.16?</summary><p>2.0 is a new system with six looks. It passed its tests on a computer, but it hasn't been on a real board yet, so expect surprises. 0.16 is the version before, with the Digital, Needle, Arc, Moto and Racing gauges. You can go back and forth at any time.</p></details>
+    <details><summary>How do I change the look?</summary><p>Hold the ride page until the looks appear, swipe through them, and tap the one you want.</p></details>
+    <details><summary>Which scooters does it work with?</summary><p>The regular Kukirin G2 with Bluetooth. The G2 Master 2025 Version C works with TORQ 0.16 through the wired guide. Other versions aren't supported yet. <a href="#contact">Tell us your model</a>.</p></details>
+    <details><summary>It keeps searching and never connects.</summary><p>The G2 accepts one Bluetooth connection at a time, so fully close any other app connected to the scooter (swipe it away) and switch the scooter off and on. Keep the screen within a couple of metres while it searches.</p></details>
     <details><summary>Which browser do I need to install it?</summary><p>Chrome or Edge on a computer. Installing uses Web Serial, which phones, Safari and Firefox don't offer. Once installed, the screen needs no computer.</p></details>
     <details><summary>How do I power it on the scooter?</summary><p>The easiest way is a small USB power bank with a short cable, strapped to the handlebar. To power it from the scooter's battery you need a 5 V converter; see the wired guide.</p></details>
-    <details><summary>My board has two USB ports. Does it work?</summary><p>Yes. Boards with micro-USB and USB-C use an ST7789 screen chip instead of the ILI9341, so choose <strong>Two USB ports</strong> above the Install button. If the colours still look wrong, hold the screen for 1 second, open settings and tap <strong>SCREEN</strong> until they look right. The board restarts after each change and remembers it.</p></details>
-    <details><summary>The touch screen reacts in the wrong place.</summary><p>Some boards have their touch panel mounted differently. Everything except changing settings also works with the BOOT button (tap: next page, hold 2 s: reset trip). <a href="#contact">Let us know</a> so we can add your board.</p></details>
+    <details><summary>My board has two USB ports. Does it work?</summary><p>Yes. Boards with micro-USB and USB-C use an ST7789 screen chip instead of the ILI9341, so choose <strong>Two USB ports</strong> above the Install button. If the colours still look wrong, change <strong>Screen colours</strong> under Settings, System until they look right (in 0.16: hold for 1 second, then <strong>SCREEN</strong>).</p></details>
+    <details><summary>The touch screen reacts in the wrong place.</summary><p>Some boards have their touch panel mounted differently. The BOOT button works without touch: press it to switch between the ride page and the menu, hold it for 2 seconds to start a new ride. <a href="#contact">Let us know</a> so we can add your board.</p></details>
     <details><summary>Does the speed match the stock display?</summary><p>It should: TORQ shows the speed value the scooter itself reports. In a recorded ride that value read 55 when the stock display showed 55 km/h.</p></details>
     <details><summary>What does beta mean?</summary><p>TORQ is new and is still being tested on real scooters, so expect rough edges, and screens and settings may change. Updates are free and installed with the same button. <a href="#contact">Report anything odd</a>.</p></details>
     <details><summary>Is this made by Kukirin?</summary><p>No. TORQ is an independent hobby project and isn't made, approved or supported by Kukirin.</p></details>
@@ -519,7 +543,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 </div></section>
 <section class="sec guide" id="bluetooth"><div class="in">
   <h2>How it talks to the G2</h2>
-  <p class="lead">The cheapest way in for a G2 with Bluetooth. The scooter sends its data on Bluetooth service <code>FFF0</code>, characteristic <code>FFF2</code>, about three times a second. The CYD only has to subscribe; it never sends anything.</p>
+  <p class="lead">The cheapest way in for a G2 with Bluetooth. The scooter sends its data on Bluetooth service <code>FFF0</code>, characteristic <code>FFF2</code>, about three times a second. The CYD subscribes to it and shows what comes in.</p>
   <div class="cols" style="margin-top:28px">
     <figure class="ill"><svg viewBox="0 0 640 300" aria-label="CYD connecting to the scooter over Bluetooth">
       <rect x="20" y="70" width="190" height="140" rx="12" fill="#f2c230"/><rect x="34" y="82" width="162" height="116" rx="4" fill="#0b0b0b"/>
@@ -539,11 +563,11 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <ol class="do">
         <li>Install TORQ with the button in <a href="#install">Install</a>.</li>
         <li>Close any other app connected to the scooter completely. The scooter takes one connection at a time.</li>
-        <li>Switch the scooter on. The CYD finds it within a few seconds and the corner shows <b>LIVE</b>.</li>
+        <li>Switch the scooter on. The CYD finds it within a few seconds.</li>
         <li>Check the speed against the stock display on a short ride.</li>
-        <li>Not found? Send <code>mode ble</code> over USB serial to list nearby devices, then pick yours with <code>ble aa:bb:cc:dd:ee:ff</code>.</li>
+        <li>Not found? Install TORQ 0.16, send <code>mode ble</code> over USB serial to list nearby devices, then pick yours with <code>ble aa:bb:cc:dd:ee:ff</code>. TORQ 2.0 remembers the scooter you picked.</li>
       </ol>
-      <div class="tip">The CYD only reads and subscribes. It never sends commands, so it can't change settings or unlock anything.</div>
+      <div class="tip">The CYD only writes to the scooter (characteristic <code>FFF1</code>) when you change the riding mode or the app's 20 km/h limit on the screen. It sends the same commands as the KuKirin app and never goes above the factory speeds.</div>
     </div>
   </div>
 <pre class="term"><span class="d"># real G2 messages on FFF2 at about 25 km/h (values little-endian)</span>
@@ -565,7 +589,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 </div></section>
 <section class="sec guide" id="guide"><div class="in">
   <h2>Wired build guide</h2>
-  <p class="lead">For the G2 Master Version C, or any G2 where you tap the data wire. Ten steps from parts on the table to a working dash on the handlebar. Take your time on step 2: measuring before connecting is what keeps the ESP32 alive.</p>
+  <p class="lead">For TORQ 0.16 on the G2 Master Version C, or any G2 where you tap the data wire. Ten steps from parts on the table to a working dash on the handlebar. Take your time on step 2: measuring before connecting is what keeps the ESP32 alive.</p>
   <div class="tip">On the regular G2 the handlebar junction board (marked <code>06.PCBA.00075</code>) has a <strong>Main Ctrl</strong> plug with <code>TX</code> and <code>RX</code> to the controller, and a red <strong>Displ</strong> plug with <code>DIN</code> and <code>CLK</code> to the screen. Tap the TX and RX pins. The plug also carries <code>+15V</code> and <code>BAT</code>: never connect those to an ESP32 pin.</div>
   <div class="warn"><b>Before you start.</b> You are working on a 48 V battery that can deliver very high current. Turn the scooter off, never let bare wires touch, and fuse your power tap. Opening the scooter may affect the warranty.</div>
   <div class="gwrap">
@@ -893,7 +917,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     </div>
   </div>
 </div></section>
-<footer><div class="in"><span><a href="news/">What's new in TORQ 0.16.0-beta</a>. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
+<footer><div class="in"><span><a href="news/">What's new in TORQ 2.0</a>. Free to use. Not made by or affiliated with Kukirin. Use at your own risk: mount the screen securely and keep your eyes on the road.</span><span>Installer: <a href="https://esphome.github.io/esp-web-tools/" rel="noopener">ESP Web Tools</a> (Apache 2.0)</span></div></footer>
 
 <script>
 {
@@ -916,151 +940,42 @@ steps.forEach(s=>spy.observe(s));
 /* checklist memory */
 document.querySelectorAll('.check input').forEach(c=>{try{c.checked=localStorage.getItem('g2-'+c.id)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem('g2-'+c.id,c.checked?'1':'0')}catch(e){}})});
 
-/* live demo screen: same layouts, settings and controls as the firmware (main.cpp) */
-const scr=document.getElementById('scr'),bootEl=document.getElementById('boot');
-const MAXV=[30,40,50,60,80],WARNV=[0,20,25,30,35,40],STYLEN=['Digital','Needle','Arc'],
-  COLN=['Red','Orange','Lime','Cyan','Purple','White','Silver'],COLV=['#ff0000','#ff8000','#80ff00','#00ffff','#a000ff','#ffffff','#b6b6aa'],
-  BR=[.35,.55,.78,1],KEY=['style','gmax','warn','color','mph','bright'],NV=[3,5,6,7,2,4],
-  LAB=['SPEEDOMETER','GAUGE MAX','WARNING','COLOUR','UNITS','BRIGHTNESS'];
-const PANEL='#242455',MUT='#9292aa',INK='#fff',YEL='#ffff00',RED='#ff0000',OK='#00ff00';
-const S={style:1,gmax:2,warn:2,color:0,mph:0,bright:3};
-try{const j=JSON.parse(localStorage.getItem('g2-set2')||'null');if(j)KEY.forEach((k,i)=>{if(j[k]>=0&&j[k]<NV[i])S[k]=j[k]})}catch(e){}
-const saveSet=()=>{try{localStorage.setItem('g2-set2',JSON.stringify(S))}catch(e){}};
-let page=0,trip=3.42,odo=412.7,ride=1385,max=31.2,battRest=53.6,last=performance.now(),light=true,auto=true,thr=18,sp=0,load=.2,toast='',toastT=0,hold=null;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let sweepT0=null;const SWEEP=reduce?0:1100;
-const uf=()=>S.mph?0.621371:1,su=()=>S.mph?'MPH':'KM/H',du=()=>S.mph?'MI':'KM',acc=()=>COLV[S.color];
-const hot=()=>S.color===0?YEL:RED,onAcc=()=>(S.color===0||S.color===4)?INK:'#000';
-const dim=c=>{if(c===INK||c==='#b6b6aa')return PANEL;const n=parseInt(c.slice(1),16);return `rgb(${(n>>16)/4|0},${(n>>8&255)/4|0},${(n&255)/4|0})`};
-const over=v=>WARNV[S.warn]&&v>WARNV[S.warn];
-const fmt=s=>s<3600?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,'0')}`;
-const F="font-family=\"Inter,sans-serif\"",FB="font-family=\"'Inter Tight',Inter,sans-serif\" font-weight=\"800\" font-style=\"italic\"";
-const TX=(x,y,sz,fill,txt,extra='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${fill}" ${F} ${extra}>${txt}</text>`;
-const TB=(x,y,sz,fill,txt,extra='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${fill}" ${FB} ${extra}>${txt}</text>`;
-const slant=(x,y,w,h,k,c)=>`<path d="M${x+k} ${y}H${x+w+k}L${x+w} ${y+h}H${x}Z" fill="${c}"/>`;
-const panel=(x,y,w,h,l,v)=>slant(x,y,w,h,8,PANEL)+slant(x,y,4,h,8,acc())+TX(x+18,y+16,12,MUT,l)+TB(x+13,y+h-9,21,INK,v);
-const lamp=(x,y,c)=>`<path d="M${x+8} ${y}a8 8 0 0 1 0 17Z" fill="${c}"/><rect x="${x+6}" y="${y}" width="3" height="17" fill="${c}"/>`+[0,1,2].map(i=>`<rect x="${x-9}" y="${y+2+i*6}" width="7" height="2" fill="${c}"/>`).join('');
-const GX=160,GY=118,R0=72,R1=88,A0=150,SW=240,NSEG=24;
-const P=(a,r)=>[GX+r*Math.cos(a*Math.PI/180),GY+r*Math.sin(a*Math.PI/180)];
-const f1=n=>n.toFixed(1);
-function sector(a0,a1,r0,r1,c){const[x0,y0]=P(a0,r1),[x1,y1]=P(a1,r1),[x2,y2]=P(a1,r0),[x3,y3]=P(a0,r0),L=a1-a0>180?1:0;
-  return `<path d="M${f1(x0)} ${f1(y0)}A${r1} ${r1} 0 ${L} 1 ${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}A${r0} ${r0} 0 ${L} 0 ${f1(x3)} ${f1(y3)}Z" fill="${c}"/>`}
-const segCol=(sv,v,live,m,n)=>{const w=WARNV[S.warn],red=w&&sv>=w,on=live&&v>sv+m/n*.5;return on?(red||over(v)?hot():acc()):dim(red?hot():acc())};
-function topBar(v,battV,pct,sweep){
-  const bc=pct>40?OK:pct>15?YEL:RED,lit=sweep?10:Math.ceil(pct/10);let s='';
-  for(let i=0;i<10;i++)s+=slant(8+i*9,7,6,16,3,i<lit?bc:PANEL);
-  s+=TB(106,20,14,INK,pct+'%')+TX(152,20,12,MUT,battV.toFixed(1)+'V');
-  if(light)s+=lamp(214,7,'#5ab8ff');
-  const[t,bg,fg]=sweep?['READY',acc(),onAcc()]:['LIVE',OK,'#000'];
-  return s+slant(238,5,70,20,6,bg)+TX(276,20,12,fg,t,'text-anchor="middle" font-weight="600"');
-}
-function gauge(v,needle,live){
-  const m=MAXV[S.gmax],w=WARNV[S.warn],st=SW/NSEG;let g='';
-  for(let i=0;i<NSEG;i++)g+=sector(A0+i*st+1.2,A0+(i+1)*st-1.2,R0,R1,segCol(m*i/NSEG,v,live,m,NSEG));
-  g+=sector(A0,A0+SW,R0-6,R0-4,PANEL);
-  for(let t=0;t<=m;t+=10){if(!needle&&t!==0&&t!==m)continue;
-    const a=A0+SW*t/m;let[x,y]=P(a,needle?R0-18:(R0+R1)/2);if(!needle)y+=7;
-    g+=TX(x,y+4,12,w&&t>w?hot():MUT,t,'text-anchor="middle"')}
-  const nc=live&&over(v)?hot():INK;
-  if(needle){const a=A0+SW*Math.min(Math.max(v,0),m)/m,[tx,ty]=P(a,R1+3),[lx,ly]=P(a+90,5),[bx,by]=P(a+180,14),[rx,ry]=P(a-90,5);
-    g+=`<path d="M${f1(tx)} ${f1(ty)}L${f1(lx)} ${f1(ly)}L${f1(bx)} ${f1(by)}L${f1(rx)} ${f1(ry)}Z" fill="${over(v)?hot():acc()}"/>`;
-    g+=`<circle cx="${GX}" cy="${GY}" r="11" fill="${PANEL}" stroke="${acc()}" stroke-width="1.5"/><circle cx="${GX}" cy="${GY}" r="3" fill="#fff"/>`;
-    g+=TX(GX,162,28,nc,Math.round(v),'text-anchor="middle" font-weight="700"')+TX(GX+32,168,12,MUT,su());
-  }else g+=TX(GX,GY+22,62,nc,Math.round(v),'text-anchor="middle" font-weight="500" letter-spacing="-2"')+TX(GX,166,12,MUT,su(),'text-anchor="middle"');
-  return g;
-}
-function digital(v,live){
-  let s=TX(102,124,98,live&&over(v)?hot():acc(),Math.round(v),'text-anchor="middle" font-weight="500" letter-spacing="-4"');
-  s+=TX(200,54,12,MUT,'PEAK')+TB(198,88,32,INK,Math.round(max*uf()))+TB(200,140,22,MUT,su());
-  const m=MAXV[S.gmax];for(let i=0;i<19;i++)s+=slant(12+i*14,150,10,14,5,segCol(m*i/19,v,live,m,19));
-  return s;
-}
-function power(p){let s='';const lit=Math.ceil(Math.min(1,Math.max(0,p))*10);
-  for(let i=0;i<10;i++){let c=i<6?acc():i<8?YEL:RED;if(S.color===0&&i<8)c=i<6?INK:YEL;s+=slant(298,152-i*11,12,8,3,i<lit?c:dim(c))}
-  return s+TX(306,40,8,MUT,'PWR','text-anchor="middle"')}
-function setVal(i){const u=S.mph?'mph':'km/h';
-  switch(i){case 0:return STYLEN[S.style];case 1:return MAXV[S.gmax]+' '+u;case 2:return WARNV[S.warn]?WARNV[S.warn]+' '+u:'Off';
-    case 3:return COLN[S.color];case 4:return S.mph?'mph':'km/h';default:return (S.bright+1)*25+'%'}}
-function frame(now){
-  if(sweepT0===null)sweepT0=now;
-  const dt=Math.min(.5,(now-last)/1000);last=now;const t=now/1000;
-  const target=auto?(reduce?22:Math.max(0,18+12*Math.sin(t/6)+3*Math.sin(t*1.3))):thr;
-  const prev=sp;sp+=auto?(target-sp):(target-sp)*Math.min(1,dt*1.6);if(sp<.3)sp=0;
-  const lt=Math.min(1,Math.max(0,.15+(sp-prev)/Math.max(dt,.01)*.08+sp/110));load+=(lt-load)*.3;
-  if(sp>1){ride+=dt;trip+=sp/3600*dt;odo+=sp/3600*dt;max=Math.max(max,sp)}
-  battRest=Math.max(39,battRest-.00004);const battV=battRest-load*.8;
-  const pct=Math.round(Math.min(100,Math.max(0,(battRest/13-3.3)/.9*100)));
-  const sweep=now-sweepT0<SWEEP&&page===0,live=true;
-  const v=sweep?MAXV[S.gmax]*Math.sin(Math.PI*(now-sweepT0)/SWEEP):sp*uf();
-  let s=`<rect width="320" height="240" fill="#000"/>`;
-  if(page<2)s+=topBar(v,battV,pct,sweep);
-  if(page===0){
-    s+=S.style===0?digital(v,live):gauge(v,S.style===1,live);
-    s+=power(sweep?v/MAXV[S.gmax]:load);
-    s+=panel(4,176,96,58,'TRIP '+du(),(trip*uf()).toFixed(2))+panel(108,176,96,58,'ODO '+du(),Math.floor(odo*uf()))+panel(212,176,96,58,'RIDE',fmt(ride));
-    if(!sweep&&over(v)&&Math.floor(now/200)%2)s+=`<rect x="1" y="1" width="318" height="238" fill="none" stroke="${hot()}" stroke-width="2"/>`;
-  }else if(page===1){
-    const avg=trip/(ride/3600);
-    s+=panel(4,34,142,54,'MAX '+su(),(max*uf()).toFixed(1))+panel(164,34,142,54,'AVG '+su(),(avg*uf()).toFixed(1))
-      +panel(4,94,142,54,'TRIP '+du(),(trip*uf()).toFixed(2))+panel(164,94,142,54,'RIDE TIME',fmt(ride))
-      +panel(4,154,142,54,'ODOMETER '+du(),(odo*uf()).toFixed(1))+panel(164,154,142,54,'BATTERY',battV.toFixed(1)+' V');
-    s+=TX(160,232,11,MUT,'Hold screen: settings     Hold BOOT: reset trip','text-anchor="middle" style="white-space:pre"');
-  }else{
-    s+=slant(-12,4,176,28,10,acc())+TB(12,25,19,onAcc(),'SETTINGS')+slant(232,6,74,24,6,PANEL)+TX(272,23,12,INK,'DONE','text-anchor="middle" font-weight="600"');
-    LAB.forEach((l,i)=>{const y=40+i*33,cy=y+16;
-      s+=TX(12,cy+4,12,INK,l)+slant(168,y+5,124,23,6,PANEL)+(i===3?slant(172,y+9,8,15,3,acc()):'')
-        +TB(233,cy+5,14,acc(),setVal(i),'text-anchor="middle"')+`<path d="M304 ${cy-5}L310 ${cy}L304 ${cy+5}Z" fill="${MUT}"/>`});
-  }
-  if(hold&&hold.kind==='screen'&&page!==2){const f=Math.min(1,(now-hold.t)/1000),r=18,c=2*Math.PI*r;
-    s+=`<circle cx="${hold.x}" cy="${hold.y}" r="${r}" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="3" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 ${hold.x} ${hold.y})"/>`}
-  if(toast&&now<toastT)s+=slant(86,96,140,34,10,'#fff')+TB(161,119,15,'#000',toast,'text-anchor="middle"');
-  if(S.bright<3)s+=`<rect width="320" height="240" fill="#000" opacity="${1-BR[S.bright]}" pointer-events="none"/>`;
-  scr.innerHTML=s;
-}
-const loop=now=>{frame(now);setTimeout(()=>requestAnimationFrame(loop),hold||now-(sweepT0||now)<SWEEP?33:100)};
-const redraw=()=>frame(performance.now());
-const setPage=p=>{page=p;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===p));redraw()};
-const say=m=>{toast=m;toastT=performance.now()+1400;redraw()};
-function tap(x,y){
-  if(page!==2){setPage(page^1);return}
-  if(x>=226&&y<38){setPage(0);return}
-  const row=Math.floor((y-40)/33);
-  if(y>=40&&row>=0&&row<6){const k=KEY[row];S[k]=(S[k]+1)%NV[row];saveSet();redraw()}
-}
-const pt=e=>{const r=scr.getBoundingClientRect();return[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*240]};
-scr.addEventListener('pointerdown',e=>{const[x,y]=pt(e);hold={kind:'screen',t:performance.now(),x,y,done:false};try{scr.setPointerCapture(e.pointerId)}catch(_){}
-  hold.timer=setTimeout(()=>{if(hold&&page!==2){hold.done=true;setPage(2)}},1000)});
-scr.addEventListener('pointerup',()=>{if(!hold)return;clearTimeout(hold.timer);const h=hold;hold=null;if(!h.done)tap(h.x,h.y);redraw()});
-scr.addEventListener('pointercancel',()=>{if(hold){clearTimeout(hold.timer);hold=null}});
-const bootDown=()=>{hold={kind:'boot',done:false};hold.timer=setTimeout(()=>{if(hold&&page!==2){hold.done=true;trip=0;ride=0;max=0;say('Trip reset')}},2000)};
-const bootUp=()=>{if(!hold||hold.kind!=='boot')return;clearTimeout(hold.timer);const d=hold.done;hold=null;if(!d)setPage((page+1)%3)};
-bootEl.addEventListener('pointerdown',e=>{e.preventDefault();bootDown()});
-bootEl.addEventListener('pointerup',bootUp);
-bootEl.addEventListener('pointerleave',()=>{if(hold&&hold.kind==='boot'){clearTimeout(hold.timer);hold=null}});
-bootEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!hold){e.preventDefault();bootDown()}});
-bootEl.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')bootUp()});
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setPage(+b.dataset.p)));
-const autoB=document.getElementById('dauto'),thrI=document.getElementById('dthr'),thrO=document.getElementById('dthrv'),lightB=document.getElementById('dlight');
-const showThr=()=>{thrO.textContent=Math.round(thr*uf())+(S.mph?' mph':' km/h')};
-autoB.addEventListener('click',()=>{auto=!auto;autoB.setAttribute('aria-pressed',auto);if(!auto)thr=Math.round(sp),thrI.value=thr;showThr()});
-thrI.addEventListener('input',()=>{thr=+thrI.value;if(auto){auto=false;autoB.setAttribute('aria-pressed','false')}showThr()});
-lightB.addEventListener('click',()=>{light=!light;lightB.setAttribute('aria-pressed',light);redraw()});
-setInterval(showThr,500);showThr();
-requestAnimationFrame(loop);
+/* the live screen is in torq2/torq2.js */
 }
 </script>
 
+<script src="torq2/torq2.js"></script>
+<script>
+// TORQ 2.0 live: rides by itself and shows one look after the other until someone touches it
+(function () {
+  var cv = document.getElementById('dash'), st = document.getElementById('stage'), bs = [].slice.call(document.querySelectorAll('.looks button')), $ = function (i) { return document.getElementById(i); };
+  var auto = $('dauto'), thr = $('dthr'), out = $('dthrv'), light = $('dlight'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, touring = !reduce, t2 = null, timer = 0;
+  if (!window.Torq2 || !window.WebAssembly) return;
+  Torq2(cv, { url: 'torq2/torq2.wasm', look: 1 }).then(function (t) {
+    t2 = t; cv.style.backgroundImage = 'none'; if (reduce) setAuto(false);
+    t.onchange = function (s) { bs.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.l === s.look ? 'true' : 'false'); }); light.setAttribute('aria-pressed', s.light ? 'true' : 'false'); clearTimeout(timer); if (touring && s.page === 0) timer = setTimeout(function () { if (touring) t.look((s.look + 1) % 6); }, 6500); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { e[0].isIntersecting ? t.start() : t.stop(); }, { rootMargin: '80px' }).observe(cv);
+  }).catch(function () { $('dhint').textContent = "The live screen couldn't start in this browser. The pictures below show every look."; });
+  function stopTour() { touring = false; clearTimeout(timer); }
+  st.addEventListener('pointerdown', stopTour, true); st.addEventListener('keydown', stopTour, true);
+  function setAuto(on) { auto.setAttribute('aria-pressed', on ? 'true' : 'false'); if (t2) t2.speed(on ? -1 : +thr.value); }
+  function show() { out.textContent = thr.value + ' km/h'; }
+  bs.forEach(function (b) { b.addEventListener('click', function () { if (t2) t2.look(+b.dataset.l); }); });
+  $('dmenu').addEventListener('click', function () { if (t2) t2.button(); }); auto.addEventListener('click', function () { setAuto(auto.getAttribute('aria-pressed') !== 'true'); });
+  thr.addEventListener('input', function () { show(); setAuto(false); }); light.addEventListener('click', function () { if (t2) { t2.light(!t2.get(4)); } });
+})();
+</script>
 <script type="module" src="vendor/esp-web-tools/install-button.js"></script>
 <script>
 (function () {
   if (!("serial" in navigator)) { var n = document.getElementById("nowebserial"); if (n) n.hidden = false;
     var b = document.querySelector("esp-web-install-button [slot=activate]"); if (b) b.hidden = true; }
-  var ib = document.getElementById("instbtn"), bp = document.querySelectorAll(".bpick button");
-  bp.forEach(function (x) { x.addEventListener("click", function () {
-    bp.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); });
-    if (ib) ib.setAttribute("manifest", x.dataset.m);
-    var dl = document.getElementById("dlbin"); if (dl) dl.href = "firmware/torq-0.16.0-beta" + (x.dataset.m.indexOf("2usb") > 0 ? "-2usb" : "") + ".bin";
-  }); });
+  var V = { 2: { n: "TORQ 2.0", m: "manifest-v2", f: "torq-2.0.0-beta", t: "Brand new. It passed its tests on a computer, but it hasn't been on a real board yet. If something is wrong, install 0.16 the same way and tell us." },
+            1: { n: "TORQ 0.16", m: "manifest", f: "torq-0.16.0-beta", t: "The version before 2.0, with the Digital, Needle, Arc, Moto and Racing gauges." } }, ver = "", board = "", ib = document.getElementById("instbtn");
+  function pick(id, f) { var bs = document.querySelectorAll("#" + id + " button"); bs.forEach(function (x) { x.addEventListener("click", function () { bs.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); }); f(x.dataset); show(); }); }); }
+  function show() { if (!ver) return; var v = V[ver]; ib.hidden = false; ib.setAttribute("manifest", "firmware/" + v.m + board + ".json"); document.getElementById("instlab").textContent = "Install " + v.n; document.getElementById("vnote").textContent = v.t;
+    document.getElementById("lidl").hidden = false; document.getElementById("dlbin").href = "firmware/" + v.f + board + ".bin"; }
+  pick("pver", function (d) { ver = d.v; }); pick("pboard", function (d) { board = d.b; });
   var f = document.getElementById("cform"), st = document.getElementById("cstatus");
   if (!f) return;
   f.addEventListener("submit", function (e) {
@@ -1104,9 +1019,6 @@ requestAnimationFrame(loop);
   window.torqSwap = function (el, html) { if (!el || el.innerHTML === html) return; if (reduce) { el.innerHTML = html; return; }
     el.classList.remove('swap-in'); el.classList.add('swap-out');
     setTimeout(function () { el.innerHTML = html; el.classList.remove('swap-out'); void el.offsetWidth; el.classList.add('swap-in'); }, 160); };
-  var ver = document.querySelector('.ibox .ver');
-  document.querySelectorAll('.bpick button').forEach(function (b) { b.addEventListener('click', function () {
-    torqSwap(ver, 'Version 0.16.0-beta · ' + (b.dataset.m.indexOf('2usb') > 0 ? 'two USB ports' : 'one USB port') + ' · 1.9 MB'); }); });
   // 16 + 6 phone menu
   var mb = document.getElementById('mbtn'), mm = document.getElementById('mmenu');
   if (mb) { var setM = function (o) { mb.setAttribute('aria-expanded', o); mm.classList.toggle('open', o); };

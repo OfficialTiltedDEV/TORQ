@@ -43,6 +43,8 @@ h1::after{content:"";display:block;width:96px;height:8px;background:var(--acc);m
 .latest p{color:var(--mut);margin:12px 0 18px}
 .latest .row{display:flex;gap:10px;flex-wrap:wrap}
 .shot{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;image-rendering:pixelated;border:10px solid #0c0c0e;border-radius:8px;box-shadow:0 0 0 3px #d9a514,0 20px 50px rgba(0,0,0,.5);background:#000}
+.shot.c2{aspect-ratio:auto;border-color:#15161a;box-shadow:0 0 0 2px #30333c,0 20px 50px rgba(0,0,0,.5)}
+.six{display:block;width:100%;height:auto;border-radius:8px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;margin:40px 0 8px;color:var(--mut);font-size:14px}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .tag{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;color:#000;white-space:nowrap}
@@ -80,12 +82,12 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 
   <section class="latest" aria-labelledby="latest-h">
     <div>
-      <span class="k">NEW IN 0.14 · 9 DEC 2026</span>
-      <h2 id="latest-h">Two new themes: Moto and Racing</h2>
-      <p>Two whole new looks for the dash, each with its own power-on animation, ride stats and settings. Classic stays the default.</p>
-      <div class="row"><a class="pill" href="../#install">Install or update</a><a class="pill alt" href="#v0-14-0">Read the notes</a></div>
+      <span class="k">NEW IN 2.0 · 23 DEC 2026</span>
+      <h2 id="latest-h">TORQ 2.0: six new looks</h2>
+      <p>A new system with six completely different dashes in it. Try it live on the front page, then pick your favourite.</p>
+      <div class="row"><a class="pill" href="../">Try it live</a><a class="pill alt" href="#v2-0-0">Read the notes</a></div>
     </div>
-    <img class="shot" src="img/0.14.0-racing.png" alt="The Racing theme: shift lights, a huge italic speed number and angled panels" width="640" height="480">
+    <img class="six" src="img/2.0.0-six.webp" alt="The six looks of TORQ 2.0: Flood, Drive, X-ray, Blocks, Halo and Arcade" width="1200" height="620">
   </section>
 
   <div class="legend" aria-label="Kinds of change">
@@ -97,6 +99,41 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 </header>
 
 <ol class="log" reversed>
+
+<li class="rel" id="v2-0-0">
+  <div class="ver"><a href="#v2-0-0">2.0.0</a><time datetime="2026-12-23">23 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>TORQ 2.0</h2>
+    <p class="sum">A new system, written from scratch, with six completely different looks. It passed its tests on a computer, but it hasn't been on a real board yet. TORQ 0.16 stays in the installer, so you can always go back.</p>
+    <div class="shots">
+      <figure><img class="shot c2" src="../torq2/flood-ride.webp" alt="Flood: ride page" width="640" height="480" loading="lazy"><figcaption>Flood</figcaption></figure>
+      <figure><img class="shot c2" src="../torq2/drive-ride.webp" alt="Drive: ride page" width="640" height="480" loading="lazy"><figcaption>Drive</figcaption></figure>
+      <figure><img class="shot c2" src="../torq2/xray-ride.webp" alt="X-ray: ride page" width="640" height="480" loading="lazy"><figcaption>X-ray</figcaption></figure>
+      <figure><img class="shot c2" src="../torq2/blocks-ride.webp" alt="Blocks: ride page" width="640" height="480" loading="lazy"><figcaption>Blocks</figcaption></figure>
+      <figure><img class="shot c2" src="../torq2/halo-ride.webp" alt="Halo: ride page" width="640" height="480" loading="lazy"><figcaption>Halo</figcaption></figure>
+      <figure><img class="shot c2" src="../torq2/arcade-ride.webp" alt="Arcade: ride page" width="640" height="480" loading="lazy"><figcaption>Arcade</figcaption></figure>
+      <figure><img class="shot c2" src="img/2.0.0-looks.webp" alt="The look picker" width="640" height="480" loading="lazy"><figcaption>Hold the ride page to pick a look</figcaption></figure>
+      <figure><img class="shot c2" src="img/2.0.0-rides.webp" alt="An older ride with its speed curve" width="640" height="480" loading="lazy"><figcaption>Your last 10 rides</figcaption></figure>
+      <figure><img class="shot c2" src="img/2.0.0-night.webp" alt="Arcade at night" width="640" height="480" loading="lazy"><figcaption>Arcade with the headlight on</figcaption></figure>
+    </div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><b>Six looks:</b> Flood, Drive, X-ray, Blocks, Halo and Arcade. Each has its own intro, ride page, menu, statistics, riding modes, battery page and settings.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Look picker.</b> Hold the ride page, swipe through the looks while they run, and tap the one you want.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Your last 10 rides,</b> each with distance, time, top speed, average and a speed curve.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Night look.</b> Drive, Blocks and Arcade go dark when you switch the headlight on.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Demo ride</b> under Settings, System, Your G2: see everything move without the scooter.</span></li>
+      <li><i class="tag t-new">New</i><span><b>A way back.</b> If a version installed over Wi-Fi or from the SD card doesn't run, the board returns to the one before. After three crashes in a row it starts in safe mode, where you can install another version.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Try it first.</b> The <a href="../">front page</a> runs TORQ 2.0 live, made from the same code as the firmware.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>Tap the ride page for the menu, hold it for the looks, swipe right to go back. <b>BOOT</b> switches between the ride page and the menu. Hold it for 2 seconds to start a new ride.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>The speed updates about twice as often.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>A new ride starts by itself after the power has been off, or after half an hour of standing still.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>The screen shows how far an update has come.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>Your odometer, saved scooter and main settings come along from 0.16. If you go back, 0.16 still has its own settings.</span></li>
+      <li><i class="tag t-rem">Removed</i><span>The Digital, Needle, Arc, Moto and Racing gauges. They stay in 0.16.</span></li>
+      <li><i class="tag t-rem">Removed</i><span>The list of nearby Bluetooth devices, and the build for wired scooters (G2 Master 2025). Those stay in 0.16 too.</span></li>
+    </ul>
+  </div>
+</li>
 
 <li class="rel" id="v0-16-0">
   <div class="ver"><a href="#v0-16-0">0.16.0</a><time datetime="2026-12-12">12 December 2026</time><span class="beta">BETA</span></div>

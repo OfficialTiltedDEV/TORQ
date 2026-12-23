@@ -1,0 +1,16 @@
+{
+  "name": "TORQ",
+  "version": "2.0.0-beta",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "torq-2.0.0-beta-2usb.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

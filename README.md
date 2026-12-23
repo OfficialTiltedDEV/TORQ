@@ -1,6 +1,16 @@
-# TORQ website
+# TORQ
 
-Everything here is the public website, ready for GitHub Pages: the page, the one-click
+A free dash for the Kukirin G2 electric scooter, on a 150 kr touch screen.
+**[Try it live and install it](https://officialtilteddev.github.io/TORQ/)**
+
+![The six looks of TORQ 2.0](news/img/2.0.0-six.webp)
+
+**TORQ 2.0** (beta) is a new system with six looks: Flood, Drive, X-ray, Blocks, Halo and Arcade.
+TORQ 0.16, the version before, is still in the installer. See [what's new](https://officialtilteddev.github.io/TORQ/news/).
+
+# The website
+
+This repository is the public website, ready for GitHub Pages: the page, the one-click
 installer, the firmware and the videos.
 
 ## Put it online (GitHub Pages, free)
@@ -36,6 +46,10 @@ Until then the form politely says it isn't connected yet.
 
 3. Update `version` and `path` in `firmware/manifest.json`, and the version shown in `index.html`.
 4. Upload the changed files. Everyone who clicks Install gets the new version.
+
+TORQ 2.0 has its own version number (`TORQ2_VERSION` in `src/os2/os.h`). Build `torq2`, `torq2_2usb`,
+`torq2_silverstar` and `torq2_silverstar2usb`, then run `python3 tools/release2.py`: it makes the four install
+files and their manifests and checks them.
 
 ## Credits
 
