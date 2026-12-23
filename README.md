@@ -35,21 +35,13 @@ Until then the form politely says it isn't connected yet.
 
 ## Release a new firmware version
 
-1. Change `TORQ_VERSION` in `src/config.h`, then build with `pio run`.
-2. Make the single install file (run from the project folder):
+TORQ 0.16 and TORQ 2.0 have their own version numbers: `TORQ_VERSION` in `src/config.h` and `TORQ2_VERSION` in `src/os2/os.h`.
 
-       python3 ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 merge_bin \
-         -o site/firmware/torq-<version>.bin --flash_mode dio --flash_freq 40m --flash_size 4MB \
-         0x1000 .pio/build/cyd/bootloader.bin 0x8000 .pio/build/cyd/partitions.bin \
-         0xe000 ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin \
-         0x10000 .pio/build/cyd/firmware.bin
-
-3. Update `version` and `path` in `firmware/manifest.json`, and the version shown in `index.html`.
+1. Change the version number, then build: `pio run -e cyd -e cyd2usb -e silverstar -e silverstar2usb -e ssmodern -e ssmodern2usb`
+   for 0.16, or `pio run -e torq2 -e torq2_2usb -e torq2_silverstar -e torq2_silverstar2usb` for 2.0.
+2. Run `python3 tools/release16.py` or `python3 tools/release2.py`. It makes the install files and their manifests and checks them.
+3. Change the version shown in `index.html` and `silverstar/index.html`, and write a News entry.
 4. Upload the changed files. Everyone who clicks Install gets the new version.
-
-TORQ 2.0 has its own version number (`TORQ2_VERSION` in `src/os2/os.h`). Build `torq2`, `torq2_2usb`,
-`torq2_silverstar` and `torq2_silverstar2usb`, then run `python3 tools/release2.py`: it makes the four install
-files and their manifests and checks them.
 
 ## Credits
 

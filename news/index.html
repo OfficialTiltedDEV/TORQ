@@ -82,10 +82,10 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 
   <section class="latest" aria-labelledby="latest-h">
     <div>
-      <span class="k">NEW IN 2.0 · 23 DEC 2026</span>
+      <span class="k">TORQ 2.0.1 · 23 DEC 2026</span>
       <h2 id="latest-h">TORQ 2.0: six new looks</h2>
-      <p>A new system with six completely different dashes in it. Try it live on the front page, then pick your favourite.</p>
-      <div class="row"><a class="pill" href="../">Try it live</a><a class="pill alt" href="#v2-0-0">Read the notes</a></div>
+      <p>A new system with six completely different dashes in it. Version 2.0.1 fixes the touch and the colours on boards with two USB ports.</p>
+      <div class="row"><a class="pill" href="../">Try it live</a><a class="pill alt" href="#v2-0-1">What 2.0.1 fixes</a></div>
     </div>
     <img class="six" src="img/2.0.0-six.webp" alt="The six looks of TORQ 2.0: Flood, Drive, X-ray, Blocks, Halo and Arcade" width="1200" height="620">
   </section>
@@ -100,11 +100,56 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 
 <ol class="log" reversed>
 
+<li class="rel" id="v2-0-1">
+  <div class="ver"><a href="#v2-0-1">2.0.1</a><time datetime="2026-12-23">23 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>Touch, colours and restarts</h2>
+    <p class="sum">On boards with two USB ports, 2.0.0 had the touch layer turned round and the colours inverted. A tap in one corner landed in the opposite one, and sometimes on a button that restarts the board. Both are fixed, and you can now set up the touch and the colours of any board yourself. The fixes passed their tests on a computer, but they haven't been on a real board yet.</p>
+    <p class="sum"><b>Coming from 2.0.0?</b> Use the Install button or a microSD card, because taps on the old version land in the wrong place.</p>
+    <div class="shots">
+      <figure><img class="shot c2" src="img/2.0.1-touch.webp" alt="Touch setup with three marks done and one to go" width="640" height="480" loading="lazy"><figcaption>Touch setup: tap the marks</figcaption></figure>
+      <figure><img class="shot c2" src="img/2.0.1-colours.webp" alt="Red, green and blue with the question: Do the colours match?" width="640" height="480" loading="lazy"><figcaption>Then check the colours</figcaption></figure>
+      <figure><img class="shot c2" src="img/2.0.1-screen.webp" alt="The Screen page with touch setup, screen colours, speed gauge and night look" width="640" height="480" loading="lazy"><figcaption>The new Screen page, here in Blocks</figcaption></figure>
+    </div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><b>Touch setup.</b> Tap four marks, and one more to check it. TORQ asks for it once after installing. To run it again, hold <b>BOOT</b> on the back for 6 seconds, or open Settings, System, <b>Screen</b>.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Colour check.</b> After the touch setup, TORQ shows red, green and blue and asks if they match.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Last start</b> under Settings, System, About. It tells you why the board started: power or the RST button, too little power, or a crash. After a crash there's a report you can send us.</span></li>
+      <li><i class="tag t-chg">Changed</i><span><b>Start Wi-Fi update</b> needs a second tap, because it restarts the board.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>Picking a look goes straight to the ride page. The start animation no longer plays there or when the scooter connects, because it looked like a restart.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>Hold <b>BOOT</b> for 2 seconds and let go to start a new ride. The button is ignored while a finger is on the screen.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>Screen colours, speed gauge and night look moved to the new Screen page, so the buttons under System are bigger.</span></li>
+      <li><i class="tag t-fix">Fixed</i><span>Taps landing in the opposite corner on boards with two USB ports.</span></li>
+      <li><i class="tag t-fix">Fixed</i><span>Inverted colours on boards with two USB ports.</span></li>
+    </ul>
+  </div>
+</li>
+
+<li class="rel" id="v0-16-1">
+  <div class="ver"><a href="#v0-16-1">0.16.1</a><time datetime="2026-12-23">23 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>The same fixes for 0.16</h2>
+    <p class="sum">For everyone who likes the Digital, Needle, Arc, Moto or Racing gauge. These fixes haven't been on a real board yet either.</p>
+    <div class="shots">
+      <figure><img class="shot" src="img/0.16.1-touch.png" alt="Touch setup in 0.16.1" width="640" height="480" loading="lazy"><figcaption>Touch setup</figcaption></figure>
+      <figure><img class="shot" src="img/0.16.1-sure.png" alt="Settings with SURE? on the update button" width="640" height="480" loading="lazy"><figcaption>UPDATE asks first</figcaption></figure>
+    </div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><b>Touch setup and colour check,</b> once after installing. To run them again, hold <b>BOOT</b> on the back for 6 seconds.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Last start</b> on the Bluetooth check page tells you why the board started.</span></li>
+      <li><i class="tag t-chg">Changed</i><span><b>UPDATE</b> needs a second tap within 3 seconds, and <b>SCREEN</b> changes the colours without a restart.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>The start animation no longer plays again when the scooter connects.</span></li>
+      <li><i class="tag t-fix">Fixed</i><span>Taps landing in the opposite corner, and inverted colours, on boards with two USB ports.</span></li>
+      <li><i class="tag t-rem">Removed</i><span>Holding <b>BOOT</b> no longer opens relay mode, a tool for developers. It could start by accident when something pressed the button on the back.</span></li>
+    </ul>
+  </div>
+</li>
+
 <li class="rel" id="v2-0-0">
   <div class="ver"><a href="#v2-0-0">2.0.0</a><time datetime="2026-12-23">23 December 2026</time><span class="beta">BETA</span></div>
   <div>
     <h2>TORQ 2.0</h2>
-    <p class="sum">A new system, written from scratch, with six completely different looks. It passed its tests on a computer, but it hasn't been on a real board yet. TORQ 0.16 stays in the installer, so you can always go back.</p>
+    <p class="sum">A new system, written from scratch, with six completely different looks. TORQ 0.16 stays in the installer, so you can always go back. On boards with two USB ports, taps land in the wrong place and the colours are inverted. <a href="#v2-0-1">2.0.1</a> fixes that.</p>
     <div class="shots">
       <figure><img class="shot c2" src="../torq2/flood-ride.webp" alt="Flood: ride page" width="640" height="480" loading="lazy"><figcaption>Flood</figcaption></figure>
       <figure><img class="shot c2" src="../torq2/drive-ride.webp" alt="Drive: ride page" width="640" height="480" loading="lazy"><figcaption>Drive</figcaption></figure>
