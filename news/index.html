@@ -82,12 +82,12 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 
   <section class="latest" aria-labelledby="latest-h">
     <div>
-      <span class="k">TORQ 2.0.1 · 23 DEC 2026</span>
-      <h2 id="latest-h">TORQ 2.0: six new looks</h2>
-      <p>A new system with six completely different dashes in it. Version 2.0.1 fixes the touch and the colours on boards with two USB ports.</p>
-      <div class="row"><a class="pill" href="../">Try it live</a><a class="pill alt" href="#v2-0-1">What 2.0.1 fixes</a></div>
+      <span class="k">TORQ 2.1.0 · 24 DEC 2026</span>
+      <h2 id="latest-h">Pick your scooter yourself</h2>
+      <p>TORQ 2.0 now has a Bluetooth page. It shows what's nearby, with your G2 at the top. Tap it to connect.</p>
+      <div class="row"><a class="pill" href="../">Try it live</a><a class="pill alt" href="#v2-1-0">What's new in 2.1.0</a></div>
     </div>
-    <img class="six" src="img/2.0.0-six.webp" alt="The six looks of TORQ 2.0: Flood, Drive, X-ray, Blocks, Halo and Arcade" width="1200" height="620">
+    <img class="six" src="img/2.1.0-six.webp" alt="The Bluetooth page in the six looks: Flood, Drive, X-ray, Blocks, Halo and Arcade" width="1200" height="620">
   </section>
 
   <div class="legend" aria-label="Kinds of change">
@@ -99,6 +99,28 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 </header>
 
 <ol class="log" reversed>
+
+<li class="rel" id="v2-1-0">
+  <div class="ver"><a href="#v2-1-0">2.1.0</a><time datetime="2026-12-24">24 December 2026</time><span class="beta">BETA</span></div>
+  <div>
+    <h2>The Bluetooth page</h2>
+    <p class="sum">See which Bluetooth devices are nearby and pick your scooter yourself. Every look has its own version of the list. This version has passed its tests on a computer, but it hasn't been on a real board or scooter yet, so tell us how it goes.</p>
+    <div class="shots">
+      <figure><img class="shot c2" src="img/2.1.0-ride.webp" alt="Drive without a scooter: Not connected, tap for Bluetooth" width="640" height="480" loading="lazy"><figcaption>Tap the message on the ride page</figcaption></figure>
+      <figure><img class="shot c2" src="img/2.1.0-list.webp" alt="The Bluetooth page in X-ray: Your G2, another G2, headphones and a smart TV" width="640" height="480" loading="lazy"><figcaption>Your G2 is at the top. Tap it to connect</figcaption></figure>
+      <figure><img class="shot c2" src="img/2.1.0-connecting.webp" alt="The Bluetooth page in Arcade while the G2 is connecting" width="640" height="480" loading="lazy"><figcaption>In Arcade, everything that isn't a G2 is a ghost</figcaption></figure>
+    </div>
+    <ul class="notes">
+      <li><i class="tag t-new">New</i><span><b>Bluetooth page.</b> Every device nearby with its signal, and scooters marked. Tap a G2 to connect. Open the page from the message on the ride page while TORQ isn't connected, or from Settings, System, <b>Bluetooth</b>.</span></li>
+      <li><i class="tag t-new">New</i><span><b>Disconnect</b> sets the scooter free for another app. TORQ stays away until you tap your G2 again or restart the board.</span></li>
+      <li><i class="tag t-new">New</i><span>The ride page says <b>Connecting</b> as soon as your scooter is found.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>TORQ also recognises a G2 by its Bluetooth name. Before, it missed scooters that only show their name.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>After <b>Forget it</b>, TORQ waits until you pick a scooter, or until the next start.</span></li>
+      <li><i class="tag t-chg">Changed</i><span>Your G2 and the demo ride have moved to the Bluetooth page.</span></li>
+      <li><i class="tag t-fix">Fixed</i><span>In rare cases TORQ stopped searching after it lost the scooter, until you restarted the board.</span></li>
+    </ul>
+  </div>
+</li>
 
 <li class="rel" id="v2-0-1">
   <div class="ver"><a href="#v2-0-1">2.0.1</a><time datetime="2026-12-23">23 December 2026</time><span class="beta">BETA</span></div>
@@ -175,7 +197,7 @@ footer .in{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
       <li><i class="tag t-chg">Changed</i><span>The screen shows how far an update has come.</span></li>
       <li><i class="tag t-chg">Changed</i><span>Your odometer, saved scooter and main settings come along from 0.16. If you go back, 0.16 still has its own settings.</span></li>
       <li><i class="tag t-rem">Removed</i><span>The Digital, Needle, Arc, Moto and Racing gauges. They stay in 0.16.</span></li>
-      <li><i class="tag t-rem">Removed</i><span>The list of nearby Bluetooth devices, and the build for wired scooters (G2 Master 2025). Those stay in 0.16 too.</span></li>
+      <li><i class="tag t-rem">Removed</i><span>The list of nearby Bluetooth devices (<a href="#v2-1-0">2.1.0</a> has a new one), and the build for wired scooters (G2 Master 2025). Those stay in 0.16 too.</span></li>
     </ul>
   </div>
 </li>

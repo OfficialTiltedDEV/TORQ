@@ -248,7 +248,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 .newb em{font-style:normal;background:linear-gradient(100deg,var(--mut) 30%,#fff 45%,#ffb0b0 50%,var(--mut) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 3.2s ease-in-out infinite}
 .newb:hover{border-color:var(--acc)}
 @keyframes shim{from{background-position:120% 0}to{background-position:-130% 0}}
-@media(max-width:520px){.newb{margin:8px 0 0}}
+@media(max-width:520px){.newb{margin:8px 0 0}.chip:has(+.newb){margin-right:8px}}
 /* 15 glowing edge around the install box */
 .ibox::before{content:"";position:absolute;inset:-1px;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ga),transparent 0deg,#ff1a1a 50deg,#ff8a3a 80deg,transparent 130deg,transparent 200deg,#ff1a1a 250deg,transparent 300deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:edge 7s linear infinite;opacity:.9}
 @keyframes edge{to{--ga:360deg}}
@@ -381,7 +381,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <path d="M1110.00 296.00 L1262.00 296.00 L1252.00 336.00 L1100.00 336.00Z" fill="#ff1a1a"/>
 <path d="M472.00 364.00 L1324.00 364.00 L1312.00 380.80 L460.00 380.80Z" fill="#ff1a1a"/>
 </svg>
-    <span class="chip"><b></b>Free · Beta</span><a class="newb" href="news/#v2-0-0"><em>What's new in 2.0</em> →</a>
+    <span class="chip"><b></b>Free · Beta</span><a class="newb" href="news/#v2-1-0"><em>New in 2.1: the Bluetooth page</em> →</a>
     <h1><span class="l l1">TORQ 2.0</span> <span class="l l2">Six dashes for your Kukirin G2</span></h1>
   </div>
   <div class="stage" id="stage">
@@ -393,7 +393,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <label for="dthr">Throttle <input type="range" id="dthr" min="0" max="50" step="1" value="18"><output id="dthrv">18 km/h</output></label>
       <button type="button" id="dlight" aria-pressed="false">Headlight</button>
     </div>
-    <p class="dhint" id="dhint">This is the firmware's own code, running in your browser. Tap the screen for the menu, hold it to pick a look, swipe right to go back.</p>
+    <p class="dhint" id="dhint">This is the firmware's own code, running in your browser. Tap the screen for the menu, hold it to pick a look, swipe right to go back. The ride and the devices on the Bluetooth page are made up.</p>
   </div>
   <div class="hb">
     <p>TORQ turns a 150 kr touch screen into a new dash for your G2. Pick one of six looks and swap it whenever you like. Speed, battery and motor power come over Bluetooth, with no wires into the scooter.</p>
@@ -423,7 +423,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <li><b>Get the screen</b>Search for <strong>ESP32-2432S028R</strong> ("Cheap Yellow Display", 2.8"), about 150 kr on AliExpress. Both versions work: the one with <strong>one micro-USB port</strong>, and the newer one with <strong>two ports</strong> (micro-USB and USB-C). Count the ports, you'll pick the matching one in the installer.</li>
       <li><b>Plug it in</b>Connect it to your computer with a USB cable that carries data. Many phone-charging cables don't.</li>
       <li><b>Pick a version and your board, then click Install</b>Choose TORQ 2.0 or 0.16 and how many USB ports your board has, click Install, then choose the port called <em>USB Serial</em>, <em>CH340</em> or <em>wchusbserial</em>, then Install. It takes about a minute. The screen restarts with the TORQ intro.</li>
-      <li><b>Ride</b>Power the screen from a small USB power bank on the handlebar. Close any other app connected to the scooter and switch the scooter on. TORQ finds it by itself and remembers it.</li>
+      <li><b>Ride</b>Power the screen from a small USB power bank on the handlebar. Close any other app connected to the scooter and switch the scooter on. TORQ finds it by itself and remembers it. In 2.0 you can also pick it from a list.</li>
     </ol>
     <div class="ibox">
       <svg class="ilogo" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M21 60 A42 42 0 0 1 60 18" stroke="#fff"/><path d="M60 18 A42 42 0 0 1 99 60" stroke="#ff1a1a"/></g><path d="M60 60 L96 30" stroke="#ff1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#ff1a1a"/></svg>
@@ -448,7 +448,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <p class="inote" id="nowebserial" hidden>Your browser can't install firmware here. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
       <ul class="inotes">
         <li><b>Updating?</b> Use the same button. When it asks to erase the device, choose <em>No</em> to keep your odometer and settings.</li>
-        <li id="lidl" hidden><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-2.0.1-beta.bin" download>download the update file</a>, even on a phone. On the screen, open <b>UPDATE</b> (0.16: hold for 1 second first. 2.0: Settings, then System), join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
+        <li id="lidl" hidden><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-2.1.0-beta.bin" download>download the update file</a>, even on a phone. On the screen, open <b>UPDATE</b> (0.16: hold for 1 second first. 2.0: Settings, then System), join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
         <li><b>Coming from 2.0.0 or 0.16.0 on a board with two USB ports?</b> Taps land in the wrong place there, so use the button above or a microSD card this time.</li>
         <li><b>Changing between 2.0 and 0.16?</b> Your odometer and saved scooter come along, and each version keeps its own settings.</li>
         <li><b>Got a microSD card?</b> Put it in the slot on the back (FAT32, up to 32 GB). TORQ saves every ride as a CSV file in a <b>rides</b> folder, and installs any TORQ .bin you copy onto the card at power-on.</li>
@@ -470,7 +470,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <div class="tile"><h3>Night look</h3><p>Drive, Blocks and Arcade go dark when you switch the headlight on.</p></div>
     <div class="tile s2"><h3>Updates without a cable</h3><p>From your phone over Wi-Fi, or from a microSD card. If a new version doesn't start, the board goes back to the one before.</p></div>
     <div class="tile s2"><h3>Ride log</h3><p>With a microSD card in the slot, every ride is saved as a spreadsheet file: speed, battery, distance and power, once a second.</p></div>
-    <div class="tile s2"><h3>Wireless</h3><p>Nothing to open or solder. TORQ listens to the G2 over Bluetooth and only sends something when you tap it, like a new riding mode.</p></div>
+    <div class="tile s2"><h3>Wireless</h3><p>Nothing to open or solder. TORQ finds your G2 over Bluetooth, or you pick it from a list. It mostly listens, and only sends something when you tap it, like a new riding mode.</p></div>
   </div>
 </div></section>
 <section class="watch" id="watch"><div class="in">
@@ -497,7 +497,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <details><summary>TORQ 2.0 or 0.16?</summary><p>2.0 is a new system with six looks. It's still young, so expect a surprise now and then. 0.16 is the version before, with the Digital, Needle, Arc, Moto and Racing gauges. You can go back and forth at any time.</p></details>
     <details><summary>How do I change the look?</summary><p>Hold the ride page until the looks appear, swipe through them, and tap the one you want.</p></details>
     <details><summary>Which scooters does it work with?</summary><p>The regular Kukirin G2 with Bluetooth. The G2 Master 2025 Version C works with TORQ 0.16 through the wired guide. Other versions aren't supported yet. <a href="#contact">Tell us your model</a>.</p></details>
-    <details><summary>It keeps searching and never connects.</summary><p>The G2 accepts one Bluetooth connection at a time, so fully close any other app connected to the scooter (swipe it away) and switch the scooter off and on. Keep the screen within a couple of metres while it searches.</p></details>
+    <details><summary>It keeps searching and never connects.</summary><p>The G2 accepts one Bluetooth connection at a time, so fully close any other app connected to the scooter (swipe it away) and switch the scooter off and on. Keep the screen within a couple of metres while it searches. In TORQ 2.0, tap the message on the ride page to open the Bluetooth page. It lists what's nearby, with your G2 at the top: tap it to connect.</p></details>
     <details><summary>Which browser do I need to install it?</summary><p>Chrome or Edge on a computer. Installing uses Web Serial, which phones, Safari and Firefox don't offer. Once installed, the screen needs no computer.</p></details>
     <details><summary>How do I power it on the scooter?</summary><p>The easiest way is a small USB power bank with a short cable, strapped to the handlebar. To power it from the scooter's battery you need a 5 V converter; see the wired guide.</p></details>
     <details><summary>My board has two USB ports. Does it work?</summary><p>Yes. Boards with micro-USB and USB-C use an ST7789 screen chip instead of the ILI9341, so choose <strong>Two USB ports</strong> above the Install button. If the colours look wrong, hold the <strong>BOOT</strong> button on the back for 6 seconds: after the touch setup TORQ asks if they match, and changes them until they do.</p></details>
@@ -946,14 +946,14 @@ document.querySelectorAll('.check input').forEach(c=>{try{c.checked=localStorage
 }
 </script>
 
-<script src="torq2/torq2.js"></script>
+<script src="torq2/torq2.js?v=2.1.0"></script>
 <script>
 // TORQ 2.0 live: rides by itself and shows one look after the other until someone touches it
 (function () {
   var cv = document.getElementById('dash'), st = document.getElementById('stage'), bs = [].slice.call(document.querySelectorAll('.looks button')), $ = function (i) { return document.getElementById(i); };
   var auto = $('dauto'), thr = $('dthr'), out = $('dthrv'), light = $('dlight'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, touring = !reduce, t2 = null, timer = 0;
   if (!window.Torq2 || !window.WebAssembly) return;
-  Torq2(cv, { url: 'torq2/torq2.wasm', look: 1 }).then(function (t) {
+  Torq2(cv, { url: 'torq2/torq2.wasm?v=2.1.0', look: 1 }).then(function (t) {
     t2 = t; cv.style.backgroundImage = 'none'; if (reduce) setAuto(false);
     t.onchange = function (s) { bs.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.l === s.look ? 'true' : 'false'); }); light.setAttribute('aria-pressed', s.light ? 'true' : 'false'); clearTimeout(timer); if (touring && s.page === 0) timer = setTimeout(function () { if (touring) t.look((s.look + 1) % 6); }, 6500); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { e[0].isIntersecting ? t.start() : t.stop(); }, { rootMargin: '80px' }).observe(cv);
@@ -972,7 +972,7 @@ document.querySelectorAll('.check input').forEach(c=>{try{c.checked=localStorage
 (function () {
   if (!("serial" in navigator)) { var n = document.getElementById("nowebserial"); if (n) n.hidden = false;
     var b = document.querySelector("esp-web-install-button [slot=activate]"); if (b) b.hidden = true; }
-  var V = { 2: { n: "TORQ 2.0", m: "manifest-v2", f: "torq-2.0.1-beta", t: "The new system with six looks. 2.0.1 fixes the touch and the colours on boards with two USB ports. If something is still wrong, tell us. You can install 0.16 the same way." },
+  var V = { 2: { n: "TORQ 2.0", m: "manifest-v2", f: "torq-2.1.0-beta", t: "The new system with six looks. New in 2.1.0: a Bluetooth page where you can pick your scooter yourself. If something is wrong, tell us. You can install 0.16 the same way." },
             1: { n: "TORQ 0.16", m: "manifest", f: "torq-0.16.1-beta", t: "The version before 2.0, with the Digital, Needle, Arc, Moto and Racing gauges." } }, ver = "", board = "", ib = document.getElementById("instbtn");
   function pick(id, f) { var bs = document.querySelectorAll("#" + id + " button"); bs.forEach(function (x) { x.addEventListener("click", function () { bs.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); }); f(x.dataset); show(); }); }); }
   function show() { if (!ver) return; var v = V[ver]; ib.hidden = false; ib.setAttribute("manifest", "firmware/" + v.m + board + ".json"); document.getElementById("instlab").textContent = "Install " + v.n; document.getElementById("vnote").textContent = v.t;
