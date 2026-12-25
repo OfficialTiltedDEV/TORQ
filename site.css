@@ -15,7 +15,7 @@ b,strong{font-weight:600}img,video,svg{max-width:100%;display:block}
 .btn:hover{background:#c40000;padding-left:40px;padding-right:40px}.btn:focus-visible{border-radius:99px;outline-offset:3px;outline-color:currentColor}
 .btn.dark{background:var(--ink)}.btn.dark:hover{background:#33333c}.btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:#e8e8ed}.btn.dark:focus-visible{outline-color:var(--ink)}.btn.light:focus-visible{outline-color:#fff}
 .btn[disabled]{background:#b9bac3;cursor:default}
-.lnk{font-weight:600}
+.lnk{font-weight:600}.nb{white-space:nowrap}
 /* a coloured part of a page is a panel with round corners */
 .sec.white,.newsy,.disc,.box,.top-n,footer{margin-left:var(--mi);margin-right:var(--mi);border-radius:var(--rb)}
 .sec.white>.in,.newsy>.in,.disc>.in,.box>.in,.top-n>.in,footer>.in{max-width:calc(1440px - 2*var(--mi));padding-left:calc(var(--gl) - var(--mi));padding-right:calc(var(--gr) - var(--mi))}

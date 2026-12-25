@@ -88,5 +88,5 @@ const up = tap => { if (!touching) return; if (tap && !touching.used && !touchin
 if (matchMedia('(hover: hover)').matches) pin.addEventListener('pointermove', e => { pin.style.cursor = S && S.hit(e.clientX, e.clientY) ? 'pointer' : ''; }, {passive: true});
 
 measure(); addEventListener('resize', measure); addEventListener('load', measure); document.fonts.ready.then(measure); requestAnimationFrame(frame);
-function begin() { firmware().catch(e => console.warn('firmware demo', e)); import('./stage/stage.js').then(m => m.Stage(cv, {base: 'stage/'})).then(s => { S = s; W = 0; measure(); cv.classList.add('in'); window.torqStage = s; }).catch(e => { root.classList.add('nogl'); console.warn('3D', e.message); }); }
+function begin() { firmware().catch(e => console.warn('firmware demo', e)); import('./stage/stage.js?v=2').then(m => m.Stage(cv, {base: 'stage/'})).then(s => { S = s; W = 0; measure(); cv.classList.add('in'); window.torqStage = s; }).catch(e => { root.classList.add('nogl'); console.warn('3D', e.message); }); }
 const left = (window.TORQ_OPEN || 0) - Date.now(); if (root.classList.contains('shut') && left > 45000 && location.hash !== '#opening') setTimeout(begin, left - 40000); else begin();      // behind the closed door nothing is loaded until shortly before it opens
