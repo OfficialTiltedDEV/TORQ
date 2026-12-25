@@ -1,8 +1,8 @@
 /* The closed garage door in front of the new website. Everything sits in a "stage" with a fixed shape that always shows the sign, the door and the ground. */
-@font-face{font-family:Saira;src:url(../fonts/saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 html.shut,html.shut body{margin:0;height:100%;overflow:hidden;background:#05070d}
 html.shut body>*:not(#gate){visibility:hidden}
-#gate{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#05070d;color:#fff;font:500 16px/1.4 Saira,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#gate{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#05070d;color:#fff;font:400 17px/1.4 Outfit,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #gate *{box-sizing:border-box}
 .stage{position:absolute;left:50%;top:0;height:100%;aspect-ratio:20/9;translate:-50% 0;transform-origin:50% 60%;will-change:transform}
 .stage>*{position:absolute}
@@ -15,9 +15,9 @@ html.shut body>*:not(#gate){visibility:hidden}
 .hole i{position:absolute;inset:0;background:url(land-closed.webp) var(--bx,50%) var(--by,62.5%)/calc(10000%/46.672) calc(10000%/51.858);will-change:transform}
 /* the counter */
 .top,.unit{white-space:nowrap;text-align:center}
-.top{left:31.664%;width:36.672%;top:8.35%;font-size:calc(2.35*var(--u));line-height:1.5;font-weight:650;font-stretch:112%;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 0 calc(1.4*var(--u)) #ffffff59}
-.unit{top:23.3%;font-size:calc(1.5*var(--u));line-height:1.55;font-weight:600;letter-spacing:.14em;color:#aeb4c4}
-.win{top:12.553%;height:10.619%;overflow:hidden;border-radius:calc(.5*var(--u));background:#08080a}
+.top{left:31.664%;width:36.672%;top:8.35%;font-size:calc(2.7*var(--u));line-height:1.5;font-weight:500;letter-spacing:.01em;color:#fff;text-shadow:0 0 calc(1.4*var(--u)) #ffffff59}
+.unit{top:23.2%;font-size:calc(1.75*var(--u));line-height:1.4;font-weight:400;letter-spacing:.02em;color:#b9bfce}
+.win{top:12.553%;height:10.619%;overflow:hidden;border-radius:calc(2.1*var(--u));background:#08080a}
 .win canvas{position:absolute;inset:0;width:100%;height:100%}
 .win::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#000000eb 0,#00000080 12%,#00000014 28%,#ffffff14 40%,transparent 54%,#0000002e 72%,#00000099 88%,#000000f0 100%);box-shadow:inset 0 0 0 calc(.14*var(--u)) #000,inset 0 calc(.5*var(--u)) calc(1.1*var(--u)) #000000a6;pointer-events:none}
 .dots{top:14.2%;width:1.2%;height:7.4%;translate:-50% 0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
@@ -29,14 +29,14 @@ html.shut body>*:not(#gate){visibility:hidden}
 /* somebody is working in there */
 .feet{left:var(--dx0);width:calc(var(--dx1) - var(--dx0));top:calc(var(--dy1) - 1.05%);height:1.4%;overflow:hidden;pointer-events:none}
 .feet i{position:absolute;bottom:0;width:calc(4.4*var(--u));height:100%;border-radius:40% 40% 0 0;background:#0a0707;filter:blur(calc(.12*var(--u)));transform:translateX(-calc(20*var(--u)))}
-.say{left:50%;top:calc(var(--dy1) - 9%);translate:-50% 0;padding:.7em 1.15em;border-radius:999px;background:#fff;color:#101014;font-weight:700;font-size:max(15px,calc(2.1*var(--u)));white-space:nowrap;opacity:0;transform:translateY(1.4em) scale(.92);transition:opacity .2s,transform .3s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+.say{left:50%;top:calc(var(--dy1) - 9%);translate:-50% 0;padding:.7em 1.15em;border-radius:999px;background:#fff;color:#101014;font-weight:600;font-size:max(16px,calc(2.1*var(--u)));white-space:nowrap;opacity:0;transform:translateY(1.4em) scale(.92);transition:opacity .2s,transform .3s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 .say.on{opacity:1;transform:none}
 .knock{left:var(--dx0);top:var(--dy0);width:calc(var(--dx1) - var(--dx0));height:calc(var(--dy1) - var(--dy0));padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
-.knock:focus-visible{outline:3px solid #fff;outline-offset:-8px;border-radius:6px}
+.knock:focus-visible{outline:3px solid #fff;outline-offset:-8px;border-radius:18px}
 #gate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .foot{position:absolute;inset:auto 0 0;padding:70px max(18px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));text-align:center;background:linear-gradient(to top,#04060ce8 18%,#04060ca6 58%,transparent);transition:opacity .4s}
-.foot p{margin:0;font-size:clamp(15px,min(2.6vh,4.6vw),24px);font-weight:700;font-stretch:104%;text-wrap:balance}
-.foot nav{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px clamp(13px,4.2vw,22px);font-size:clamp(14px,4vw,16px)}
+.foot p{margin:0;font-size:clamp(17px,min(2.8vh,5vw),26px);font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.foot nav{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px clamp(13px,4.2vw,22px);font-size:clamp(15px,4.2vw,17px)}
 .foot a{color:#fff;text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:4px;padding:9px 0}
 .foot a:hover{text-decoration-color:#ff2a1e}
 .foot a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:3px}
@@ -46,9 +46,9 @@ html.shut body>*:not(#gate){visibility:hidden}
  .stage{aspect-ratio:3/4;--dx0:20.805%;--dx1:79.195%;--dy0:33.318%;--dy1:75.5%}
  .closed{background-image:url(port-closed.webp)}.spill,.weld{background-image:url(port-spill.webp)}.open{background-image:url(port-open.webp)}
  .hole i{background-image:url(port-closed.webp);--by:57.62%;background-size:calc(10000%/58.39) calc(10000%/42.182)}
- .top{left:21.02%;width:57.96%;top:14.35%;font-size:calc(2.02*var(--u));line-height:1.7}
- .unit{top:26.75%;font-size:calc(1.45*var(--u));line-height:1.55}
- .win{top:18.426%;height:8.05%}
+ .top{left:21.02%;width:57.96%;top:14.35%;font-size:calc(2.3*var(--u));line-height:1.55}
+ .unit{top:26.7%;font-size:calc(1.6*var(--u));line-height:1.4}
+ .win{top:18.426%;height:8.05%;border-radius:calc(1.37*var(--u))}
  .dots{top:19.6%;height:5.7%;width:1.6%}.lamp{width:calc(2.05*var(--u));height:calc(2.05*var(--u))}.feet{height:1.0%;top:calc(var(--dy1) - .75%)}
  .foot{padding-top:46px}
 }
