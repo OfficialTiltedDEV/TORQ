@@ -10,6 +10,7 @@
 // The old website lived here. Every old address leads to its new page.
 (function () {
   var h = location.hash.slice(1), to = {install: 'install/', update: 'install/#update', dlbin: 'install/#update', help: 'help/', routes: 'help/#scooters', looks: './#looks', features: './#looks', dash: './#looks', contact: 'https://discord.gg/gwgTDgt5Qh'};
+  if (Date.now() < 1798293600000) { location.replace(h === 'install' || h === 'update' || h === 'dlbin' ? 'install/' : './'); return; }                 // while the countdown runs
   location.replace(to[h] || ('bluetooth c1 c2 c3 c4 c5 c6 conns guide mm pins res s-all s-analyse s-board s-div s-find s-flash s-mount s-parts s-power s-sniff steps tinker toc'.split(' ').indexOf(h) >= 0 ? 'guide/#' + h : './'));
 })();
 </script>

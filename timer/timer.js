@@ -5,7 +5,7 @@
 (() => {
   'use strict';
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let open = window.TORQ_OPEN; const DAY = 864e5, show = location.hash === '#opening'; if (show) open = Date.now() + 12000;
-  if (!open || (Date.now() >= open && !show) || location.hash === '#backstage') { root.classList.remove('shut'); return; }
+  if (!open || (Date.now() >= open && !show) || (window.IN && !show)) { root.classList.remove('shut'); return; }
   root.classList.add('shut');
   const LAND = {w: [[32.79, 37.683], [38.028, 42.92], [44.935, 49.827], [50.173, 55.065], [57.08, 61.972], [62.317, 67.21]], l: [42.185, 46.093, 50.0, 53.907, 57.815], ly: 3.334}, PORT = {w: [[22.003, 30.12], [30.698, 38.815], [41.594, 49.711], [50.289, 58.406], [61.185, 69.302], [69.88, 77.997]], l: [36.68, 43.34, 50.0, 56.66, 63.32], ly: 10.429};
   const el = (c, p, t = 'div') => { const e = document.createElement(t); if (c) e.className = c; p.append(e); return e; }, rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => 1 - (1 - t) ** 3, tall = () => innerWidth <= innerHeight;
@@ -16,7 +16,7 @@
   const say = el('say', st), knock = el('knock', st, 'button'); knock.type = 'button'; knock.setAttribute('aria-label', 'Knock on the door');
   const cv = el('', gate, 'canvas'), g = cv.getContext('2d'), foot = el('foot', gate), white = el('white', gate);
   const when = new Date(open), date = when.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}), time = when.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
-  const p = el('', foot, 'p'); p.setAttribute('role', 'timer'); p.textContent = `Opens ${date} at ${time}`; const nav = el('', foot, 'nav'); for (const [t, h] of [['Phone app', 'app/'], ['Install or update', 'install/'], ['News', 'news/'], ['Discord', 'https://discord.gg/gwgTDgt5Qh']]) { const a = el('', nav, 'a'); a.textContent = t; a.href = h; if (h[0] === 'h') a.rel = 'noopener'; }
+  const p = el('', foot, 'p'); p.setAttribute('role', 'timer'); p.textContent = `Opens ${date} at ${time}`; const nav = el('', foot, 'nav'); for (const [t, h] of [['Phone app', 'app/'], ['Install or update', 'install/'], ['Discord', 'https://discord.gg/gwgTDgt5Qh']]) { const a = el('', nav, 'a'); a.textContent = t; a.href = h; if (h[0] === 'h') a.rel = 'noopener'; }
   document.body.prepend(gate);
 
   // ---- places that depend on the shape of the window
