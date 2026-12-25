@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://officialtilteddev.github.io/TORQ/try/"><img src="readme/header.jpg" width="100%" alt="The TORQ logo above three screens that show the Drive, TV and X-ray looks"></a>
+  <a href="https://officialtilteddev.github.io/TORQ/try/"><img src="readme/header.jpg" width="100%" alt="The TORQ logo above three screens that show the Drive, Formula and X-ray looks"></a>
 </p>
 
 <h1 align="center">A new dash for your Kukirin G2</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://officialtilteddev.github.io/TORQ/news/#v2-2-1"><img src="https://img.shields.io/badge/version-2.2.1_beta-ff1a1a?style=for-the-badge" alt="Version 2.2.1 beta"></a>
+  <a href="https://officialtilteddev.github.io/TORQ/news/#v2-3-0"><img src="https://img.shields.io/badge/version-2.3.0_beta-ff1a1a?style=for-the-badge" alt="Version 2.3.0 beta"></a>
   <img src="https://img.shields.io/badge/price-free-1f9d55?style=for-the-badge" alt="Free">
   <img src="https://img.shields.io/badge/board-ESP32--2432S028R-242455?style=for-the-badge&logo=espressif&logoColor=white" alt="Board: ESP32-2432S028R">
   <a href="https://discord.gg/gwgTDgt5Qh"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Discord"></a>
@@ -33,7 +33,7 @@
 Each look is a complete dash with its own intro, menu, ride stats, battery page and settings. Hold the screen to change it, whenever you like.
 
 <p align="center">
-  <img src="readme/card-tv.webp" width="400" alt="TV: race against your own last rides. Every kilometre is a lap.">
+  <img src="readme/card-tv.webp" width="400" alt="Formula: race against your own last rides. Every kilometre is a lap.">
   <img src="readme/card-flood.webp" width="400" alt="Flood: the screen fills with colour as you speed up. Too fast, and it all turns red.">
   <img src="readme/card-drive.webp" width="400" alt="Drive: your scooter on the road ahead, with roughly how far you need to stop.">
   <img src="readme/card-xray.webp" width="400" alt="X-ray: see inside your G2. The motor and battery light up as they work.">
@@ -46,10 +46,10 @@ Each look is a complete dash with its own intro, menu, ride stats, battery page 
 ## Race your last ride
 
 <p align="center">
-  <img src="readme/race.gif" width="640" alt="The TV look during a ride: you start in second place, pass ride R6 and take the lead">
+  <img src="readme/race.gif" width="640" alt="The Formula look during a ride: you start in second place, pass ride R6 and take the lead">
 </p>
 
-The TV look turns your ride into a race broadcast. The list on the left is you against your own last rides at the same distance: **R6** is your ride number 6, and **-6.9** means it was 6.9 seconds quicker to this point.
+The Formula look turns your ride into a race broadcast. The list on the left is you against your own last rides at the same distance: **R6** is your ride number 6, and **-6.9** means it was 6.9 seconds quicker to this point.
 
 | You see | It means |
 |---|---|
@@ -73,7 +73,7 @@ Waiting at a red light costs no time. With fewer than four saved rides you also 
 | **Riding modes** | Eco, Sport and Race from the screen. It takes two taps, so a bump can't switch it. |
 | **Your last ten rides** | Distance, time, top speed, average and a speed curve for each one. |
 | **Everything on an SD card** | Rides, laps and settings are saved every ten seconds, and come back if the board is ever erased. |
-| **Night look** | Drive, Blocks, Arcade and TV go dark when you switch the headlight on. |
+| **Night look** | Drive, Blocks, Arcade and Formula go dark when you switch the headlight on. |
 | **Updates without a cable** | From your phone over Wi-Fi, or from an SD card. If a new version doesn't start, the board goes back to the one before. |
 | **Nothing to open** | Your normal display stays connected and keeps working. TORQ sits next to it. |
 
@@ -227,24 +227,25 @@ Yes. The installer also has TORQ 0.16 with its needle, digital and arc gauges. Y
 
 | Version | Date | What's new |
 |---|---|---|
+| **2.3.0** beta | 25 Dec 2026 | The new logo, and the TV look is now called Formula |
 | **2.2.1** beta | 25 Dec 2026 | Everything saved on the SD card, lists of rides and laps |
-| **2.2.0** beta | 25 Dec 2026 | The TV look: race your last rides, laps and sectors |
+| **2.2.0** beta | 25 Dec 2026 | The Formula look: race your last rides, laps and sectors |
 | **2.1.0** beta | 24 Dec 2026 | The Bluetooth page: pick your scooter yourself |
 | **2.0.1** beta | 23 Dec 2026 | Touch, colours and restarts fixed |
 | **2.0.0** beta | 23 Dec 2026 | TORQ 2.0, a new system with six looks |
 
 The [News page](https://officialtilteddev.github.io/TORQ/news/) has every release since 0.9.0, with screenshots.
 
-TORQ is in beta. Touch, colours and the restart fix are confirmed on a real board. The 2.2 versions have passed their tests on a computer and are now waiting for their first real rides, so [tell us how it goes](https://discord.gg/gwgTDgt5Qh).
+TORQ is in beta. Touch, colours and the restart fix are confirmed on a real board. Versions 2.2 and 2.3 have passed their tests on a computer and are now waiting for their first real rides, so [tell us how it goes](https://discord.gg/gwgTDgt5Qh).
 
 ## The TORQ family
 
 <p align="center">
-  <a href="https://officialtilteddev.github.io/TORQ/app/"><img src="readme/card-ride.webp" width="400" alt="TORQ Ride: no screen yet? This turns your phone into a TORQ dash, right in the browser."></a>
-  <a href="https://officialtilteddev.github.io/TORQ/lab/"><img src="readme/card-lab.webp" width="400" alt="TORQ Lab: for the curious. Watch the scooter's data live on an M5Stack Cardputer."></a>
+  <a href="https://officialtilteddev.github.io/TORQ/app/"><img src="readme/card-ride.webp" width="400" alt="TORQ Ride 2: no screen yet? All seven looks run on your phone too, right in the browser."></a>
+  <a href="https://officialtilteddev.github.io/TORQ/lab/"><img src="readme/card-lab.webp" width="400" alt="TORQ Lab 2: for the curious. See what your scooter sends, and find out what it means."></a>
 </p>
 
-Version 2 of both is on its way.
+Both are completely new. [What's new in TORQ Ride 2](https://officialtilteddev.github.io/TORQ/news/#ride-2) · [What's new in TORQ Lab 2](https://officialtilteddev.github.io/TORQ/news/#lab-2)
 
 ## In this repository
 
@@ -256,6 +257,8 @@ This is the website with the installer and the ready-to-install files.
 | `torq2/` | The live demo: the firmware's own drawing code, running in a browser |
 | `app/` | TORQ Ride, the phone app |
 | `lab/` | TORQ Lab for the Cardputer |
+| `install/`, `help/`, `guide/` | The installer, questions and answers, and the wired guide |
+| `stage/` | The 3D dash on the front page |
 | `news/` | Every release with its notes |
 
 ## Join in

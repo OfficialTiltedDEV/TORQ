@@ -1,0 +1,3 @@
+// the keyboard of the Cardputer, and the note for phones
+(() => { const k = document.querySelector('.keys'); if (k) k.innerHTML = Array.from({length: 56}, (_, i) => `<i${[0, 41, 28, 42].includes(i) ? ' class="a"' : ''}></i>`).join('');
+  if ('serial' in navigator) return; const n = document.getElementById('nophone'), c = document.getElementById('copy'); n.hidden = false; document.querySelectorAll('esp-web-install-button').forEach(e => e.hidden = true); c.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); c.textContent = 'Copied'; } catch (e) { c.textContent = location.href.split('#')[0]; } }); })();

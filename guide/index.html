@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TORQ wired guide</title>
+<meta name="description" content="How TORQ reads the Kukirin G2 over Bluetooth, and ten steps to wire it into a G2 Master Version C.">
+<meta name="theme-color" content="#f1f1f4">
+<meta property="og:title" content="TORQ wired guide"><meta property="og:description" content="How TORQ reads the Kukirin G2 over Bluetooth, and ten steps to wire it into a G2 Master Version C."><meta property="og:image" content="https://officialtilteddev.github.io/TORQ/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<link rel="preload" href="../fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=2"><link rel="stylesheet" href="../inner.css?v=2"><link rel="stylesheet" href="guide.css?v=2">
+</head>
+<body class="inner">
+<header class="top"><div class="bar"><a class="logo" href="../"><svg role="img" aria-label="TORQ" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 308"><path d="M248.70 44.90L250.16 44.76L253.05 44.19L255.83 43.24L258.47 41.94L259.72 41.16L260.91 40.31L263.12 38.37L265.06 36.16L265.92 34.96L266.70 33.71L268.00 31.08L268.51 29.70L269.27 26.86L269.51 25.41L269.71 22.48L269.51 19.54L269.27 18.09L268.51 15.25L268.00 13.87L266.70 11.24L265.92 9.99L264.13 7.66L263.12 6.58L260.91 4.64L258.47 3.01L257.17 2.32L254.46 1.19L251.62 0.43L250.16 0.19L247.23 0.00L21.01 0.05L18.09 0.43L15.25 1.19L12.53 2.32L9.99 3.79L7.66 5.58L5.58 7.66L3.79 9.99L2.32 12.53L1.71 13.87L0.77 16.66L0.19 19.54L0.00 22.48L0.19 25.41L0.77 28.29L1.71 31.08L2.32 32.42L3.79 34.96L4.64 36.16L6.58 38.37L8.79 40.31L9.99 41.16L12.53 42.63L15.25 43.76L16.66 44.19L19.54 44.76L22.48 44.95L112.38 44.95L112.43 278.67L112.81 281.58L113.57 284.42L114.70 287.14L116.17 289.69L117.96 292.02L120.03 294.10L122.37 295.89L124.91 297.36L127.63 298.48L129.04 298.91L131.92 299.48L134.85 299.67L137.79 299.48L140.67 298.91L143.45 297.96L146.09 296.66L148.54 295.03L150.75 293.09L152.68 290.88L153.54 289.69L155.01 287.14L156.14 284.42L156.90 281.58L157.14 280.13L157.33 277.20L157.33 44.95Z" fill="currentColor"/><path d="M476.47 299.67L485.53 299.39L495.30 298.48L506.42 296.64L514.54 294.75L523.93 291.95L534.48 287.98L543.39 283.89L550.75 279.96L560.32 274.00L568.26 268.25L574.70 262.97L582.93 255.26L589.60 248.07L594.89 241.63L601.45 232.46L606.59 224.11L611.17 215.44L615.17 206.49L618.11 198.69L621.38 187.90L623.27 179.79L624.92 170.12L626.02 158.90L626.29 150.57L626.02 140.77L624.92 129.55L623.27 119.89L621.38 111.77L618.11 100.98L614.61 91.82L611.17 84.23L606.59 75.56L601.45 67.21L594.89 58.05L589.60 51.60L582.93 44.41L574.70 36.71L568.26 31.42L560.32 25.67L550.75 19.72L542.08 15.14L534.48 11.70L523.93 7.73L514.54 4.93L506.42 3.03L495.30 1.20L485.53 0.28L477.20 0.01L469.74 0.01L461.41 0.28L450.19 1.39L441.97 2.75L432.41 4.93L421.62 8.20L412.46 11.70L404.87 15.14L394.93 20.45L386.63 25.67L379.85 30.53L371.14 37.68L364.01 44.41L358.32 50.50L351.16 59.21L346.31 65.99L341.09 74.29L335.78 84.23L331.77 93.18L328.84 100.98L325.57 111.77L323.39 121.33L322.03 129.55L320.92 140.77L320.65 149.10L320.92 158.90L322.03 170.12L323.39 178.35L325.57 187.90L328.84 198.69L331.77 206.49L335.78 215.44L341.09 225.39L346.31 233.69L351.16 240.46L358.32 249.18L364.01 255.26L371.14 262.00L379.85 269.15L387.85 274.82L394.93 279.22L404.87 284.54L412.46 287.98L421.62 291.47L432.41 294.75L440.53 296.64L450.19 298.28L461.41 299.39L469.74 299.66ZM476.10 254.72L470.84 254.72L463.62 254.49L456.79 253.81L450.02 252.70L443.33 251.14L436.77 249.15L430.34 246.73L424.09 243.90L418.04 240.66L412.21 237.04L406.63 233.04L401.33 228.69L396.32 223.99L391.63 218.99L387.27 213.68L383.28 208.10L379.65 202.27L376.42 196.22L373.59 189.97L371.17 183.55L369.18 176.98L367.62 170.30L366.50 163.53L365.83 156.70L365.60 149.84L365.83 142.98L366.50 136.15L367.62 129.38L369.18 122.69L371.17 116.13L373.59 109.70L376.42 103.45L379.65 97.40L383.28 91.57L387.27 85.99L391.63 80.69L396.32 75.68L401.33 70.99L406.63 66.63L412.21 62.64L418.04 59.01L424.09 55.78L430.34 52.95L436.77 50.53L443.33 48.54L450.02 46.98L456.79 45.86L463.62 45.19L470.84 44.95L476.10 44.95L483.33 45.19L490.16 45.86L496.93 46.98L503.61 48.54L510.18 50.53L516.60 52.95L522.85 55.78L528.91 59.01L534.73 62.64L540.31 66.63L545.62 70.99L550.63 75.68L555.32 80.69L559.67 85.99L563.67 91.57L567.29 97.40L570.53 103.45L573.36 109.70L575.78 116.13L577.77 122.69L579.33 129.38L580.45 136.15L581.12 142.98L581.34 149.84L581.12 156.70L580.45 163.53L579.33 170.30L577.77 176.98L575.78 183.55L573.36 189.97L570.53 196.22L567.29 202.27L563.67 208.10L559.67 213.68L555.32 218.99L550.63 223.99L545.62 228.69L540.31 233.04L534.73 237.04L528.91 240.66L522.85 243.90L516.60 246.73L510.18 249.15L503.61 251.14L496.93 252.70L490.16 253.81L483.33 254.49Z" fill="currentColor"/><path d="M677.24 277.20L677.43 280.13L678.00 283.02L678.43 284.42L679.56 287.14L680.25 288.44L681.88 290.88L683.82 293.09L686.03 295.03L687.23 295.89L688.48 296.66L691.11 297.96L693.90 298.91L696.78 299.48L699.71 299.67L701.18 299.63L702.65 299.48L705.53 298.91L708.32 297.96L710.95 296.66L712.20 295.89L714.53 294.10L715.61 293.09L717.55 290.88L719.18 288.44L719.87 287.14L721.00 284.42L721.42 283.02L722.00 280.13L722.19 277.20L722.19 188.79L811.21 188.79L906.42 292.41L908.55 294.44L910.92 296.17L912.19 296.92L913.50 297.58L916.24 298.64L919.10 299.34L920.56 299.54L923.49 299.67L924.96 299.59L927.87 299.13L929.29 298.77L932.05 297.76L933.38 297.12L935.89 295.59L937.06 294.71L938.18 293.75L940.21 291.62L941.12 290.46L942.69 287.98L943.93 285.31L944.81 282.51L945.11 281.07L945.43 278.15L945.36 275.21L945.18 273.75L944.54 270.88L943.53 268.12L942.17 265.51L941.36 264.28L939.52 261.99L868.05 184.22L874.37 181.93L876.00 181.26L881.12 178.89L882.70 178.09L887.62 175.33L889.13 174.41L893.82 171.27L895.25 170.23L899.69 166.74L901.03 165.59L905.18 161.76L906.42 160.51L910.26 156.36L911.40 155.02L914.90 150.59L915.94 149.16L919.07 144.46L920.00 142.96L922.76 138.03L923.56 136.46L925.92 131.33L926.60 129.70L928.55 124.40L929.10 122.72L930.63 117.29L931.04 115.57L932.14 110.03L932.42 108.29L933.08 102.68L933.22 100.92L933.44 95.28L933.44 93.51L933.22 87.87L933.08 86.11L932.42 80.50L932.14 78.76L931.04 73.22L930.63 71.51L929.10 66.07L928.55 64.39L926.60 59.09L925.92 57.46L923.56 52.34L922.76 50.76L920.00 45.84L919.07 44.33L915.94 39.64L914.90 38.21L911.40 33.77L910.26 32.43L906.42 28.28L905.18 27.04L901.03 23.20L899.69 22.06L895.25 18.56L893.82 17.52L889.13 14.39L887.62 13.46L882.70 10.70L881.12 9.90L876.00 7.54L874.37 6.86L869.07 4.91L867.39 4.36L861.95 2.83L860.24 2.42L854.70 1.32L852.96 1.04L847.35 0.38L845.59 0.24L839.06 0.00L698.24 0.05L696.78 0.19L693.90 0.77L691.11 1.71L689.77 2.32L688.48 3.01L686.03 4.64L683.82 6.58L682.82 7.66L681.88 8.79L680.25 11.24L679.56 12.53L678.43 15.25L678.00 16.66L677.43 19.54L677.24 22.48ZM722.19 44.95L838.62 44.95L842.94 45.12L846.80 45.58L850.60 46.33L854.34 47.39L857.98 48.73L861.50 50.36L864.89 52.25L868.12 54.41L871.16 56.81L874.01 59.45L876.65 62.30L879.05 65.34L881.21 68.57L883.10 71.96L884.73 75.48L886.07 79.12L887.13 82.86L887.88 86.66L888.34 90.52L888.49 94.40L888.34 98.28L887.88 102.13L887.13 105.94L886.07 109.67L884.73 113.31L883.10 116.84L881.21 120.22L879.05 123.45L876.65 126.50L874.01 129.35L871.16 131.98L868.12 134.39L864.89 136.54L861.50 138.44L857.98 140.06L854.34 141.41L850.60 142.46L846.80 143.22L842.94 143.67L838.62 143.84L722.19 143.84Z" fill="currentColor"/><path d="M996.41 106.84L996.39 185.17L996.57 191.60L996.79 194.89L997.25 199.41L997.70 202.68L998.47 207.16L999.32 211.15L1000.44 215.56L1001.36 218.72L1002.52 222.30L1003.63 225.40L1005.32 229.62L1006.65 232.64L1008.63 236.73L1010.55 240.33L1012.43 243.59L1014.16 246.39L1017.15 250.81L1019.09 253.47L1021.41 256.43L1024.03 259.56L1026.55 262.36L1028.83 264.73L1032.67 268.44L1035.12 270.63L1038.01 273.05L1041.22 275.56L1044.26 277.78L1046.99 279.63L1051.51 282.45L1054.37 284.09L1057.69 285.86L1061.36 287.64L1064.80 289.18L1067.85 290.42L1072.55 292.13L1074.80 292.87L1078.53 293.87L1083.78 294.85L1087.62 295.26L1091.48 295.41L1095.34 295.30L1097.71 295.11L1102.99 294.33L1106.75 293.47L1109.04 292.82L1144.50 281.41L1146.41 280.86L1148.29 280.54L1151.23 280.49L1210.50 283.04L1213.14 283.08L1216.41 282.98L1220.08 282.73L1226.33 281.96L1229.51 281.42L1233.27 280.65L1237.15 279.70L1240.85 278.65L1243.92 277.66L1248.69 275.89L1201.39 237.65L1152.76 235.57L1147.19 235.57L1143.06 235.89L1140.53 236.23L1136.47 237.02L1131.86 238.27L1095.11 250.05L1093.35 250.37L1092.47 250.44L1090.69 250.40L1088.93 250.14L1086.87 249.52L1082.72 247.95L1080.00 246.74L1078.45 245.98L1074.33 243.72L1070.37 241.18L1066.60 238.37L1063.03 235.30L1059.69 231.99L1057.70 229.77L1054.76 226.10L1052.08 222.24L1049.67 218.19L1047.56 213.99L1045.74 209.66L1044.23 205.20L1043.03 200.65L1042.16 196.03L1041.60 191.36L1041.34 184.97L1041.34 108.73L1041.60 102.61L1042.14 98.25L1042.98 93.94L1044.13 89.70L1045.58 85.56L1047.32 81.52L1048.50 79.18L1050.69 75.37L1053.15 71.73L1055.86 68.28L1058.81 65.02L1061.99 61.99L1065.37 59.19L1068.95 56.64L1072.70 54.36L1076.60 52.34L1080.64 50.62L1082.30 50.00L1084.79 49.18L1089.04 48.04L1090.78 47.67L1093.10 47.42L1139.95 49.31L1141.69 49.61L1142.90 49.95L1179.37 61.34L1183.12 62.39L1187.07 63.24L1191.08 63.82L1192.63 63.97L1196.67 64.16L1199.78 64.13L1235.26 62.60L1237.42 62.64L1239.19 62.91L1240.42 63.23L1243.63 64.36L1245.37 65.10L1248.13 66.49L1251.76 68.75L1254.22 70.61L1256.53 72.65L1258.68 74.87L1259.91 76.30L1261.77 78.76L1263.44 81.35L1265.42 85.15L1266.59 88.01L1267.20 89.79L1267.79 92.26L1267.96 94.01L1267.95 95.26L1266.22 140.03L1266.19 143.71L1266.46 148.86L1268.69 172.91L1269.04 178.53L1269.04 180.83L1268.84 184.81L1268.36 188.78L1267.91 191.24L1305.24 221.42L1307.31 216.40L1308.60 212.78L1309.80 208.97L1310.82 205.27L1311.56 202.13L1312.32 198.37L1313.26 192.14L1313.60 188.93L1313.87 185.11L1314.00 181.11L1313.88 174.82L1313.57 170.16L1311.25 145.07L1311.14 143.23L1311.15 141.39L1312.88 96.63L1312.87 92.07L1312.60 88.25L1312.07 84.46L1311.30 80.71L1310.50 77.72L1308.72 72.34L1306.59 67.10L1304.98 63.69L1302.28 58.72L1299.92 54.93L1296.65 50.31L1294.31 47.35L1291.95 44.63L1289.96 42.50L1285.89 38.57L1282.50 35.67L1280.21 33.87L1277.29 31.75L1272.54 28.68L1269.26 26.81L1264.20 24.28L1260.10 22.53L1254.77 20.62L1249.84 19.24L1246.03 18.46L1242.18 17.93L1238.31 17.66L1233.68 17.67L1198.99 19.18L1197.05 19.20L1195.19 19.02L1192.41 18.32L1155.95 6.93L1152.98 6.10L1147.78 5.02L1143.98 4.54L1141.63 4.36L1095.90 2.49L1090.89 2.51L1086.69 2.85L1081.74 3.64L1078.44 4.36L1074.34 5.41L1071.10 6.36L1067.84 7.44L1063.92 8.89L1060.01 10.51L1056.94 11.92L1053.16 13.82L1050.20 15.44L1046.56 17.61L1043.72 19.44L1040.25 21.85L1037.55 23.88L1034.88 26.03L1032.31 28.23L1029.20 31.09L1026.80 33.47L1023.90 36.55L1021.67 39.09L1019.00 42.37L1016.49 45.72L1014.08 49.20L1012.26 52.04L1010.11 55.69L1008.50 58.66L1006.97 61.72L1005.55 64.79L1003.91 68.69L1002.71 71.85L1001.36 75.86L1000.18 79.87L999.15 83.97L998.44 87.28L997.70 91.44L997.23 94.79L996.80 99.00L996.57 102.37Z" fill="var(--lr,#ff1a1a)"/><path d="M1307.40 302.17L1309.80 303.86L1311.08 304.59L1312.41 305.23L1315.16 306.25L1318.03 306.89L1319.49 307.07L1322.43 307.15L1323.90 307.04L1325.35 306.84L1328.21 306.15L1330.96 305.09L1332.27 304.43L1334.76 302.86L1337.02 300.98L1338.05 299.93L1339.90 297.65L1340.70 296.42L1341.43 295.14L1342.62 292.45L1343.46 289.63L1343.73 288.19L1343.91 286.73L1343.99 283.79L1343.88 282.32L1343.38 279.43L1342.99 278.01L1341.94 275.26L1340.53 272.68L1338.80 270.31L1337.82 269.21L1335.66 267.21L1193.64 152.45L1191.13 150.92L1189.81 150.27L1187.05 149.26L1184.18 148.61L1182.72 148.43L1179.79 148.36L1176.86 148.67L1175.42 148.96L1174.00 149.35L1171.26 150.41L1168.68 151.82L1167.46 152.64L1165.20 154.52L1163.21 156.68L1162.32 157.86L1161.51 159.09L1160.15 161.69L1159.59 163.05L1158.76 165.87L1158.30 168.77L1158.22 170.24L1158.23 171.71L1158.54 174.64L1159.23 177.50L1159.71 178.88L1160.94 181.55L1161.69 182.82L1162.51 184.04L1164.39 186.30L1166.55 188.29Z" fill="var(--lr,#ff1a1a)"/></svg></a><nav class="nav" aria-label="Main"><div class="lk"><a href="../#looks">Looks</a><a href="../app/">Phone app</a><a href="../help/">Help</a><a href="../news/">News</a><a href="https://discord.gg/gwgTDgt5Qh" rel="noopener">Discord</a></div><a class="tab" href="../install/">Install</a><button class="mb" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></nav></div></header>
+<main class="page">
+<div class="in"><h1>For tinkerers</h1><p class="lead">What the G2 sends, and how to build TORQ into a G2 Master with a data wire. You don't need any of this for the regular G2.</p></div>
+<section class="sec guide white" id="guide"><div class="in">
+  <h2>Build it with a wire</h2>
+  <p class="lead">For TORQ 0.16 on the G2 Master Version C, or any G2 where you tap the data wire. Ten steps from parts on the table to a working dash on the handlebar. Take your time on step 2: measuring before connecting is what keeps the ESP32 alive.</p>
+  <div class="tip">On the regular G2 the handlebar junction board (marked <code>06.PCBA.00075</code>) has a <strong>Main Ctrl</strong> plug with <code>TX</code> and <code>RX</code> to the controller, and a red <strong>Displ</strong> plug with <code>DIN</code> and <code>CLK</code> to the screen. Tap the TX and RX pins. The plug also carries <code>+15V</code> and <code>BAT</code>: never connect those to an ESP32 pin.</div>
+  <div class="warn"><b>Before you start.</b> You are working on a 48 V battery that can deliver very high current. Turn the scooter off, never let bare wires touch, and fuse your power tap. Opening the scooter may affect the warranty.</div>
+  <div class="gwrap">
+    <aside class="toc"><h4>Steps</h4><ol id="toc"></ol></aside>
+    <div id="steps">
+
+<article class="step" id="s-parts" data-t="Parts and tools">
+  <div class="sh"><span class="num">1</span><h3>Get the parts and tools</h3></div>
+  <p>Everything here is cheap and easy to find on AliExpress, Kjell or Elfa. Prices are rough guides.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 330" aria-label="Parts laid out on a table">
+      <rect x="20" y="30" width="170" height="125" rx="10" fill="#f2c230"/><rect x="34" y="42" width="142" height="100" rx="4" fill="#111"/><text class="c" x="105" y="185">CYD board</text>
+      <rect x="230" y="55" width="130" height="80" rx="6" fill="#2a6fd6"/><circle cx="330" cy="80" r="11" fill="#f2f2f2"/><path d="M325 80h10" stroke="#555" stroke-width="2.5"/><rect x="242" y="70" width="34" height="34" rx="4" fill="#1b1b1b"/><g fill="#d8b23a"><rect x="236" y="120" width="8" height="10"/><rect x="250" y="120" width="8" height="10"/><rect x="334" y="120" width="8" height="10"/><rect x="348" y="120" width="8" height="10"/></g><text class="c" x="295" y="185">Buck converter</text>
+      <g id="res"><path d="M400 95h24" stroke="#999" stroke-width="3"/><rect x="424" y="84" width="52" height="22" rx="10" fill="#e6c79a"/><rect x="434" y="84" width="5" height="22" fill="#7b3f00"/><rect x="445" y="84" width="5" height="22" fill="#111"/><rect x="456" y="84" width="5" height="22" fill="#f2c230"/><path d="M476 95h24" stroke="#999" stroke-width="3"/></g>
+      <use href="#res" y="34"/><use href="#res" y="-34"/>
+      <text class="c" x="450" y="185">Resistors</text>
+      <rect x="540" y="60" width="80" height="44" rx="10" fill="#1b1b1b"/><rect x="556" y="72" width="48" height="20" rx="3" fill="#e6e6e6"/><path d="M530 82h10M620 82h10" stroke="#c0392b" stroke-width="4"/><text class="c" x="580" y="185">Fuse holder</text>
+      <rect x="20" y="215" width="150" height="90" rx="14" fill="#f39c12"/><rect x="36" y="228" width="118" height="34" rx="4" fill="#cfe3c8"/><text x="95" y="252" class="c" style="font-family:ui-monospace,monospace;font-size:18px">53.8</text><circle cx="95" cy="285" r="12" fill="#333"/><text class="c" x="95" y="325" style="display:none"></text>
+      <path d="M170 250c40 0 40 40 80 40" fill="none" stroke="#e5372b" stroke-width="4"/><path d="M170 270c30 0 50 30 70 30" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+      <text x="260" y="262">Multimeter</text>
+      <rect x="400" y="225" width="70" height="60" rx="8" fill="#ddd" stroke="#999"/><rect x="408" y="233" width="54" height="44" rx="4" fill="#bbb" opacity=".5"/><text x="485" y="262">Case</text>
+      <path d="M560 225v70" stroke="#e5372b" stroke-width="5"/><path d="M576 225v70" stroke="#1a1a1a" stroke-width="5"/><path d="M592 225v70" stroke="#ff7a1a" stroke-width="5"/><path d="M608 225v70" stroke="#2f7df6" stroke-width="5"/><text class="c" x="584" y="320">Wires</text>
+    </svg><figcaption>The kit. The CYD usually ships with JST 1.25 mm cables that fit its connectors.</figcaption></figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Part</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>ESP32-2432S028</td><td>"Cheap Yellow Display", 2.8", about 150 kr</td></tr>
+        <tr><td>Buck converter</td><td>Input rated 60 V or more (12–80 V types), output 5 V, 1 A</td></tr>
+        <tr><td>Fuse 1 A</td><td>Inline holder, goes right at the battery tap</td></tr>
+        <tr><td>Resistors</td><td>100k, 4.7k, 2× 10k, 2× 20k (¼ W)</td></tr>
+        <tr><td>Wire</td><td>0.25–0.5 mm², red, black, orange, blue, green</td></tr>
+        <tr><td>Small parts</td><td>Heat-shrink, solder splices or T-taps, zip ties</td></tr>
+        <tr><td>Case</td><td>IP65 box with a clear lid, handlebar mount</td></tr>
+        <tr><td>Tools</td><td>Multimeter, soldering iron, wire stripper, USB cable, a computer</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</article>
+
+<article class="step" id="s-find" data-t="Find the wires">
+  <div class="sh"><span class="num">2</span><h3>Find the right wires with a multimeter</h3></div>
+  <p>The stock display connects to the controller through a multi-pin cable running down the stem. Wire colours differ between batches, so <strong>measure every pin and write it down</strong>. Unplug the connector, and back-probe or use thin needles so you don't damage the seals.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 360" aria-label="Probing the display connector with a multimeter">
+      <rect x="60" y="70" width="240" height="170" rx="40" fill="#2b2b2b"/><rect x="80" y="90" width="200" height="130" rx="30" fill="#1a1a1a"/>
+      <g id="pins"></g>
+      <rect x="400" y="60" width="200" height="250" rx="20" fill="#f39c12"/><rect x="420" y="80" width="160" height="70" rx="6" fill="#cfe3c8"/><text id="mm" x="500" y="128" class="c" style="font:600 34px ui-monospace,monospace;stroke:none">53.8</text>
+      <circle cx="500" cy="220" r="34" fill="#333"/><path d="M500 220l18-22" stroke="#f2f2f2" stroke-width="5" stroke-linecap="round"/><text class="c" x="500" y="292" style="stroke:none;fill:#3a2a00;font-size:15px">V DC</text>
+      <path id="probeR" d="M440 300C380 340 260 320 152 150" fill="none" stroke="#e5372b" stroke-width="5"/>
+      <path d="M560 300c20 40-80 50-140 40H40" fill="none" stroke="#1a1a1a" stroke-width="5"/>
+      <text x="30" y="335" class="m">black probe on battery −</text>
+      <text x="70" y="40">Connector face (pins numbered)</text>
+    </svg><figcaption>Red probe on one pin at a time, black probe on battery negative. Scooter switched on.</figcaption></figure>
+    <div>
+      <div class="scroll"><table>
+        <thead><tr><th>You measure</th><th>It is</th></tr></thead>
+        <tbody>
+          <tr><td>0 V, beeps to battery −</td><td>Ground (GND)</td></tr>
+          <tr><td>42–54.6 V, also when off</td><td>Battery+, always on</td></tr>
+          <tr><td>42–54.6 V only when on</td><td>Switched battery+: use this for power</td></tr>
+          <tr><td>Flickers ~2–5 V</td><td>A data line (there are usually two)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tip">To tell the two data lines apart: unplug the stock display. The line that keeps flickering comes from the controller (controller to display). The other goes quiet.<br>Some G2 controllers only wake up with the display connected; then sort them out in sniffer mode in step 8 instead.</div>
+      <div class="warn"><b>Write down the max voltage on each data line.</b> If it's above 3.3 V you need the divider in step 3. Never guess.</div>
+    </div>
+  </div>
+</article>
+
+<article class="step" id="s-div" data-t="Voltage dividers">
+  <div class="sh"><span class="num">3</span><h3>Build the voltage dividers</h3></div>
+  <p>ESP32 pins take 3.3 V at most. Three small dividers bring the scooter's voltages down: one for each data line, one to read the battery. Solder them on a piece of perfboard or in-line under heat-shrink.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 380" aria-label="Divider schematics">
+      <text x="20" y="34" style="font-weight:700">Data line (make two)</text>
+      <circle cx="40" cy="90" r="6" fill="var(--org)"/><text x="20" y="72" class="m">from scooter, 5 V</text>
+      <path d="M46 90h40" stroke="var(--org)" stroke-width="4"/>
+      <path d="M86 90l8-12 12 24 12-24 12 24 12-24 12 24 8-12" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="112" y="130" class="c">10k</text>
+      <path d="M162 90h90" stroke="var(--org)" stroke-width="4"/><circle cx="200" cy="90" r="6" fill="var(--ink)"/>
+      <path d="M200 96v20l-12 8 24 12-24 12 24 12-24 12 12 8v20" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="228" y="150">20k</text>
+      <path d="M180 200h40M188 210h24M196 220h8" stroke="var(--ink)" stroke-width="3"/><text x="226" y="214" class="m">GND</text>
+      <circle cx="258" cy="90" r="6" fill="var(--yeld)"/><text x="270" y="84">to ESP32</text><text x="270" y="108" class="m">max 3.3 V</text>
+      <text x="20" y="262" class="m">5 V × 20k ÷ (10k + 20k) = 3.33 V</text>
+      <line x1="330" y1="20" x2="330" y2="360" stroke="var(--line)" stroke-width="2"/>
+      <text x="360" y="34" style="font-weight:700">Battery sense</text>
+      <circle cx="372" cy="90" r="6" fill="var(--red)"/><text x="360" y="72" class="m">switched B+, 54.6 V</text>
+      <path d="M378 90h20" stroke="var(--red)" stroke-width="4"/>
+      <path d="M398 90l8-12 12 24 12-24 12 24 12-24 12 24 8-12" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="424" y="130" class="c">100k</text>
+      <path d="M474 90h70" stroke="var(--grn)" stroke-width="4"/><circle cx="510" cy="90" r="6" fill="var(--ink)"/>
+      <path d="M510 96v20l-12 8 24 12-24 12 24 12-24 12 12 8v20" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="538" y="150">4.7k</text>
+      <path d="M490 200h40M498 210h24M506 220h8" stroke="var(--ink)" stroke-width="3"/><text x="536" y="214" class="m">GND</text>
+      <circle cx="550" cy="90" r="6" fill="var(--yeld)"/><text x="560" y="72">IO35</text>
+      <text x="360" y="262" class="m">54.6 V × 4.7k ÷ 104.7k = 2.45 V</text>
+      <rect x="20" y="292" width="600" height="64" rx="12" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="40" y="320">Order matters: the small resistor always goes to GND,</text>
+      <text x="40" y="344">the big one to the scooter side.</text>
+    </svg><figcaption>Left: one of two identical data-line dividers. Right: the battery divider for IO35.</figcaption></figure>
+    <div>
+      <ol class="do">
+        <li>Make two data dividers: 10k in series from the scooter wire, 20k from the junction to GND.</li>
+        <li>Make the battery divider: 100k from switched B+, 4.7k from the junction to GND.</li>
+        <li>Test each one before it touches the ESP32: feed it the real voltage and measure the junction. It must read under 3.3 V.</li>
+        <li>Insulate everything with heat-shrink. These sit on a vibrating scooter.</li>
+      </ol>
+      <div class="tip">If your data lines measured 3.3 V or less in step 2, you can skip the two data dividers and use a single 1k series resistor for protection.</div>
+    </div>
+  </div>
+</article>
+
+<article class="step" id="s-power" data-t="Power supply">
+  <div class="sh"><span class="num">4</span><h3>Set up the power supply</h3></div>
+  <p>The CYD needs 5 V. A buck converter turns the battery's 42–54.6 V into 5 V. Use the <strong>switched</strong> battery wire from step 2, so the screen turns off with the scooter and doesn't drain the battery.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 300" aria-label="Buck converter wiring and adjustment">
+      <circle cx="40" cy="80" r="7" fill="var(--red)"/><text x="20" y="56" class="m">switched B+</text>
+      <path d="M47 80h50" stroke="var(--red)" stroke-width="5"/>
+      <rect x="97" y="64" width="80" height="32" rx="8" fill="#1b1b1b"/><rect x="111" y="72" width="52" height="16" rx="3" fill="#e6e6e6"/><text class="c" x="137" y="124">1 A fuse</text>
+      <path d="M177 80h70" stroke="var(--red)" stroke-width="5"/>
+      <circle cx="40" cy="200" r="7" fill="var(--blk)"/><text x="20" y="236" class="m">battery −</text>
+      <path d="M47 200h200" stroke="var(--blk)" stroke-width="5"/>
+      <rect x="247" y="40" width="170" height="200" rx="10" fill="#2a6fd6"/>
+      <text x="262" y="86" style="fill:#fff;stroke:none;font-size:15px">IN+</text><text x="262" y="206" style="fill:#fff;stroke:none;font-size:15px">IN−</text>
+      <text x="362" y="86" style="fill:#fff;stroke:none;font-size:15px">OUT+</text><text x="362" y="206" style="fill:#fff;stroke:none;font-size:15px">OUT−</text>
+      <circle cx="332" cy="140" r="20" fill="#f2f2f2"/><path d="M320 140h24" stroke="#444" stroke-width="4"/>
+      <path d="M300 110a40 40 0 0 1 64 0" fill="none" stroke="var(--yel)" stroke-width="3"/><path d="M360 100l6 12-13 1" fill="none" stroke="var(--yel)" stroke-width="3"/>
+      <path d="M417 80h80" stroke="var(--pur)" stroke-width="5"/><path d="M417 200h80" stroke="var(--blk)" stroke-width="5"/>
+      <rect x="497" y="70" width="120" height="150" rx="14" fill="#f39c12"/><rect x="510" y="84" width="94" height="44" rx="4" fill="#cfe3c8"/><text class="c" x="557" y="116" style="font:600 24px ui-monospace,monospace;stroke:none">5.02</text>
+      <text class="c" x="557" y="250">Set to 5.0 V first</text>
+      <text class="c" x="332" y="280" class="m">turn the trimmer screw</text>
+    </svg><figcaption>Adjust the output with the multimeter BEFORE the CYD is connected. Many modules ship set to 12 V or more.</figcaption></figure>
+    <ol class="do">
+      <li>Splice the fuse holder onto the switched B+ wire, as close to the tap as you can.</li>
+      <li>Fuse output to <code>IN+</code>, battery − to <code>IN−</code>.</li>
+      <li>Switch the scooter on, measure <code>OUT+</code> / <code>OUT−</code> and turn the trimmer until it reads 5.0 V.</li>
+      <li>Switch off. Only now connect <code>OUT+</code> to the CYD's <code>VIN</code> and <code>OUT−</code> to its <code>GND</code> (step 5).</li>
+    </ol>
+  </div>
+</article>
+
+<article class="step" id="s-board" data-t="Connect the board">
+  <div class="sh"><span class="num">5</span><h3>Connect to the CYD's connectors</h3></div>
+  <p>The back of the CYD has small 4-pin JST connectors. TORQ uses three of them. Pin order and positions vary between board versions, so <strong>check the printed labels on your board</strong> and match by name, not by position.</p>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 400" aria-label="Back of the CYD with connectors and wires">
+      <rect x="150" y="40" width="340" height="250" rx="14" fill="#f2c230"/>
+      <rect x="290" y="120" width="70" height="70" rx="6" fill="#222"/><text class="c" x="325" y="215" style="stroke:none;fill:#4a3c0a;font-size:14px">ESP32</text>
+      <rect x="380" y="240" width="40" height="30" rx="4" fill="#bbb"/><text class="c" x="400" y="232" style="stroke:none;fill:#4a3c0a;font-size:13px">USB</text>
+      <g id="conns"></g>
+      <text x="620" y="360" class="m" style="text-anchor:end">match by printed name</text>
+    </svg><figcaption>Back of the board, simplified. Your connectors may sit elsewhere, but they carry these names.</figcaption></figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Connector · pin</th><th>Wire to</th></tr></thead>
+      <tbody>
+        <tr><td>P1 · VIN</td><td><span style="color:var(--pur)">●</span> Buck OUT+ (5 V)</td></tr>
+        <tr><td>P1 · GND</td><td>● Buck OUT− and battery −</td></tr>
+        <tr><td>CN1 · IO22</td><td><span style="color:var(--org)">●</span> Divider from controller → display line</td></tr>
+        <tr><td>CN1 · IO27</td><td><span style="color:var(--blu)">●</span> Divider from display → controller line (optional, not read yet)</td></tr>
+        <tr><td>P3 · IO35</td><td><span style="color:var(--grn)">●</span> Battery divider junction</td></tr>
+        <tr><td>P3 · GND</td><td>● Divider grounds</td></tr>
+        <tr><td>P1 · TX, RX</td><td>Leave empty (used by USB)</td></tr>
+        <tr><td>CN1 · 3V3</td><td>Leave empty</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="warn"><b>No TX wire to the scooter.</b> The firmware sets no transmit pins, and you should never connect any CYD output to the scooter's data lines. Listening only.</div>
+</article>
+
+<article class="step" id="s-all" data-t="Full wiring">
+  <div class="sh"><span class="num">6</span><h3>The complete wiring</h3></div>
+  <p>All of it in one picture. The stock display stays plugged in and works exactly as before. TORQ taps in alongside it.</p>
+  <figure class="ill" style="margin-top:20px"><div class="scroll"><svg viewBox="0 0 900 430" style="min-width:640px" aria-label="Complete wiring diagram">
+    <rect x="20" y="40" width="160" height="90" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text class="c" x="100" y="80" style="font-weight:700">Battery</text><text class="c m" x="100" y="104">48 V, 13S</text>
+    <rect x="330" y="40" width="190" height="90" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text class="c" x="425" y="80" style="font-weight:700">Controller</text><text class="c m" x="425" y="104">in the deck</text>
+    <rect x="700" y="40" width="180" height="90" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text class="c" x="790" y="80" style="font-weight:700">Stock display</text><text class="c m" x="790" y="104">throttle, brake</text>
+    <path d="M180 70h150M180 100h150" stroke="var(--red)" stroke-width="6"/><path d="M180 100h150" stroke="var(--blk)" stroke-width="6"/>
+    <path d="M520 60h180" stroke="var(--red)" stroke-width="3.5"/><path d="M520 75h180" stroke="var(--blk)" stroke-width="3.5"/><path d="M520 95h180" stroke="var(--org)" stroke-width="3.5"/><path d="M520 112h180" stroke="var(--blu)" stroke-width="3.5"/>
+    <text class="c m" x="610" y="35">display cable</text>
+    <circle cx="560" cy="60" r="5" fill="var(--ink)"/><circle cx="580" cy="75" r="5" fill="var(--ink)"/><circle cx="620" cy="95" r="5" fill="var(--ink)"/><circle cx="650" cy="112" r="5" fill="var(--ink)"/>
+    <path d="M560 60v130H300" fill="none" stroke="var(--red)" stroke-width="3.5"/>
+    <rect x="236" y="176" width="64" height="28" rx="6" fill="#1b1b1b"/><text class="c" x="268" y="230" class="m">fuse</text>
+    <path d="M236 190h-36v60" fill="none" stroke="var(--red)" stroke-width="3.5"/>
+    <rect x="150" y="250" width="110" height="70" rx="8" fill="#2a6fd6"/><text class="c" x="205" y="291" style="fill:#fff;stroke:none">Buck 5 V</text>
+    <path d="M580 75v100M580 175H130v110h20" fill="none" stroke="var(--blk)" stroke-width="3.5"/>
+    <path d="M260 270h170" stroke="var(--pur)" stroke-width="3.5"/><path d="M260 300h170" stroke="var(--blk)" stroke-width="3.5"/>
+    <path d="M620 95v150" stroke="var(--org)" stroke-width="3.5"/><rect x="604" y="245" width="32" height="40" rx="5" fill="var(--bg)" stroke="var(--org)" stroke-width="2"/><text class="c" x="620" y="270" style="font-size:12px">R</text>
+    <path d="M650 112v133" stroke="var(--blu)" stroke-width="3.5"/><rect x="634" y="245" width="32" height="40" rx="5" fill="var(--bg)" stroke="var(--blu)" stroke-width="2"/><text class="c" x="650" y="270" style="font-size:12px">R</text>
+    <path d="M620 285v40H610M650 285v55H610" fill="none" stroke="var(--org)" stroke-width="3.5"/><path d="M650 285v55H610" fill="none" stroke="var(--blu)" stroke-width="3.5"/>
+    <circle cx="380" cy="190" r="5" fill="var(--ink)"/><path d="M380 190v30" stroke="var(--red)" stroke-width="3.5"/><rect x="364" y="220" width="32" height="40" rx="5" fill="var(--bg)" stroke="var(--grn)" stroke-width="2"/><text class="c" x="380" y="245" style="font-size:12px">R</text>
+    <path d="M380 260v95H430" fill="none" stroke="var(--grn)" stroke-width="3.5"/>
+    <rect x="430" y="250" width="180" height="140" rx="12" fill="#f2c230" stroke="#121211" stroke-width="2"/>
+    <text class="c" x="520" y="290" style="fill:#121211;stroke:none;font-weight:700">CYD</text>
+    <text x="440" y="276" style="fill:#121211;stroke:none;font-size:13px">VIN</text><text x="440" y="306" style="fill:#121211;stroke:none;font-size:13px">GND</text>
+    <text x="558" y="330" style="fill:#121211;stroke:none;font-size:13px">IO22</text><text x="558" y="345" style="fill:#121211;stroke:none;font-size:13px">IO27</text><text x="440" y="360" style="fill:#121211;stroke:none;font-size:13px">IO35</text>
+    <text x="680" y="270" style="font-size:14px">R = divider from step 3</text>
+  </svg></div>
+  <div class="legend"><span><i style="background:var(--red)"></i>Battery +</span><span><i style="background:var(--blk)"></i>Ground</span><span><i style="background:var(--pur)"></i>5 V</span><span><i style="background:var(--org)"></i>Controller → display data</span><span><i style="background:var(--blu)"></i>Display → controller data</span><span><i style="background:var(--grn)"></i>Battery sense</span></div>
+  </figure>
+  <div class="tip">Splice into the display cable with solder joints and heat-shrink, or with a short adapter cable that plugs between the two halves of the connector. The adapter keeps the scooter's own wiring untouched and lets you remove everything later.</div>
+</article>
+
+<article class="step" id="s-flash" data-t="Install and flash">
+  <div class="sh"><span class="num">7</span><h3>Install the software and flash</h3></div>
+  <p>Do this on your desk with only the USB cable connected. Not wired to the scooter yet.</p>
+  <div class="cols">
+    <div>
+      <ol class="do">
+        <li>Install <strong>VS Code</strong> and the <strong>PlatformIO</strong> extension.</li>
+        <li>If your computer doesn't see the board, install the <strong>CH340</strong> USB driver.</li>
+        <li>Open the <code>kukirin-g2-dash</code> folder in VS Code.</li>
+        <li>Click the arrow (Upload) in the blue status bar, or run the commands on the right.</li>
+        <li>The screen shows a demo ride. Tap BOOT to see the stats page.</li>
+      </ol>
+      <div class="tip">Board with two USB ports (micro-USB and USB-C)? It has an ST7789 display: upload with <code>pio run -e cyd2usb -t upload</code>. Colours still off? Change <strong>SCREEN</strong> in the settings.</div>
+    </div>
+    <div>
+<pre class="term"><span class="d"># in the project folder</span>
+<span class="k">pio</span> run -t upload
+<span class="k">pio</span> device monitor
+
+<span class="g"># TORQ dashboard ready.</span>
+<span class="g"># Commands: mode dash|sniff|demo, b &lt;baud&gt;</span></pre>
+    </div>
+  </div>
+</article>
+
+<article class="step" id="s-sniff" data-t="Capture the protocol">
+  <div class="sh"><span class="num">8</span><h3>Capture the scooter's data</h3></div>
+  <p>Now connect everything from step 6, with the laptop still on USB. Lift the rear wheel off the ground (or ride very slowly on a closed, safe area with a helper holding the laptop).</p>
+  <div class="cols">
+    <div>
+      <ol class="do">
+        <li>Type <code>mode sniff</code> in the serial monitor.</li>
+        <li>Stop it, and start logging to a file: <code>pio device monitor | tee ride.log</code></li>
+        <li>Lines should appear constantly, marked <code>C&gt;</code> (controller) and <code>D&gt;</code> (display).</li>
+        <li>Junk or nothing? Try each speed: <code>b 1200</code>, <code>b 2400</code>, <code>b 4800</code>, <code>b 9600</code>, <code>b 19200</code>. The right one gives short lines that repeat the same pattern.</li>
+        <li>Record 10 s standing still, then slowly increase speed to about 15 km/h, hold, and slow back down to 0.</li>
+      </ol>
+    </div>
+<pre class="term"><span class="d"># example of what good data looks like</span>
+<span class="k">mode sniff</span>
+<span class="k">b 9600</span>
+<span class="g"># baud 9600</span>
+10512 C&gt; 3a 1a 00 00 4e 02 00 1c
+10530 D&gt; 3a 0d 01 05 00 00 4d
+10612 C&gt; 3a 1a 00 00 4e 02 00 1c
+10630 D&gt; 3a 0d 01 05 00 00 4d
+24713 C&gt; 3a 1a 00 <span class="k">52</span> 4e 02 00 4e
+24813 C&gt; 3a 1a 00 <span class="k">61</span> 4e 02 00 5d
+<span class="d"># bytes that rise with speed are what you want</span></pre>
+  </div>
+  <p class="tip" style="max-width:none">The bytes above are an illustration of the format, not the real G2 protocol. Yours will look different.</p>
+</article>
+
+<article class="step" id="s-analyse" data-t="Find speed bytes">
+  <div class="sh"><span class="num">9</span><h3>Find the speed and fill in config.h</h3></div>
+  <p>The analyser groups the frames, checks for a checksum, and lists which bytes change. Speed is a byte (or pair) that is constant when standing still and rises and falls smoothly with your ride.</p>
+  <div class="cols">
+<pre class="term"><span class="k">python3</span> tools/analyze_log.py ride.log
+
+<span class="g">--group "C 3a 08"  count 412  checksum: 8-bit sum</span>
+   byte  0: min  58 max  58  const
+   byte  1: min  26 max  26  const
+   byte  2: min   0 max   0  const
+   byte  3: min   0 max 148  <span class="k">96 values</span>
+   byte  4: min  78 max  78  const
+   ...
+<span class="k">python3</span> tools/analyze_log.py ride.log \
+   --group "C 3a 08" --byte 3</pre>
+<pre class="term"><span class="d">// src/config.h, filled in from the example</span>
+<span class="k">#define</span> PROTO_BAUD       9600
+<span class="k">#define</span> PROTO_HEADER     0x3a
+<span class="k">#define</span> PROTO_FRAME_LEN  8
+<span class="k">#define</span> PROTO_CHECKSUM   2   <span class="d">// 8-bit sum</span>
+<span class="k">#define</span> SPEED_OFFSET     3
+<span class="k">#define</span> SPEED_BYTES      1
+<span class="k">#define</span> SPEED_KIND       0
+<span class="k">#define</span> SPEED_SCALE      0.1f <span class="d">// tune it</span></pre>
+  </div>
+  <ol class="do" style="margin-top:20px">
+    <li>Pick the group from the controller (<code>C</code>) with the most frames.</li>
+    <li>Look for the byte with many values that follows your speed in <code>--byte</code> output.</li>
+    <li>Fill in <code>config.h</code>, upload, and send <code>mode dash</code>.</li>
+    <li>Calibrate: ride at a steady speed next to the stock display (or a GPS app) and adjust <code>SPEED_SCALE</code> until they match. If the number falls as you speed up, set <code>SPEED_KIND 1</code> (it's wheel period, not speed) and measure <code>WHEEL_CIRCUMFERENCE_M</code>.</li>
+    <li>Calibrate the battery: compare with a multimeter on the battery and adjust <code>BATT_CALIBRATION</code>.</li>
+  </ol>
+  <div class="tip">Stuck? Send the <code>ride.log</code> file and the analyser output for help working out the protocol.</div>
+</article>
+
+<article class="step" id="s-mount" data-t="Mount it">
+  <div class="sh"><span class="num">10</span><h3>Mount it and do a final check</h3></div>
+  <div class="cols">
+    <figure class="ill"><svg viewBox="0 0 640 330" aria-label="Case mounted on the handlebar">
+      <rect x="20" y="70" width="600" height="34" rx="17" fill="#3a3a3a"/><rect x="20" y="70" width="600" height="10" rx="5" fill="#5a5a5a"/>
+      <rect x="290" y="104" width="60" height="226" fill="#3a3a3a"/>
+      <rect x="40" y="62" width="70" height="50" rx="14" fill="#1b1b1b"/><rect x="530" y="62" width="70" height="50" rx="14" fill="#1b1b1b"/>
+      <rect x="380" y="20" width="150" height="40" rx="8" fill="#222"/><text class="c" x="455" y="45" style="fill:#ddd;stroke:none;font-size:13px">stock display</text>
+      <rect x="140" y="10" width="140" height="110" rx="12" fill="#d8d8d8" stroke="#999" stroke-width="2"/><rect x="150" y="20" width="120" height="90" rx="6" fill="#f2c230"/><rect x="160" y="28" width="100" height="74" rx="3" fill="#0b0b0b"/><text class="c" x="210" y="80" style="fill:#fff;stroke:none;font:700 34px 'Inter Tight'">24</text>
+      <rect x="196" y="66" width="28" height="44" fill="#999" opacity=".001"/>
+      <path d="M210 120v40c0 40 80 20 80 70v60" fill="none" stroke="#1a1a1a" stroke-width="7"/>
+      <path d="M210 160c0 30 -30 40 -10 60" fill="none" stroke="#1a1a1a" stroke-width="0"/>
+      <g stroke="var(--yel)" stroke-width="5"><path d="M282 200h20M282 260h20"/></g>
+      <text x="40" y="200">drip loop: lowest point</text><text x="40" y="224">below the case</text>
+      <text x="360" y="230">zip ties, not too tight</text><text x="360" y="254">on the stem</text>
+    </svg><figcaption>Cable leaves the case downwards with a drip loop, so water runs off instead of in.</figcaption></figure>
+    <div>
+      <ol class="do">
+        <li>Put the CYD and buck converter in the IP65 case. Foam pads stop rattling.</li>
+        <li>Seal the cable entry with a gland or silicone.</li>
+        <li>Mount where it doesn't block the stock display, throttle or brake lever.</li>
+        <li>Follow the existing cable route down the stem. Leave slack where the stem folds.</li>
+      </ol>
+      <h4 style="font-size:20px;margin-top:22px">Final check</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="c1"><label for="c1">Throttle, brake and lights work exactly as before</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Screen turns off with the scooter</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">No wire can rub through when the stem folds</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Speed matches the stock display</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Fuse fitted at the battery tap</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">All joints insulated with heat-shrink</label></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+    </div>
+  </div>
+</div></section>
+<section class="sec guide" id="bluetooth"><div class="in">
+  <h2>How it talks to the G2</h2>
+  <p class="lead">The cheapest way in for a G2 with Bluetooth. The scooter sends its data on Bluetooth service <code>FFF0</code>, characteristic <code>FFF2</code>, about three times a second. The CYD subscribes to it and shows what comes in.</p>
+  <div class="cols" style="margin-top:28px">
+    <figure class="ill"><svg viewBox="0 0 640 300" aria-label="CYD connecting to the scooter over Bluetooth">
+      <rect x="20" y="70" width="190" height="140" rx="12" fill="#f2c230"/><rect x="34" y="82" width="162" height="116" rx="4" fill="#0b0b0b"/>
+      <text x="48" y="104" style="fill:#2fd36a;stroke:none;font-size:13px;font-weight:600">Connected</text>
+      <text x="115" y="160" class="c" style="fill:#fff;stroke:none;font-size:46px;font-weight:600;font-family:Outfit">25</text>
+      <text x="48" y="186" style="fill:#8a8a8a;stroke:none;font-family:ui-monospace,monospace;font-size:11px">27 22 82 17 36 15 ..</text>
+      <g fill="none" stroke="var(--blu)" stroke-width="4" stroke-linecap="round"><path d="M250 120a40 40 0 0 1 0 40"/><path d="M272 104a64 64 0 0 1 0 72"/><path d="M294 88a88 88 0 0 1 0 104"/></g>
+      <g fill="none" stroke="var(--blu)" stroke-width="4" stroke-linecap="round"><path d="M390 160a40 40 0 0 1 0-40"/><path d="M368 176a64 64 0 0 1 0-72"/><path d="M346 192a88 88 0 0 1 0-104"/></g>
+      <text class="c" x="320" y="236">FFF0</text>
+      <rect x="420" y="96" width="200" height="22" rx="11" fill="#3a3a3a"/><rect x="505" y="118" width="30" height="160" fill="#3a3a3a"/>
+      <rect x="470" y="60" width="90" height="34" rx="6" fill="#1d1d1d"/><text class="c" x="515" y="82" style="fill:#ddd;stroke:none;font-size:13px">G2 display</text>
+      <text class="c" x="520" y="296" class="m">Kukirin G2</text>
+      <rect x="560" y="170" width="54" height="96" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M572 200l30 36M602 200l-30 36" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+      <text class="c" x="587" y="160" style="font-size:14px">app closed</text>
+    </svg><figcaption>One connection at a time: close other apps connected to the scooter so the CYD can connect.</figcaption></figure>
+    <div>
+      <ol class="do">
+        <li>Install TORQ with the button in <a href="../install/">Install</a>.</li>
+        <li>Close any other app connected to the scooter completely. The scooter takes one connection at a time.</li>
+        <li>Switch the scooter on. The CYD finds it within a few seconds.</li>
+        <li>Check the speed against the stock display on a short ride.</li>
+        <li>Not found? Install TORQ 0.16, send <code>mode ble</code> over USB serial to list nearby devices, then pick yours with <code>ble aa:bb:cc:dd:ee:ff</code>. TORQ 2.0 remembers the scooter you picked.</li>
+      </ol>
+      <div class="tip">The CYD only writes to the scooter (characteristic <code>FFF1</code>) when you change the riding mode or the app's 20 km/h limit on the screen. It sends the same commands as the KuKirin app and never goes above the factory speeds.</div>
+    </div>
+  </div>
+<pre class="term"><span class="d"># real G2 messages on FFF2 at about 25 km/h (values little-endian)</span>
+<span class="k">27 22 82 17</span> <span class="g">2C 15</span> 53 00 00 00 <span class="g">11 02</span> <span class="g">19 00</span> 74 07 19 00 <span class="g">42</span> 00
+<span class="d">            54.20 V      529 rpm 25 km/h          flags: 0x02 motor on</span>
+<span class="k">F2 B0 11 1C 50</span> 60 00 B4 15 1B 12 00 19 09 02 00 00 42 00 00
+<span class="d"># the second message repeats RPM, motor load and flags</span></pre>
+  <div class="scroll" style="margin-top:18px"><table>
+    <thead><tr><th>Bytes</th><th>Meaning</th><th>How we know</th></tr></thead>
+    <tbody>
+      <tr><td>4–5</td><td>Battery voltage, 0.01 V</td><td>54.3 V at rest, sags to 53.8 V at full throttle</td></tr>
+      <tr><td>6–7</td><td>Motor load</td><td>Drops to 0 the instant the throttle is released</td></tr>
+      <tr><td>10–11</td><td>Wheel RPM</td><td>529 rpm on a 10" wheel is 25 km/h</td></tr>
+      <tr><td>12–13</td><td>Speed, km/h</td><td>55 here showed 55 on the stock display</td></tr>
+      <tr><td>18, bit 0x08</td><td>Headlight on</td><td>Toggles when the light is switched</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);margin-top:18px">For mounting on the scooter the CYD still needs 5 V. The board's <code>+15V</code> line with a tiny 5 V converter (10–20 kr) is the cheapest option, once you've measured that it can supply enough current.</p>
+</div></section>
+</main>
+<footer><div class="in"><svg class="fl" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 308"><path d="M248.70 44.90L250.16 44.76L253.05 44.19L255.83 43.24L258.47 41.94L259.72 41.16L260.91 40.31L263.12 38.37L265.06 36.16L265.92 34.96L266.70 33.71L268.00 31.08L268.51 29.70L269.27 26.86L269.51 25.41L269.71 22.48L269.51 19.54L269.27 18.09L268.51 15.25L268.00 13.87L266.70 11.24L265.92 9.99L264.13 7.66L263.12 6.58L260.91 4.64L258.47 3.01L257.17 2.32L254.46 1.19L251.62 0.43L250.16 0.19L247.23 0.00L21.01 0.05L18.09 0.43L15.25 1.19L12.53 2.32L9.99 3.79L7.66 5.58L5.58 7.66L3.79 9.99L2.32 12.53L1.71 13.87L0.77 16.66L0.19 19.54L0.00 22.48L0.19 25.41L0.77 28.29L1.71 31.08L2.32 32.42L3.79 34.96L4.64 36.16L6.58 38.37L8.79 40.31L9.99 41.16L12.53 42.63L15.25 43.76L16.66 44.19L19.54 44.76L22.48 44.95L112.38 44.95L112.43 278.67L112.81 281.58L113.57 284.42L114.70 287.14L116.17 289.69L117.96 292.02L120.03 294.10L122.37 295.89L124.91 297.36L127.63 298.48L129.04 298.91L131.92 299.48L134.85 299.67L137.79 299.48L140.67 298.91L143.45 297.96L146.09 296.66L148.54 295.03L150.75 293.09L152.68 290.88L153.54 289.69L155.01 287.14L156.14 284.42L156.90 281.58L157.14 280.13L157.33 277.20L157.33 44.95Z" fill="currentColor"/><path d="M476.47 299.67L485.53 299.39L495.30 298.48L506.42 296.64L514.54 294.75L523.93 291.95L534.48 287.98L543.39 283.89L550.75 279.96L560.32 274.00L568.26 268.25L574.70 262.97L582.93 255.26L589.60 248.07L594.89 241.63L601.45 232.46L606.59 224.11L611.17 215.44L615.17 206.49L618.11 198.69L621.38 187.90L623.27 179.79L624.92 170.12L626.02 158.90L626.29 150.57L626.02 140.77L624.92 129.55L623.27 119.89L621.38 111.77L618.11 100.98L614.61 91.82L611.17 84.23L606.59 75.56L601.45 67.21L594.89 58.05L589.60 51.60L582.93 44.41L574.70 36.71L568.26 31.42L560.32 25.67L550.75 19.72L542.08 15.14L534.48 11.70L523.93 7.73L514.54 4.93L506.42 3.03L495.30 1.20L485.53 0.28L477.20 0.01L469.74 0.01L461.41 0.28L450.19 1.39L441.97 2.75L432.41 4.93L421.62 8.20L412.46 11.70L404.87 15.14L394.93 20.45L386.63 25.67L379.85 30.53L371.14 37.68L364.01 44.41L358.32 50.50L351.16 59.21L346.31 65.99L341.09 74.29L335.78 84.23L331.77 93.18L328.84 100.98L325.57 111.77L323.39 121.33L322.03 129.55L320.92 140.77L320.65 149.10L320.92 158.90L322.03 170.12L323.39 178.35L325.57 187.90L328.84 198.69L331.77 206.49L335.78 215.44L341.09 225.39L346.31 233.69L351.16 240.46L358.32 249.18L364.01 255.26L371.14 262.00L379.85 269.15L387.85 274.82L394.93 279.22L404.87 284.54L412.46 287.98L421.62 291.47L432.41 294.75L440.53 296.64L450.19 298.28L461.41 299.39L469.74 299.66ZM476.10 254.72L470.84 254.72L463.62 254.49L456.79 253.81L450.02 252.70L443.33 251.14L436.77 249.15L430.34 246.73L424.09 243.90L418.04 240.66L412.21 237.04L406.63 233.04L401.33 228.69L396.32 223.99L391.63 218.99L387.27 213.68L383.28 208.10L379.65 202.27L376.42 196.22L373.59 189.97L371.17 183.55L369.18 176.98L367.62 170.30L366.50 163.53L365.83 156.70L365.60 149.84L365.83 142.98L366.50 136.15L367.62 129.38L369.18 122.69L371.17 116.13L373.59 109.70L376.42 103.45L379.65 97.40L383.28 91.57L387.27 85.99L391.63 80.69L396.32 75.68L401.33 70.99L406.63 66.63L412.21 62.64L418.04 59.01L424.09 55.78L430.34 52.95L436.77 50.53L443.33 48.54L450.02 46.98L456.79 45.86L463.62 45.19L470.84 44.95L476.10 44.95L483.33 45.19L490.16 45.86L496.93 46.98L503.61 48.54L510.18 50.53L516.60 52.95L522.85 55.78L528.91 59.01L534.73 62.64L540.31 66.63L545.62 70.99L550.63 75.68L555.32 80.69L559.67 85.99L563.67 91.57L567.29 97.40L570.53 103.45L573.36 109.70L575.78 116.13L577.77 122.69L579.33 129.38L580.45 136.15L581.12 142.98L581.34 149.84L581.12 156.70L580.45 163.53L579.33 170.30L577.77 176.98L575.78 183.55L573.36 189.97L570.53 196.22L567.29 202.27L563.67 208.10L559.67 213.68L555.32 218.99L550.63 223.99L545.62 228.69L540.31 233.04L534.73 237.04L528.91 240.66L522.85 243.90L516.60 246.73L510.18 249.15L503.61 251.14L496.93 252.70L490.16 253.81L483.33 254.49Z" fill="currentColor"/><path d="M677.24 277.20L677.43 280.13L678.00 283.02L678.43 284.42L679.56 287.14L680.25 288.44L681.88 290.88L683.82 293.09L686.03 295.03L687.23 295.89L688.48 296.66L691.11 297.96L693.90 298.91L696.78 299.48L699.71 299.67L701.18 299.63L702.65 299.48L705.53 298.91L708.32 297.96L710.95 296.66L712.20 295.89L714.53 294.10L715.61 293.09L717.55 290.88L719.18 288.44L719.87 287.14L721.00 284.42L721.42 283.02L722.00 280.13L722.19 277.20L722.19 188.79L811.21 188.79L906.42 292.41L908.55 294.44L910.92 296.17L912.19 296.92L913.50 297.58L916.24 298.64L919.10 299.34L920.56 299.54L923.49 299.67L924.96 299.59L927.87 299.13L929.29 298.77L932.05 297.76L933.38 297.12L935.89 295.59L937.06 294.71L938.18 293.75L940.21 291.62L941.12 290.46L942.69 287.98L943.93 285.31L944.81 282.51L945.11 281.07L945.43 278.15L945.36 275.21L945.18 273.75L944.54 270.88L943.53 268.12L942.17 265.51L941.36 264.28L939.52 261.99L868.05 184.22L874.37 181.93L876.00 181.26L881.12 178.89L882.70 178.09L887.62 175.33L889.13 174.41L893.82 171.27L895.25 170.23L899.69 166.74L901.03 165.59L905.18 161.76L906.42 160.51L910.26 156.36L911.40 155.02L914.90 150.59L915.94 149.16L919.07 144.46L920.00 142.96L922.76 138.03L923.56 136.46L925.92 131.33L926.60 129.70L928.55 124.40L929.10 122.72L930.63 117.29L931.04 115.57L932.14 110.03L932.42 108.29L933.08 102.68L933.22 100.92L933.44 95.28L933.44 93.51L933.22 87.87L933.08 86.11L932.42 80.50L932.14 78.76L931.04 73.22L930.63 71.51L929.10 66.07L928.55 64.39L926.60 59.09L925.92 57.46L923.56 52.34L922.76 50.76L920.00 45.84L919.07 44.33L915.94 39.64L914.90 38.21L911.40 33.77L910.26 32.43L906.42 28.28L905.18 27.04L901.03 23.20L899.69 22.06L895.25 18.56L893.82 17.52L889.13 14.39L887.62 13.46L882.70 10.70L881.12 9.90L876.00 7.54L874.37 6.86L869.07 4.91L867.39 4.36L861.95 2.83L860.24 2.42L854.70 1.32L852.96 1.04L847.35 0.38L845.59 0.24L839.06 0.00L698.24 0.05L696.78 0.19L693.90 0.77L691.11 1.71L689.77 2.32L688.48 3.01L686.03 4.64L683.82 6.58L682.82 7.66L681.88 8.79L680.25 11.24L679.56 12.53L678.43 15.25L678.00 16.66L677.43 19.54L677.24 22.48ZM722.19 44.95L838.62 44.95L842.94 45.12L846.80 45.58L850.60 46.33L854.34 47.39L857.98 48.73L861.50 50.36L864.89 52.25L868.12 54.41L871.16 56.81L874.01 59.45L876.65 62.30L879.05 65.34L881.21 68.57L883.10 71.96L884.73 75.48L886.07 79.12L887.13 82.86L887.88 86.66L888.34 90.52L888.49 94.40L888.34 98.28L887.88 102.13L887.13 105.94L886.07 109.67L884.73 113.31L883.10 116.84L881.21 120.22L879.05 123.45L876.65 126.50L874.01 129.35L871.16 131.98L868.12 134.39L864.89 136.54L861.50 138.44L857.98 140.06L854.34 141.41L850.60 142.46L846.80 143.22L842.94 143.67L838.62 143.84L722.19 143.84Z" fill="currentColor"/><path d="M996.41 106.84L996.39 185.17L996.57 191.60L996.79 194.89L997.25 199.41L997.70 202.68L998.47 207.16L999.32 211.15L1000.44 215.56L1001.36 218.72L1002.52 222.30L1003.63 225.40L1005.32 229.62L1006.65 232.64L1008.63 236.73L1010.55 240.33L1012.43 243.59L1014.16 246.39L1017.15 250.81L1019.09 253.47L1021.41 256.43L1024.03 259.56L1026.55 262.36L1028.83 264.73L1032.67 268.44L1035.12 270.63L1038.01 273.05L1041.22 275.56L1044.26 277.78L1046.99 279.63L1051.51 282.45L1054.37 284.09L1057.69 285.86L1061.36 287.64L1064.80 289.18L1067.85 290.42L1072.55 292.13L1074.80 292.87L1078.53 293.87L1083.78 294.85L1087.62 295.26L1091.48 295.41L1095.34 295.30L1097.71 295.11L1102.99 294.33L1106.75 293.47L1109.04 292.82L1144.50 281.41L1146.41 280.86L1148.29 280.54L1151.23 280.49L1210.50 283.04L1213.14 283.08L1216.41 282.98L1220.08 282.73L1226.33 281.96L1229.51 281.42L1233.27 280.65L1237.15 279.70L1240.85 278.65L1243.92 277.66L1248.69 275.89L1201.39 237.65L1152.76 235.57L1147.19 235.57L1143.06 235.89L1140.53 236.23L1136.47 237.02L1131.86 238.27L1095.11 250.05L1093.35 250.37L1092.47 250.44L1090.69 250.40L1088.93 250.14L1086.87 249.52L1082.72 247.95L1080.00 246.74L1078.45 245.98L1074.33 243.72L1070.37 241.18L1066.60 238.37L1063.03 235.30L1059.69 231.99L1057.70 229.77L1054.76 226.10L1052.08 222.24L1049.67 218.19L1047.56 213.99L1045.74 209.66L1044.23 205.20L1043.03 200.65L1042.16 196.03L1041.60 191.36L1041.34 184.97L1041.34 108.73L1041.60 102.61L1042.14 98.25L1042.98 93.94L1044.13 89.70L1045.58 85.56L1047.32 81.52L1048.50 79.18L1050.69 75.37L1053.15 71.73L1055.86 68.28L1058.81 65.02L1061.99 61.99L1065.37 59.19L1068.95 56.64L1072.70 54.36L1076.60 52.34L1080.64 50.62L1082.30 50.00L1084.79 49.18L1089.04 48.04L1090.78 47.67L1093.10 47.42L1139.95 49.31L1141.69 49.61L1142.90 49.95L1179.37 61.34L1183.12 62.39L1187.07 63.24L1191.08 63.82L1192.63 63.97L1196.67 64.16L1199.78 64.13L1235.26 62.60L1237.42 62.64L1239.19 62.91L1240.42 63.23L1243.63 64.36L1245.37 65.10L1248.13 66.49L1251.76 68.75L1254.22 70.61L1256.53 72.65L1258.68 74.87L1259.91 76.30L1261.77 78.76L1263.44 81.35L1265.42 85.15L1266.59 88.01L1267.20 89.79L1267.79 92.26L1267.96 94.01L1267.95 95.26L1266.22 140.03L1266.19 143.71L1266.46 148.86L1268.69 172.91L1269.04 178.53L1269.04 180.83L1268.84 184.81L1268.36 188.78L1267.91 191.24L1305.24 221.42L1307.31 216.40L1308.60 212.78L1309.80 208.97L1310.82 205.27L1311.56 202.13L1312.32 198.37L1313.26 192.14L1313.60 188.93L1313.87 185.11L1314.00 181.11L1313.88 174.82L1313.57 170.16L1311.25 145.07L1311.14 143.23L1311.15 141.39L1312.88 96.63L1312.87 92.07L1312.60 88.25L1312.07 84.46L1311.30 80.71L1310.50 77.72L1308.72 72.34L1306.59 67.10L1304.98 63.69L1302.28 58.72L1299.92 54.93L1296.65 50.31L1294.31 47.35L1291.95 44.63L1289.96 42.50L1285.89 38.57L1282.50 35.67L1280.21 33.87L1277.29 31.75L1272.54 28.68L1269.26 26.81L1264.20 24.28L1260.10 22.53L1254.77 20.62L1249.84 19.24L1246.03 18.46L1242.18 17.93L1238.31 17.66L1233.68 17.67L1198.99 19.18L1197.05 19.20L1195.19 19.02L1192.41 18.32L1155.95 6.93L1152.98 6.10L1147.78 5.02L1143.98 4.54L1141.63 4.36L1095.90 2.49L1090.89 2.51L1086.69 2.85L1081.74 3.64L1078.44 4.36L1074.34 5.41L1071.10 6.36L1067.84 7.44L1063.92 8.89L1060.01 10.51L1056.94 11.92L1053.16 13.82L1050.20 15.44L1046.56 17.61L1043.72 19.44L1040.25 21.85L1037.55 23.88L1034.88 26.03L1032.31 28.23L1029.20 31.09L1026.80 33.47L1023.90 36.55L1021.67 39.09L1019.00 42.37L1016.49 45.72L1014.08 49.20L1012.26 52.04L1010.11 55.69L1008.50 58.66L1006.97 61.72L1005.55 64.79L1003.91 68.69L1002.71 71.85L1001.36 75.86L1000.18 79.87L999.15 83.97L998.44 87.28L997.70 91.44L997.23 94.79L996.80 99.00L996.57 102.37Z" fill="#ff1a1a"/><path d="M1307.40 302.17L1309.80 303.86L1311.08 304.59L1312.41 305.23L1315.16 306.25L1318.03 306.89L1319.49 307.07L1322.43 307.15L1323.90 307.04L1325.35 306.84L1328.21 306.15L1330.96 305.09L1332.27 304.43L1334.76 302.86L1337.02 300.98L1338.05 299.93L1339.90 297.65L1340.70 296.42L1341.43 295.14L1342.62 292.45L1343.46 289.63L1343.73 288.19L1343.91 286.73L1343.99 283.79L1343.88 282.32L1343.38 279.43L1342.99 278.01L1341.94 275.26L1340.53 272.68L1338.80 270.31L1337.82 269.21L1335.66 267.21L1193.64 152.45L1191.13 150.92L1189.81 150.27L1187.05 149.26L1184.18 148.61L1182.72 148.43L1179.79 148.36L1176.86 148.67L1175.42 148.96L1174.00 149.35L1171.26 150.41L1168.68 151.82L1167.46 152.64L1165.20 154.52L1163.21 156.68L1162.32 157.86L1161.51 159.09L1160.15 161.69L1159.59 163.05L1158.76 165.87L1158.30 168.77L1158.22 170.24L1158.23 171.71L1158.54 174.64L1159.23 177.50L1159.71 178.88L1160.94 181.55L1161.69 182.82L1162.51 184.04L1164.39 186.30L1166.55 188.29Z" fill="#ff1a1a"/></svg><div class="cols"><div><a href="../install/">Install or update</a><a href="../help/">Help</a><a href="../guide/">Wired guide</a></div><div><a href="../app/">TORQ Ride</a><a href="../lab/">TORQ Lab</a><a href="../silverstar/">Silverstar V1</a></div><div><a href="../news/">News</a><a href="https://github.com/OfficialTiltedDEV/TORQ" rel="noopener">GitHub</a><a href="https://discord.gg/gwgTDgt5Qh" rel="noopener">Discord</a></div></div><small>TORQ is an independent hobby project. It isn't made, approved or supported by Kukirin. Keep your eyes on the road, and follow the rules where you ride.</small></div></footer>
+<script src="../site.js?v=2"></script><script src="guide.js?v=2"></script>
+</body>
+</html>
