@@ -3,9 +3,9 @@
 A free dash for the Kukirin G2 electric scooter, on a 150 kr touch screen.
 **[Try it live and install it](https://officialtilteddev.github.io/TORQ/)**
 
-![The six looks of TORQ 2.0](news/img/2.0.0-six.webp)
+![The seven looks of TORQ 2.0](news/img/2.2.0-looks.webp)
 
-**TORQ 2.0** (beta) is a new system with six looks: Flood, Drive, X-ray, Blocks, Halo and Arcade.
+**TORQ 2.0** (beta) is a new system with seven looks: Flood, Drive, X-ray, Blocks, Halo, Arcade and TV.
 TORQ 0.16, the version before, is still in the installer. See [what's new](https://officialtilteddev.github.io/TORQ/news/).
 
 # The website

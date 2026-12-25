@@ -56,7 +56,7 @@ footer{font-size:13px;color:#6c6c78}
   <p class="sub">TORQ, Silverstar edition. Your logo plays after the intro every time the scooter starts.</p>
   <p class="lbl">Version</p>
   <div class="pick look" role="radiogroup" aria-label="Dashboard design" id="look">
-    <button type="button" role="radio" aria-checked="true" data-v="-v2" class="wide"><img src="look-v2.png" alt="TORQ 2.0 with the Drive look"><b>TORQ 2.0 <em>NEW</em></b><span>Six looks, with your own scooter in Drive and your logo after the intro</span></button>
+    <button type="button" role="radio" aria-checked="true" data-v="-v2" class="wide"><img src="look-v2.png" alt="TORQ 2.0 with the Drive look"><b>TORQ 2.0 <em>NEW</em></b><span>Seven looks, with your own scooter in Drive and your logo after the intro</span></button>
     <button type="button" role="radio" aria-checked="false" data-v="-modern"><img src="look-modern.png" alt="Modern Silverstar dashboard"><b>0.16 Modern</b><span>Hairline gauge, chrome numbers, glass cards</span></button>
     <button type="button" role="radio" aria-checked="false" data-v=""><img src="look-classic.png" alt="Classic TORQ needle gauge in silver"><b>0.16 Classic</b><span>The TORQ needle gauge, in silver</span></button>
   </div>
@@ -72,18 +72,19 @@ footer{font-size:13px;color:#6c6c78}
   </esp-web-install-button>
   <p class="warn" id="noserial" hidden>This browser can't install firmware. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
   <ul>
-    <li data-for="2"><b>New in 2.1.0: pick your scooter.</b> Tap the message on the ride page, or open Settings, System, <b>Bluetooth</b>. Your G2 is at the top of the list. Tap it to connect.</li>
-    <li data-for="2"><b>Six looks.</b> It starts with Drive. Hold the ride page to see the others, swipe, and tap the one you want.</li>
+    <li data-for="2"><b>New in 2.2.0: the TV look.</b> Race against your own last rides, with every kilometre as a lap. Hold the ride page, swipe until you see TV, and tap it. Your three letters and your colour are under <b>Setup</b>.</li>
+    <li data-for="2"><b>Pick your scooter.</b> Tap the message on the ride page, or open Settings, System, <b>Bluetooth</b>. Your G2 is at the top of the list. Tap it to connect.</li>
+    <li data-for="2"><b>Seven looks.</b> It starts with Drive. Hold the ride page to see the others, swipe, and tap the one you want.</li>
     <li data-for="1" hidden><b>Both 0.16 designs are in both versions.</b> The choice above is what the screen starts on. Switch any time: hold the screen for 1 second, then <b>SPEEDOMETER</b> → <b>Silverstar</b> (modern), <b>Warp</b>, Needle, Digital or Arc.</li>
     <li data-for="1" hidden><b>Already installed?</b> Your saved settings are kept, so after updating, pick <b>Silverstar</b> under SPEEDOMETER to see the modern dash. For Classic, set <b>COLOUR</b> to <b>Silver</b>.</li>
-    <li><b>Update without a cable:</b> <a id="dlbin" href="../firmware/torq-2.1.0-beta-silverstar.bin" download>download the update file</a> for the choices above, even on your iPhone. On a screen with 0.16: hold for 1 second, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> in Safari and choose the file. On 2.0 it's under Settings, System, Update.</li>
+    <li><b>Update without a cable:</b> <a id="dlbin" href="../firmware/torq-2.2.0-beta-silverstar.bin" download>download the update file</a> for the choices above, even on your iPhone. On a screen with 0.16: hold for 1 second, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> in Safari and choose the file. On 2.0 it's under Settings, System, Update.</li>
     <li><b>With an SD card</b> (FAT32, up to 32 GB, in the slot on the back): copy the update file to the card and switch on. It installs by itself. Every ride is also saved in the <b>rides</b> folder.</li>
     <li><b>Changing between 2.0 and 0.16?</b> Your odometer and saved scooter come along, and each version keeps its own settings.</li>
     <li><b>Updating later?</b> Use this page again, not the main site, or the logo goes away. Choose <em>No</em> when it asks to erase, to keep your odometer.</li>
     <li><b>Taps in the wrong place, or odd colours?</b> Hold the <b>BOOT</b> button on the back for 6 seconds and tap the marks. After that it asks if the colours match.</li>
     <li><b>Still restarts by itself?</b> Look at <b>Last start</b>: 2.0 shows it under Settings, System, About, and 0.16 on the Bluetooth check page.</li>
   </ul>
-  <footer>Versions 2.1.0-beta and 0.16.1-beta · <a href="../">TORQ</a></footer>
+  <footer>Versions 2.2.0-beta and 0.16.1-beta · <a href="../">TORQ</a></footer>
 </main>
 <script type="module" src="../vendor/esp-web-tools/install-button.js"></script>
 <script>
@@ -96,7 +97,7 @@ footer{font-size:13px;color:#6c6c78}
     bs.forEach(function (x) { x.addEventListener("click", function () {
       bs.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); });
       pick[id] = x.dataset.v; ib.setAttribute("manifest", "../firmware/manifest-silverstar" + pick.look + pick.board + ".json");
-      var two = pick.look === "-v2"; document.getElementById("dlbin").href = "../firmware/torq-" + (two ? "2.1.0-beta-silverstar" : "0.16.1-beta-silverstar" + pick.look) + pick.board + ".bin";
+      var two = pick.look === "-v2"; document.getElementById("dlbin").href = "../firmware/torq-" + (two ? "2.2.0-beta-silverstar" : "0.16.1-beta-silverstar" + pick.look) + pick.board + ".bin";
       document.querySelectorAll("[data-for]").forEach(function (e) { e.hidden = (e.dataset.for === "2") !== two; });
     }); });
   });

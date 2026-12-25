@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="TORQ 2.0: a free dashboard with six looks for the Kukirin G2 electric scooter. Install it on a 150 kr ESP32 touch screen straight from your browser.">
+<meta name="description" content="TORQ 2.0: a free dashboard with seven looks for the Kukirin G2 electric scooter. Install it on a 150 kr ESP32 touch screen straight from your browser.">
 <meta name="theme-color" content="#060608">
-<meta property="og:title" content="TORQ 2.0: six dashes for your Kukirin G2">
-<meta property="og:description" content="Free firmware for a 150 kr touch screen. Six looks, speed, battery, power and your last rides, over Bluetooth. Try it live in your browser.">
+<meta property="og:title" content="TORQ 2.0: seven dashes for your Kukirin G2">
+<meta property="og:description" content="Free firmware for a 150 kr touch screen. Seven looks, speed, battery, power and your last rides, over Bluetooth. Try it live in your browser.">
 <meta property="og:image" content="https://officialtilteddev.github.io/TORQ/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,8 +17,8 @@
 <style>
 /* VOICE hardware project in a motorsport voice: the same look as the TORQ intro and video
    IDEA a pit-lane spec sheet at night: black, one red, italic type that leans forward like the logo
-   PICTURE the screen in a black case on a red glow, running TORQ 2.0 live; its six looks under it
-   COLOUR near-black ground, white ink, TORQ red #ff1a1a leads, the six looks bring the other colours
+   PICTURE the screen in a black case on a red glow, running TORQ 2.0 live; its seven looks under it
+   COLOUR near-black ground, white ink, TORQ red #ff1a1a leads, the seven looks bring the other colours
    TYPE Inter Tight black italic (display, like the video captions) + Inter + JetBrains Mono
    (customer site: install, help and contact first; build guides last for tinkerers)
    LAYOUT hero: logo and title left, live device right on a red glow; phone: one column, device under the title */
@@ -49,7 +49,7 @@ nav.top .bar{display:flex;align-items:center;justify-content:space-between;gap:1
 @media(max-width:939px){.hero{padding-top:22px}.hero .in .logo{display:none}.hero h1{margin-top:14px}.hero h1::after{margin-top:14px!important}}
 .chip{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
 .chip b{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px var(--grn)}
-.hero h1{font-size:clamp(44px,6vw,80px);margin-top:22px}
+.hero h1{font-size:clamp(42px,5.1vw,70px);margin-top:22px}
 .hero .logo{display:block;width:min(340px,80%);height:auto;margin-bottom:22px}
 .hero p{font-size:19px;color:var(--mut);max-width:36ch;margin:18px 0 26px}
 .hero .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -66,9 +66,9 @@ nav.top .bar{display:flex;align-items:center;justify-content:space-between;gap:1
 .stage .ctl output{font:600 13px "JetBrains Mono",monospace;min-width:7ch}
 .dhint{font-size:13.5px;color:var(--mut);text-align:center;margin:12px auto 0;max-width:52ch;line-height:1.5}
 .case{position:relative;max-width:660px;margin:0 auto;padding:4.4%;border-radius:clamp(20px,5.6vw,36px);background:radial-gradient(circle at 2.6% 3.4%,#474a53 0 .5%,#050607 .62% .78%,transparent .9%),radial-gradient(circle at 97.4% 3.4%,#474a53 0 .5%,#050607 .62% .78%,transparent .9%),radial-gradient(circle at 2.6% 96.6%,#474a53 0 .5%,#050607 .62% .78%,transparent .9%),radial-gradient(circle at 97.4% 96.6%,#474a53 0 .5%,#050607 .62% .78%,transparent .9%),linear-gradient(165deg,#31343c,#191b20 38%,#0d0e11);box-shadow:inset 0 1.5px 0 #ffffff3d,inset 0 -2px 3px #000000b0,0 0 0 1px #00000090,0 34px 44px -22px #000}
-.case canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:5px;background:#000 url(torq2/drive-ride.webp) center/100% 100%;box-shadow:0 0 0 4px #000,0 0 0 5px #ffffff17;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:660px;margin:22px auto 0}
-@media(min-width:560px){.looks{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.case canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:5px;background:#000 url(torq2/tv-ride.webp) center/100% 100%;box-shadow:0 0 0 4px #000,0 0 0 5px #ffffff17;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:700px;margin:22px auto 0}
+@media(min-width:560px){.looks{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .looks button{border:0;background:transparent;color:var(--mut);padding:0;cursor:pointer;display:grid;gap:6px;font:600 13px Inter,sans-serif}
 .looks img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:6px;box-shadow:0 0 0 1px #ffffff1c;transition:box-shadow .15s,transform .2s}
 .looks button:hover img{transform:translateY(-2px)}
@@ -82,6 +82,8 @@ nav.top .bar{display:flex;align-items:center;justify-content:space-between;gap:1
 .lk .big,.lk .sm img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:8px;background:#000;box-shadow:0 0 0 1px #ffffff1a}
 .lk .sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .lk .sm img{border-radius:5px}
+.lk h3 em{font:600 12px Inter,sans-serif;letter-spacing:0;color:#fff;background:#d40f0f;border-radius:4px;padding:3px 7px;vertical-align:6px;margin-left:4px}
+@media(min-width:720px){.lk.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px 28px}.lk.wide .big{grid-row:1/3}.lk.wide .t{align-self:end}.lk.wide .t h3{margin-top:0;font-size:36px}.lk.wide .t p{font-size:17px}.lk.wide .sm{margin:0;align-self:start;order:2}}
 .vnote{font-size:14px;color:#ffd9b8;background:#2a1606;border:1px solid #5a3110;padding:11px 14px;margin:0 0 16px;text-align:left}
 .blab{font-size:13px;color:var(--mut);text-align:left;margin:0 0 6px}
 
@@ -381,12 +383,12 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <path d="M1110.00 296.00 L1262.00 296.00 L1252.00 336.00 L1100.00 336.00Z" fill="#ff1a1a"/>
 <path d="M472.00 364.00 L1324.00 364.00 L1312.00 380.80 L460.00 380.80Z" fill="#ff1a1a"/>
 </svg>
-    <span class="chip"><b></b>Free · Beta</span><a class="newb" href="news/#v2-1-0"><em>New in 2.1: the Bluetooth page</em> →</a>
-    <h1><span class="l l1">TORQ 2.0</span> <span class="l l2">Six dashes for your Kukirin G2</span></h1>
+    <span class="chip"><b></b>Free · Beta</span><a class="newb" href="news/#v2-2-0"><em>New in 2.2: the TV look</em> →</a>
+    <h1><span class="l l1">TORQ 2.0</span> <span class="l l2">Seven dashes for your Kukirin G2</span></h1>
   </div>
   <div class="stage" id="stage">
     <div class="tilt" id="tilt"><div class="case"><canvas id="dash" width="960" height="720" role="img" aria-label="TORQ 2.0 running live on a made-up ride. The buttons below control it."></canvas></div><i class="glare"></i></div>
-    <div class="looks" role="group" aria-label="Looks"><button type="button" data-l="0" aria-pressed="false"><img src="torq2/flood-t.webp" alt="" width="160" height="120">Flood</button><button type="button" data-l="1" aria-pressed="true"><img src="torq2/drive-t.webp" alt="" width="160" height="120">Drive</button><button type="button" data-l="2" aria-pressed="false"><img src="torq2/xray-t.webp" alt="" width="160" height="120">X-ray</button><button type="button" data-l="3" aria-pressed="false"><img src="torq2/blocks-t.webp" alt="" width="160" height="120">Blocks</button><button type="button" data-l="4" aria-pressed="false"><img src="torq2/halo-t.webp" alt="" width="160" height="120">Halo</button><button type="button" data-l="5" aria-pressed="false"><img src="torq2/arcade-t.webp" alt="" width="160" height="120">Arcade</button></div>
+    <div class="looks" role="group" aria-label="Looks"><button type="button" data-l="6" aria-pressed="true"><img src="torq2/tv-t.webp" alt="" width="160" height="120">TV</button><button type="button" data-l="0" aria-pressed="false"><img src="torq2/flood-t.webp" alt="" width="160" height="120">Flood</button><button type="button" data-l="1" aria-pressed="false"><img src="torq2/drive-t.webp" alt="" width="160" height="120">Drive</button><button type="button" data-l="2" aria-pressed="false"><img src="torq2/xray-t.webp" alt="" width="160" height="120">X-ray</button><button type="button" data-l="3" aria-pressed="false"><img src="torq2/blocks-t.webp" alt="" width="160" height="120">Blocks</button><button type="button" data-l="4" aria-pressed="false"><img src="torq2/halo-t.webp" alt="" width="160" height="120">Halo</button><button type="button" data-l="5" aria-pressed="false"><img src="torq2/arcade-t.webp" alt="" width="160" height="120">Arcade</button></div>
     <div class="ctl">
       <button type="button" id="dmenu">Menu</button>
       <button type="button" id="dauto" aria-pressed="true">Auto ride</button>
@@ -396,9 +398,9 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <p class="dhint" id="dhint">This is the firmware's own code, running in your browser. Tap the screen for the menu, hold it to pick a look, swipe right to go back. The ride and the devices on the Bluetooth page are made up.</p>
   </div>
   <div class="hb">
-    <p>TORQ turns a 150 kr touch screen into a new dash for your G2. Pick one of six looks and swap it whenever you like. Speed, battery and motor power come over Bluetooth, with no wires into the scooter.</p>
+    <p>TORQ turns a 150 kr touch screen into a new dash for your G2. Pick one of seven looks and swap it whenever you like. Speed, battery and motor power come over Bluetooth, with no wires into the scooter.</p>
     <div class="row"><a class="pill" href="#install">Install free</a><a class="pill alt" href="app/">No screen? Use your phone</a></div>
-    <div class="specs"><div><b>Free</b>firmware, updates included</div><div><b>~150 kr</b>for the screen</div><div><b>6</b>looks, changed on the screen</div></div>
+    <div class="specs"><div><b>Free</b>firmware, updates included</div><div><b>~150 kr</b>for the screen</div><div><b>7</b>looks, changed on the screen</div></div>
   </div>
 </div></header>
 
@@ -406,6 +408,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   <h2>Pick a look</h2>
   <p class="lead">Each one is a complete dash with its own intro, menu, ride statistics, battery page and settings. Hold the ride page to change it.</p>
   <div class="lkg">
+    <article class="lk wide"><img class="big" src="torq2/tv-ride.webp" alt="TV: ride page, second behind an earlier ride" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/tv-menu.webp" alt="TV: menu" width="320" height="240" loading="lazy"><img src="torq2/tv-stats.webp" alt="TV: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/tv-modes.webp" alt="TV: riding modes as tyres" width="320" height="240" loading="lazy"></div><div class="t"><h3>TV <em>New</em></h3><p>Your ride as a race on TV. You race against your own last rides, and every kilometre is a lap. Ride above your warning speed and the yellow flag comes out.</p></div></article>
     <article class="lk"><img class="big" src="torq2/flood-ride.webp" alt="Flood: ride page" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/flood-menu.webp" alt="Flood: menu" width="320" height="240" loading="lazy"><img src="torq2/flood-stats.webp" alt="Flood: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/flood-modes.webp" alt="Flood: riding modes" width="320" height="240" loading="lazy"></div><h3>Flood</h3><p>The screen fills up with colour as you speed up. Above your warning speed it all turns red.</p></article>
     <article class="lk"><img class="big" src="torq2/drive-ride.webp" alt="Drive: ride page" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/drive-menu.webp" alt="Drive: menu" width="320" height="240" loading="lazy"><img src="torq2/drive-stats.webp" alt="Drive: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/drive-modes.webp" alt="Drive: riding modes" width="320" height="240" loading="lazy"></div><h3>Drive</h3><p>Your scooter on the road ahead, with roughly the distance you need to stop. Goes dark with the headlight.</p></article>
     <article class="lk"><img class="big" src="torq2/xray-ride.webp" alt="X-ray: ride page" width="640" height="480" loading="lazy"><div class="sm"><img src="torq2/xray-menu.webp" alt="X-ray: menu" width="320" height="240" loading="lazy"><img src="torq2/xray-stats.webp" alt="X-ray: ride statistics" width="320" height="240" loading="lazy"><img src="torq2/xray-modes.webp" alt="X-ray: riding modes" width="320" height="240" loading="lazy"></div><h3>X-ray</h3><p>See inside your G2. The motor and the battery light up as they work.</p></article>
@@ -431,7 +434,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <p class="ver">For the ESP32-2432S028R · free</p>
       <p class="blab" id="lab-v">Version</p>
       <div class="bpick" role="radiogroup" aria-labelledby="lab-v" id="pver">
-        <button type="button" role="radio" aria-checked="false" data-v="2"><b>TORQ 2.0</b><span>new, six looks</span></button>
+        <button type="button" role="radio" aria-checked="false" data-v="2"><b>TORQ 2.0</b><span>new, seven looks</span></button>
         <button type="button" role="radio" aria-checked="false" data-v="1"><b>TORQ 0.16</b><span>the version before</span></button>
       </div>
       <p class="blab" id="lab-b">Your board</p>
@@ -448,7 +451,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <p class="inote" id="nowebserial" hidden>Your browser can't install firmware here. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
       <ul class="inotes">
         <li><b>Updating?</b> Use the same button. When it asks to erase the device, choose <em>No</em> to keep your odometer and settings.</li>
-        <li id="lidl" hidden><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-2.1.0-beta.bin" download>download the update file</a>, even on a phone. On the screen, open <b>UPDATE</b> (0.16: hold for 1 second first. 2.0: Settings, then System), join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
+        <li id="lidl" hidden><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-2.2.0-beta.bin" download>download the update file</a>, even on a phone. On the screen, open <b>UPDATE</b> (0.16: hold for 1 second first. 2.0: Settings, then System), join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
         <li><b>Coming from 2.0.0 or 0.16.0 on a board with two USB ports?</b> Taps land in the wrong place there, so use the button above or a microSD card this time.</li>
         <li><b>Changing between 2.0 and 0.16?</b> Your odometer and saved scooter come along, and each version keeps its own settings.</li>
         <li><b>Got a microSD card?</b> Put it in the slot on the back (FAT32, up to 32 GB). TORQ saves every ride as a CSV file in a <b>rides</b> folder, and installs any TORQ .bin you copy onto the card at power-on.</li>
@@ -467,7 +470,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <div class="tile yel"><h3>Battery</h3><p>Percent and volts straight from the scooter. Below 15 % it asks you to charge.</p></div>
     <div class="tile"><h3>Riding modes</h3><p>Eco, Sport and Race from the screen. Tap twice, so a bump can't switch it.</p></div>
     <div class="tile"><h3>Last 10 rides</h3><p>Distance, time, top speed, average and a speed curve for each one.</p></div>
-    <div class="tile"><h3>Night look</h3><p>Drive, Blocks and Arcade go dark when you switch the headlight on.</p></div>
+    <div class="tile"><h3>Night look</h3><p>Drive, Blocks, Arcade and TV go dark when you switch the headlight on.</p></div>
     <div class="tile s2"><h3>Updates without a cable</h3><p>From your phone over Wi-Fi, or from a microSD card. If a new version doesn't start, the board goes back to the one before.</p></div>
     <div class="tile s2"><h3>Ride log</h3><p>With a microSD card in the slot, every ride is saved as a spreadsheet file: speed, battery, distance and power, once a second.</p></div>
     <div class="tile s2"><h3>Wireless</h3><p>Nothing to open or solder. TORQ finds your G2 over Bluetooth, or you pick it from a list. It mostly listens, and only sends something when you tap it, like a new riding mode.</p></div>
@@ -494,7 +497,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   <h2>Help</h2>
   <div class="faq">
     <details><summary>Can TORQ change or damage my scooter?</summary><p>It mostly listens to the data the G2 already sends over Bluetooth. It only sends something when you change it on the screen: the riding mode, or the KuKirin app's own 20 km/h limit. Those are the same commands the app sends, and TORQ never goes above the factory speeds.</p></details>
-    <details><summary>TORQ 2.0 or 0.16?</summary><p>2.0 is a new system with six looks. It's still young, so expect a surprise now and then. 0.16 is the version before, with the Digital, Needle, Arc, Moto and Racing gauges. You can go back and forth at any time.</p></details>
+    <details><summary>TORQ 2.0 or 0.16?</summary><p>2.0 is a new system with seven looks. It's still young, so expect a surprise now and then. 0.16 is the version before, with the Digital, Needle, Arc, Moto and Racing gauges. You can go back and forth at any time.</p></details>
     <details><summary>How do I change the look?</summary><p>Hold the ride page until the looks appear, swipe through them, and tap the one you want.</p></details>
     <details><summary>Which scooters does it work with?</summary><p>The regular Kukirin G2 with Bluetooth. The G2 Master 2025 Version C works with TORQ 0.16 through the wired guide. Other versions aren't supported yet. <a href="#contact">Tell us your model</a>.</p></details>
     <details><summary>It keeps searching and never connects.</summary><p>The G2 accepts one Bluetooth connection at a time, so fully close any other app connected to the scooter (swipe it away) and switch the scooter off and on. Keep the screen within a couple of metres while it searches. In TORQ 2.0, tap the message on the ride page to open the Bluetooth page. It lists what's nearby, with your G2 at the top: tap it to connect.</p></details>
@@ -946,16 +949,16 @@ document.querySelectorAll('.check input').forEach(c=>{try{c.checked=localStorage
 }
 </script>
 
-<script src="torq2/torq2.js?v=2.1.0"></script>
+<script src="torq2/torq2.js?v=2.2.0"></script>
 <script>
 // TORQ 2.0 live: rides by itself and shows one look after the other until someone touches it
 (function () {
   var cv = document.getElementById('dash'), st = document.getElementById('stage'), bs = [].slice.call(document.querySelectorAll('.looks button')), $ = function (i) { return document.getElementById(i); };
   var auto = $('dauto'), thr = $('dthr'), out = $('dthrv'), light = $('dlight'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, touring = !reduce, t2 = null, timer = 0;
   if (!window.Torq2 || !window.WebAssembly) return;
-  Torq2(cv, { url: 'torq2/torq2.wasm?v=2.1.0', look: 1 }).then(function (t) {
+  Torq2(cv, { url: 'torq2/torq2.wasm?v=2.2.0', look: 6 }).then(function (t) {
     t2 = t; cv.style.backgroundImage = 'none'; if (reduce) setAuto(false);
-    t.onchange = function (s) { bs.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.l === s.look ? 'true' : 'false'); }); light.setAttribute('aria-pressed', s.light ? 'true' : 'false'); clearTimeout(timer); if (touring && s.page === 0) timer = setTimeout(function () { if (touring) t.look((s.look + 1) % 6); }, 6500); };
+    t.onchange = function (s) { bs.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.l === s.look ? 'true' : 'false'); }); light.setAttribute('aria-pressed', s.light ? 'true' : 'false'); clearTimeout(timer); if (touring && s.page === 0) timer = setTimeout(function () { if (touring) t.look((s.look + 1) % 7); }, 6500); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { e[0].isIntersecting ? t.start() : t.stop(); }, { rootMargin: '80px' }).observe(cv);
   }).catch(function () { $('dhint').textContent = "The live screen couldn't start in this browser. The pictures below show every look."; });
   function stopTour() { touring = false; clearTimeout(timer); }
@@ -972,7 +975,7 @@ document.querySelectorAll('.check input').forEach(c=>{try{c.checked=localStorage
 (function () {
   if (!("serial" in navigator)) { var n = document.getElementById("nowebserial"); if (n) n.hidden = false;
     var b = document.querySelector("esp-web-install-button [slot=activate]"); if (b) b.hidden = true; }
-  var V = { 2: { n: "TORQ 2.0", m: "manifest-v2", f: "torq-2.1.0-beta", t: "The new system with six looks. New in 2.1.0: a Bluetooth page where you can pick your scooter yourself. If something is wrong, tell us. You can install 0.16 the same way." },
+  var V = { 2: { n: "TORQ 2.0", m: "manifest-v2", f: "torq-2.2.0-beta", t: "The new system with seven looks. New in 2.2.0: the TV look, where you race against your own last rides. If something is wrong, tell us. You can install 0.16 the same way." },
             1: { n: "TORQ 0.16", m: "manifest", f: "torq-0.16.1-beta", t: "The version before 2.0, with the Digital, Needle, Arc, Moto and Racing gauges." } }, ver = "", board = "", ib = document.getElementById("instbtn");
   function pick(id, f) { var bs = document.querySelectorAll("#" + id + " button"); bs.forEach(function (x) { x.addEventListener("click", function () { bs.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); }); f(x.dataset); show(); }); }); }
   function show() { if (!ver) return; var v = V[ver]; ib.hidden = false; ib.setAttribute("manifest", "firmware/" + v.m + board + ".json"); document.getElementById("instlab").textContent = "Install " + v.n; document.getElementById("vnote").textContent = v.t;

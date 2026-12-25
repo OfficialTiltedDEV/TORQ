@@ -1,5 +1,5 @@
 // Runs TORQ 2.0 on a <canvas>. torq2.wasm is made from the firmware's own source (src/os2), so this is what the board draws.
-// Torq2(canvas, {url, look: 0-5, first: show the welcome}) -> {look(k), light(on), speed(v or -1), button(), get(k), onchange, stop()}
+// Torq2(canvas, {url, look: 0-6, first: show the welcome}) -> {look(k), light(on), speed(v or -1), button(), get(k), onchange, stop()}
 window.Torq2 = async (cv, o = {}) => {
   const env = {sinf: Math.sin, cosf: Math.cos, expf: Math.exp, fmodf: (a, b) => a % b}, file = await fetch(o.url || 'torq2.wasm'); if (!file.ok) throw Error('torq2.wasm: ' + file.status);
   const x = (await WebAssembly.instantiate(await file.arrayBuffer(), {env})).instance.exports; x.init(o.look || 0, o.first ? 1 : 0);
