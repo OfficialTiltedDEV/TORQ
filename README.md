@@ -66,11 +66,11 @@ Waiting at a red light costs no time. With fewer than four saved rides you also 
 
 ## What it does
 
-| | |
+| Feature | What you get |
 |---|---|
 | **Speed first** | Big numbers you can read while the road shakes. Pick a warning speed, and every look tells you in its own way when you pass it. km/h or mph. |
 | **Battery** | Percent and volts straight from the scooter. Below 15 % it asks you to charge. |
-| **Riding modes** | Eco, Sport and Race from the screen. Tap twice, so a bump can't switch it. |
+| **Riding modes** | Eco, Sport and Race from the screen. It takes two taps, so a bump can't switch it. |
 | **Your last ten rides** | Distance, time, top speed, average and a speed curve for each one. |
 | **Everything on an SD card** | Rides, laps and settings are saved every ten seconds, and come back if the board is ever erased. |
 | **Night look** | Drive, Blocks, Arcade and TV go dark when you switch the headlight on. |
