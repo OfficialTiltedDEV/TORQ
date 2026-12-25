@@ -63,7 +63,7 @@
   let opening = 0, done = false; const HELLO = 'HELLO!';
   function start(t) { opening = t; gate.classList.add('go'); lamps.forEach(l => l.className = 'lamp'); say.classList.remove('on'); hole.style.visibility = 'visible'; inside.style.opacity = 1; wins.forEach((w, i) => { w.to -= 36 * 20 + (((w.to / 36) % 10) + 10) % 10 * 36; w.word = HELLO[i]; setTimeout(() => strip(w), 260); }); }
   function reveal(t) {
-    const s = t - opening, T0 = still ? 0 : 1.15, up = ease(clamp((s - T0) / 2.3, 0, 1)), jolt = s > T0 - .35 && s < T0 + .5 ? Math.sin(s * 70) * .5 * (1 - Math.abs(s - T0) / .55) : 0; door.style.transform = `translate(${jolt.toFixed(2)}%,${(-101 * up).toFixed(2)}%)`; spill.style.opacity = clamp(1.15 - up * 1.4, 0, 1); weld.style.opacity = 0;
+    const s = t - opening, T0 = still ? 0 : 1.15, up = ease(clamp((s - T0) / 2.3, 0, 1)), jolt = s > T0 - .35 && s < T0 + .5 ? Math.sin(s * 70) * .5 * (1 - Math.abs(s - T0) / .55) : 0; door.style.transform = `translate(${jolt.toFixed(2)}%,${(-101 * up).toFixed(2)}%)`; spill.style.opacity = clamp(1 - up * 7, 0, 1); weld.style.opacity = 0;
     const z = clamp((s - T0 - 1.5) / 1.9, 0, 1), k = 1 + 3.4 * z * z * z; st.style.transform = `scale(${k.toFixed(3)})`; white.style.opacity = clamp((s - T0 - 2.4) / .9, 0, 1).toFixed(3); if (s > T0 + 3.45 && !done) finish();
   }
   function finish() { done = true; root.classList.remove('shut'); root.classList.add('opened'); dispatchEvent(new Event('torq-open')); gate.style.transition = 'opacity .7s'; gate.style.opacity = 0; if (!document.querySelector('main')) { location.replace('old.html'); return; } setTimeout(() => gate.remove(), 800); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
