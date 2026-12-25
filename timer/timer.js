@@ -1,6 +1,5 @@
 // The garage door in front of the new website. It counts down, and at zero it opens by itself.
 //   window.TORQ_OPEN   the moment it opens (milliseconds)
-//   #backstage         skips the door, to look at the new site before it opens
 //   #opening           shows the opening now, twelve seconds from the start
 (() => {
   'use strict';
