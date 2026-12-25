@@ -52,3 +52,5 @@ main{position:relative;z-index:2}
  .duo,.sheet,.hq{grid-template-columns:1fr}.tags span{font-size:16px}.tags b{font-size:17px}
 }
 
+
+@media(max-aspect-ratio:1/1) and (max-height:610px){.beat .fine{display:none}.hero h1{font-size:min(10.4vw,42px)}.hero p{font-size:15.5px;line-height:1.36}}
