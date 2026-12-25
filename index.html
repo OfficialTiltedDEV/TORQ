@@ -451,10 +451,10 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <p class="inote" id="nowebserial" hidden>Your browser can't install firmware here. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
       <ul class="inotes">
         <li><b>Updating?</b> Use the same button. When it asks to erase the device, choose <em>No</em> to keep your odometer and settings.</li>
-        <li id="lidl" hidden><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-2.2.0-beta.bin" download>download the update file</a>, even on a phone. On the screen, open <b>UPDATE</b> (0.16: hold for 1 second first. 2.0: Settings, then System), join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
+        <li id="lidl" hidden><b>Update without a cable</b> (from 0.11 on): <a id="dlbin" href="firmware/torq-2.2.1-beta.bin" download>download the update file</a>, even on a phone. On the screen, open <b>UPDATE</b> (0.16: hold for 1 second first. 2.0: Settings, then System), join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> and choose the file.</li>
         <li><b>Coming from 2.0.0 or 0.16.0 on a board with two USB ports?</b> Taps land in the wrong place there, so use the button above or a microSD card this time.</li>
         <li><b>Changing between 2.0 and 0.16?</b> Your odometer and saved scooter come along, and each version keeps its own settings.</li>
-        <li><b>Got a microSD card?</b> Put it in the slot on the back (FAT32, up to 32 GB). TORQ saves every ride as a CSV file in a <b>rides</b> folder, and installs any TORQ .bin you copy onto the card at power-on.</li>
+        <li><b>Got a microSD card?</b> Put it in the slot on the back (FAT32, up to 32 GB). TORQ saves your rides, laps and settings on it, and installs any TORQ .bin you copy onto the card at power-on.</li>
         <li><b>Taps in the wrong place, or odd colours?</b> Hold the <b>BOOT</b> button on the back for 6 seconds and tap the marks. After that TORQ asks if the colours match. A white screen? Install again with the other board.</li>
         <li><b>Port not listed?</b> Try another cable, or install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" rel="noopener">CH340 driver</a> (Windows) and reload the page.</li>
         <li><b>Stuck on "Connecting"?</b> Hold the <b>BOOT</b> button on the back of the screen while you click Install.</li>
@@ -949,14 +949,14 @@ document.querySelectorAll('.check input').forEach(c=>{try{c.checked=localStorage
 }
 </script>
 
-<script src="torq2/torq2.js?v=2.2.0"></script>
+<script src="torq2/torq2.js?v=2.2.1"></script>
 <script>
 // TORQ 2.0 live: rides by itself and shows one look after the other until someone touches it
 (function () {
   var cv = document.getElementById('dash'), st = document.getElementById('stage'), bs = [].slice.call(document.querySelectorAll('.looks button')), $ = function (i) { return document.getElementById(i); };
   var auto = $('dauto'), thr = $('dthr'), out = $('dthrv'), light = $('dlight'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, touring = !reduce, t2 = null, timer = 0;
   if (!window.Torq2 || !window.WebAssembly) return;
-  Torq2(cv, { url: 'torq2/torq2.wasm?v=2.2.0', look: 6 }).then(function (t) {
+  Torq2(cv, { url: 'torq2/torq2.wasm?v=2.2.1', look: 6 }).then(function (t) {
     t2 = t; cv.style.backgroundImage = 'none'; if (reduce) setAuto(false);
     t.onchange = function (s) { bs.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.l === s.look ? 'true' : 'false'); }); light.setAttribute('aria-pressed', s.light ? 'true' : 'false'); clearTimeout(timer); if (touring && s.page === 0) timer = setTimeout(function () { if (touring) t.look((s.look + 1) % 7); }, 6500); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { e[0].isIntersecting ? t.start() : t.stop(); }, { rootMargin: '80px' }).observe(cv);
@@ -975,7 +975,7 @@ document.querySelectorAll('.check input').forEach(c=>{try{c.checked=localStorage
 (function () {
   if (!("serial" in navigator)) { var n = document.getElementById("nowebserial"); if (n) n.hidden = false;
     var b = document.querySelector("esp-web-install-button [slot=activate]"); if (b) b.hidden = true; }
-  var V = { 2: { n: "TORQ 2.0", m: "manifest-v2", f: "torq-2.2.0-beta", t: "The new system with seven looks. New in 2.2.0: the TV look, where you race against your own last rides. If something is wrong, tell us. You can install 0.16 the same way." },
+  var V = { 2: { n: "TORQ 2.0", m: "manifest-v2", f: "torq-2.2.1-beta", t: "The new system with seven looks. New in 2.2.0: the TV look, where you race against your own last rides. If something is wrong, tell us. You can install 0.16 the same way." },
             1: { n: "TORQ 0.16", m: "manifest", f: "torq-0.16.1-beta", t: "The version before 2.0, with the Digital, Needle, Arc, Moto and Racing gauges." } }, ver = "", board = "", ib = document.getElementById("instbtn");
   function pick(id, f) { var bs = document.querySelectorAll("#" + id + " button"); bs.forEach(function (x) { x.addEventListener("click", function () { bs.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); }); f(x.dataset); show(); }); }); }
   function show() { if (!ver) return; var v = V[ver]; ib.hidden = false; ib.setAttribute("manifest", "firmware/" + v.m + board + ".json"); document.getElementById("instlab").textContent = "Install " + v.n; document.getElementById("vnote").textContent = v.t;
