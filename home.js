@@ -49,7 +49,7 @@ function setLook(i, quick) {
 
 // ---- the firmware
 let drawn = 0, X = null, S = null, shown = -1, wantK = TV, wantT = 0, booted = false, boots = false; const want = k => { wantK = k; wantT = performance.now(); };
-async function firmware() { const r = await fetch('torq2/torq2.wasm?v=240'); X = (await WebAssembly.instantiate(await r.arrayBuffer(), {env: {sinf: Math.sin, cosf: Math.cos, expf: Math.exp, fmodf: (a, b) => a % b}})).instance.exports; X.init(TV, 0); shown = TV; for (let i = 0; i < 150; i++) X.frame(1 / 30, -1, 30); }
+async function firmware() { const r = await fetch('torq2/torq2.wasm?v=241'); X = (await WebAssembly.instantiate(await r.arrayBuffer(), {env: {sinf: Math.sin, cosf: Math.cos, expf: Math.exp, fmodf: (a, b) => a % b}})).instance.exports; X.init(TV, 0); shown = TV; for (let i = 0; i < 150; i++) X.frame(1 / 30, -1, 30); }
 
 // ---- the circuit behind the race part: five riders, you in the middle of them
 const trk = $('#trk'), cars = $('.cars'), CAR = [['YOU', '#ffffff', 0], ['R6', '#ff1e1e', 14], ['R5', '#7ee03c', -22], ['R4', '#ff5fa2', -46], ['R3', '#9a6bff', -84]].map(([n, c, d]) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = `<circle r="15" fill="${c}"/><text x="24" y="7">${n}</text>`; cars.append(g); return {g, d, q: Math.random() * 6}; }); let total = 0;

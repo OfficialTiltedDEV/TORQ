@@ -1,6 +1,6 @@
 // The Silverstar page. You scroll, and the star flies into the dash, the dash goes through its looks and onto the scooter. The screen runs the real firmware (torq.wasm).
 import {Night} from './stage.js?v=1';
-const V2 = '2.4.0-beta', V1 = '0.16.1-beta';                                       // the versions this page installs. They also stand in index.html, for people without scripts
+const V2 = '2.4.1-beta', V1 = '0.16.1-beta';                                       // the versions this page installs. They also stand in index.html, for people without scripts
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)], root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, io = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, part = (p, a, b) => clamp((p - a) / (b - a)), bump = x => Math.exp(-x * x), TAU = 2 * Math.PI;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -29,7 +29,7 @@ function choose(i, start) { look = i; const l = LOOKS[i]; LOOKS.forEach((q, k) =
 
 // ---------------------------------------------------------------- the firmware on the screen
 let X = null, lit = 0, hold = false, landed = false;
-async function firmware() { const r = await fetch('torq.wasm?v=240'); const x = (await WebAssembly.instantiate(await r.arrayBuffer(), {env: {sinf: Math.sin, cosf: Math.cos, expf: Math.exp, fmodf: (a, b) => a % b}})).instance.exports; x.init(1, 0); x.light(1); for (let i = 0; i < 160; i++) x.frame(1 / 30, -1, 30); X = window.silverX = x; }
+async function firmware() { const r = await fetch('torq.wasm?v=241'); const x = (await WebAssembly.instantiate(await r.arrayBuffer(), {env: {sinf: Math.sin, cosf: Math.cos, expf: Math.exp, fmodf: (a, b) => a % b}})).instance.exports; x.init(1, 0); x.light(1); for (let i = 0; i < 160; i++) x.frame(1 / 30, -1, 30); X = window.silverX = x; }
 function onlyStar() { X.start(1, 0); for (let i = 0; i < 74; i++) X.frame(1 / 30, -1, 30); if (look) choose(0); }                                                     // the star is there, its name is about to come
 $('#replay').addEventListener('click', () => { if (!X) return; hold = false; landed = true; lit = 1; X.start(1, 1); });
 

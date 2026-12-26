@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://officialtilteddev.github.io/TORQ/news/#v2-4-0"><img src="https://img.shields.io/badge/version-2.4.0_beta-ff1a1a?style=for-the-badge" alt="Version 2.4.0 beta"></a>
+  <a href="https://officialtilteddev.github.io/TORQ/news/#v2-4-1"><img src="https://img.shields.io/badge/version-2.4.1_beta-ff1a1a?style=for-the-badge" alt="Version 2.4.1 beta"></a>
   <img src="https://img.shields.io/badge/price-free-1f9d55?style=for-the-badge" alt="Free">
   <img src="https://img.shields.io/badge/board-ESP32--2432S028R-242455?style=for-the-badge&logo=espressif&logoColor=white" alt="Board: ESP32-2432S028R">
   <a href="https://discord.gg/gwgTDgt5Qh"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Discord"></a>
@@ -227,6 +227,7 @@ Yes. The installer also has TORQ 0.16 with its needle, digital and arc gauges. Y
 
 | Version | Date | What's new |
 |---|---|---|
+| **2.4.1** beta | 26 Dec 2026 | Finds out which board it is on, and cable installs keep your kilometres |
 | **2.4.0** beta | 26 Dec 2026 | A new start for the Drive look: ride through the Q |
 | **2.3.0** beta | 25 Dec 2026 | The new logo, and the TV look is now called Formula |
 | **2.2.1** beta | 25 Dec 2026 | Everything saved on the SD card, lists of rides and laps |
