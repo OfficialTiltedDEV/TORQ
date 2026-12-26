@@ -17,7 +17,7 @@ main{position:relative;z-index:2}
 .beat p{margin-top:22px;font-size:clamp(18px,1.5vw,23px);line-height:1.45;max-width:29em}
 .beat .fine{font-size:17px;opacity:.82}
 .ln{display:block;white-space:nowrap}
-.wide .hero h1 .ln+.ln{color:#fff}
+.wide .hero h1 .ln+.ln,.tall .hero h1 .ln+.ln{color:#fff}
 .shut .wide .hero h1 .ln+.ln{color:#fff}
 .go,.go2{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px!important}
 .dock{opacity:0;visibility:hidden}.wide .dock{top:calc(var(--sy,49vh) + 44px);transform:none}.wide .hero p:not(.go){max-width:23em}
