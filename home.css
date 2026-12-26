@@ -61,3 +61,5 @@ main{position:relative;z-index:2}
  .look{top:auto;bottom:calc(58px + env(safe-area-inset-bottom,0px))}.one p{margin-top:1.6vh}.live{font-size:14px!important}.gears{bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:3px}.gears button{height:36px;font-size:15px}
  .sect{margin-top:2.6vh;gap:3px;font-size:15px}.sect li::before{width:32px;height:14px}.three{margin-top:3vh;gap:1.8vh}.three li{padding-left:18px}.three li::before{width:6px}.three b{font-size:clamp(17px,5.4vh,24px)}.three span{font-size:15px}.tags b{font-size:16px}.tags span{font-size:14px}
 }
+/* phones: the picture goes on behind the browser's bar at the bottom, and so does the sheet with the text */
+@media(hover:none) and (pointer:coarse){#stage{height:calc(100vh + 100px);height:calc(100lvh + 100px)}.pin{overflow-x:clip;overflow-y:visible}.tall .dock{bottom:-180px;padding-bottom:calc(214px + env(safe-area-inset-bottom,0px))}}
