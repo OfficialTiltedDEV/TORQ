@@ -19,7 +19,7 @@ const WIDE = {
   look: {cam: front, shift: [.38, .06], dash: {k: 0, x: .38, y: .06, w: .45, yaw: 0, pitch: 0, roll: 0}, bike: 0},
   race: {cam: front, shift: [.40, .02], dash: {k: 0, x: .42, y: .02, w: .41, yaw: -.44, pitch: .08, roll: .01}, bike: 0},
   shut: {cam: front, shift: [.30, 0], dash: {k: 0, x: .36, y: .02, w: .36, yaw: -.52, pitch: .20, roll: 0}, bike: 0},
-  apart: {cam: front, shift: [.40, 0], dash: {k: 0, x: .43, y: .0, w: .235, yaw: -.90, pitch: .30, roll: 0}, bike: 0, e: .84},
+  apart: {cam: front, shift: [.40, 0], dash: {k: 0, x: .43, y: .0, w: .25, yaw: -1.07, pitch: .27, roll: 0}, bike: 0, e: .84},
   free: {cam: front, shift: [.36, 0], dash: {k: 0, x: .30, y: .04, w: .37, yaw: -.62, pitch: .15, roll: -.02}, bike: 0, plug: .001},
   plug: {cam: front, shift: [.36, 0], dash: {k: 0, x: .30, y: .04, w: .37, yaw: -.55, pitch: .15, roll: 0}, bike: 0, plug: 1}};
 const TALL = {
@@ -29,7 +29,7 @@ const TALL = {
   look: {cam: {...front, h: 3.0}, shift: [0, .34], dash: {k: 0, x: 0, y: .34, w: .88, yaw: 0, pitch: 0, roll: 0}, bike: 0},
   race: {cam: front, shift: [0, .4], dash: {k: 0, x: 0, y: .46, w: .74, yaw: -.36, pitch: .08, roll: .01}, bike: 0},
   shut: {cam: front, shift: [0, .4], dash: {k: 0, x: 0, y: .40, w: .66, yaw: -.5, pitch: .2, roll: 0}, bike: 0},
-  apart: {cam: front, shift: [0, .4], dash: {k: 0, x: .0, y: .44, w: .43, yaw: -.92, pitch: .34, roll: 0}, bike: 0, e: .80},
+  apart: {cam: front, shift: [0, .4], dash: {k: 0, x: .0, y: .44, w: .43, yaw: -1.07, pitch: .30, roll: 0}, bike: 0, e: .80},
   free: {cam: front, shift: [0, .4], dash: {k: 0, x: -.14, y: .42, w: .60, yaw: -.6, pitch: .16, roll: -.02}, bike: 0, plug: .001},
   plug: {cam: front, shift: [0, .4], dash: {k: 0, x: -.14, y: .42, w: .60, yaw: -.52, pitch: .16, roll: 0}, bike: 0, plug: 1}};
 const STOPS = [['start', 0, 'hero'], ['start', .12, 'hero'], ['start', .50, 'dock'], ['start', .74, 'dock'], ['start', 1, 'meet'], ['looks', -.02, 'look'], ['looks', 1, 'look'], ['race', .02, 'race'], ['race', 1, 'race'], ['inside', 0, 'shut'], ['inside', .08, 'shut'], ['inside', .62, 'apart'], ['inside', 1, 'apart'], ['go', .02, 'free'], ['go', .16, 'free'], ['go', .52, 'plug'], ['go', 1, 'plug']];
@@ -104,5 +104,5 @@ const up = tap => { if (!touching) return; if (tap && !touching.used && !touchin
 if (matchMedia('(hover: hover)').matches) pin.addEventListener('pointermove', e => { pin.style.cursor = S && S.hit(e.clientX, e.clientY) ? 'pointer' : ''; }, {passive: true});
 
 measure(); addEventListener('resize', measure); addEventListener('load', measure); document.fonts.ready.then(measure); requestAnimationFrame(frame);
-function begin() { firmware().catch(e => console.warn('firmware demo', e)); import('./stage/stage.js?v=2').then(m => m.Stage(cv, {base: 'stage/'})).then(s => { S = s; W = 0; measure(); cv.classList.add('in'); window.torqStage = s; }).catch(e => { root.classList.add('nogl'); console.warn('3D', e.message); }); }
+function begin() { firmware().catch(e => console.warn('firmware demo', e)); import('./stage/stage.js?v=4').then(m => m.Stage(cv, {base: 'stage/'})).then(s => { S = s; W = 0; measure(); cv.classList.add('lit'); window.torqStage = s; }).catch(e => { root.classList.add('nogl'); console.warn('3D', e.message); }); }
 const left = (window.TORQ_OPEN || 0) - Date.now(); if (root.classList.contains('shut') && left > 45000 && location.hash !== '#opening') setTimeout(begin, left - 40000); else begin();      // behind the closed door nothing is loaded until shortly before it opens
