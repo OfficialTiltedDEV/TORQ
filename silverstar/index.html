@@ -4,105 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>TORQ Silverstar V1</title>
-<meta name="theme-color" content="#060608">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@1,800;1,900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE   occasion, hushed: one owner's install page
-   IDEA    the Silverstar V1 badge, then one button
-   PICTURE the chrome star and the spaced lettering, on black
-   COLOUR  black, white, chrome grey; TORQ red only on the install button
-   TYPE    Inter light for the page, Inter Tight italic for the button
-   LAYOUT  one centred column: badge, board choice, install, notes */
-:root{--bg:#060608;--ink:#fff;--mut:#9a9aa8;--line:#25252f;--acc:#ff1a1a;--panel:#111116}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Inter,system-ui,sans-serif}
-[hidden]{display:none!important}
-main{max-width:560px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));display:grid;gap:26px;text-align:center}
-.badge{display:grid;gap:22px;justify-items:center;padding:20px 0 6px;background:radial-gradient(60% 55% at 50% 40%,#1c1c24 0%,transparent 70%)}
-.badge .star{width:min(62vw,280px);height:auto}
-.badge .word{width:min(88vw,460px);height:auto}
-.sub{color:var(--mut);font-size:15px;margin:0;letter-spacing:.02em}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.look button{padding:10px;place-content:stretch;text-align:left}
-.look img{display:block;width:100%;height:auto;aspect-ratio:4/3;image-rendering:pixelated;border-radius:4px;background:#000;margin-bottom:6px}
-.look .wide{grid-column:1/-1}
-.look b{display:flex;align-items:center;gap:8px}
-.look em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;color:#0a0a0e;background:#c8ccd6;padding:2px 6px;border-radius:3px}
-.lbl{margin:-10px 0 -14px;text-align:left;font-size:13px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
-.pick button{font:inherit;color:var(--mut);background:var(--panel);border:1px solid var(--line);min-height:62px;cursor:pointer;display:grid;gap:2px;place-content:center;padding:8px}
-.pick b{color:var(--ink);font-weight:600;font-size:15.5px}
-.pick span{font-size:13px}
-.pick button[aria-checked=true]{border-color:#c4c8cf;box-shadow:inset 0 0 0 1px #c4c8cf;background:#1a1a22}
-.pick button:focus-visible,.go:focus-visible{outline:2px solid #fff;outline-offset:2px}
-esp-web-install-button{display:block}
-esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
-.go{width:100%;min-height:60px;border:0;cursor:pointer;background:var(--acc);color:#fff;font:italic 900 20px "Inter Tight",sans-serif;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-.warn{display:block;text-align:left;background:#2a0b0e;border:1px solid #4a1418;color:#ffd6d6;padding:12px 14px;font-size:14.5px;font-weight:400}
-ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;text-align:left;font-size:14.5px;color:var(--mut)}
-ul b{color:var(--ink);font-weight:600}
-a{color:#fff}
-footer{font-size:13px;color:#6c6c78}
-</style>
+<title>Silverstar V1</title>
+<meta name="description" content="One Kukirin G2, one star, and a TORQ of its own.">
+<meta name="theme-color" content="#050507">
+<meta property="og:title" content="Silverstar V1">
+<meta property="og:description" content="One Kukirin G2, one star, and a TORQ of its own.">
+<meta property="og:image" content="https://officialtilteddev.github.io/TORQ/silverstar/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="app/icon-192.png">
+<link rel="preload" href="../fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="silver.css?v=1">
+<link rel="modulepreload" href="stage.js?v=1">
+<link rel="preload" href="torq.wasm?v=240" as="fetch" crossorigin>
 </head>
 <body>
+<div id="stage" aria-hidden="true"><i class="aura"></i><canvas id="gl"></canvas><img class="flatstar" src="star.png" alt="" width="277" height="240"></div>
+
+<header class="top"><div class="bar">
+  <a class="mark" href="#top"><img src="star.png" alt="" width="277" height="240"><span>Silverstar V1</span></a>
+  <nav aria-label="On this page"><a href="#start">The start</a><a href="#looks">Looks</a><a href="#one">The scooter</a><a href="#phone">Phone app</a></nav>
+  <a class="btn small" href="#install">Install</a>
+</div></header>
+
 <main>
-  <div class="badge">
-    <img class="star" src="star.png" alt="">
-    <img class="word" src="text.png" alt="Silverstar V1">
+<section class="story" id="top" style="--len:165"><div class="pin hero">
+  <div class="slot"></div>
+  <div class="txt">
+    <h1><svg class="word" viewBox="0 0 1273 97" role="img" aria-label="Silverstar V1"><defs><linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#cdd3de"/><stop offset=".52" stop-color="#8d95a5"/><stop offset=".7" stop-color="#e6eaf1"/><stop offset="1" stop-color="#aab1be"/></linearGradient></defs><path style="--d:0.95" d="M23.25 8 L30 7 L38 7.75 L46 9.75 L51 11.75 L51.75 13 L50.5 16 L49 16.5 L37 12.5 L25 12.75 L18.25 16 L14.75 20 L13.75 23 L13.5 27 L14.5 31 L18 35.25 L27 40.5 L44 47.5 L50.25 53 L52.25 56 L54.25 61 L54.25 72 L51.5 79 L47.75 83 L43 86.5 L33 89.25 L25 89.25 L16 87.25 L9 84.25 L4 81 L7 76.5 L13 80.25 L21 83.25 L29 84.5 L36 83.5 L43 79.5 L46.5 76 L48.25 72 L48.5 62 L46.5 58 L43.75 55 L39 51.5 L16 41.25 L11 36.75 L8.75 33 L7.5 26 L9.75 18 L14 12.5Z"/><path style="--d:0.81" d="M116.5 8 L122.25 8 L122.25 88 L121 88.5 L116.5 88Z"/><path style="--d:0.67" d="M187.5 8 L193.25 8 L193.25 82 L194 83 L237 83.25 L237 88.5 L187.5 88Z"/><path style="--d:0.52" d="M274.25 8 L280 7.5 L281.5 9 L309 78.25 L335.75 9 L337 7.5 L342.75 8 L309 91.25 L307.75 91Z"/><path style="--d:0.33" d="M401.5 8 L451.5 8 L451.5 12 L450 13 L408 13 L407.25 14 L407.25 44 L408 45 L446 45 L447 46 L447 48 L447 50 L446 50.5 L407.25 51 L407.25 82 L408 83 L452 83 L453 84 L453 88 L401.5 88Z"/><path style="--d:0.15" d="M514.5 8 L534 7.5 L541 8.5 L550 12.75 L556.25 20 L558.5 27 L558.5 34 L557.25 39 L553 46.75 L544.5 53 L566 88.25 L560 88.5 L558.5 87 L540.5 57 L538 54.5 L520.25 55 L520.25 88 L514.5 88ZM521 13 L520.25 14 L520.25 48 L520.75 49 L539 48.5 L545 46 L549.25 42 L552.25 35 L552.5 28 L550.5 22 L547 17.75 L539 13.5Z"/><path style="--d:0.02" d="M640.25 8 L647 7 L655 7.75 L663 9.75 L668 11.75 L668.75 13 L667.5 16 L666 16.5 L654 12.5 L642 12.75 L635.25 16 L631.75 20 L630.75 23 L630.5 27 L631.5 31 L635 35.25 L644 40.5 L661 47.5 L667.25 53 L669.25 56 L671.25 61 L671.25 72 L668.5 79 L664.75 83 L660 86.5 L650 89.25 L641 89.25 L633 87.25 L626 84.25 L621 81 L624 76.5 L630 80.25 L638 83.25 L646 84.5 L653 83.5 L660 79.5 L663.5 76 L665.25 72 L665.5 62 L663.5 58 L660.75 55 L656 51.5 L633 41.25 L628 36.75 L625.75 33 L624.5 26 L626.75 18 L631 12.5Z"/><path style="--d:0.18" d="M724.75 8 L778 8 L778 12 L777 13 L755 13 L754.25 14 L754 88.25 L748.5 88 L748.5 14 L748 13 L726 13 L724.75 12Z"/><path style="--d:0.35" d="M857 5 L858 4.25 L859.5 7 L892 88.25 L885.5 88 L876.25 64 L875.25 62 L874 61.75 L840 61.75 L829.25 88 L823.5 88ZM858 17.75 L856.75 19 L842.75 54 L842 56 L843 56.5 L872.75 56Z"/><path style="--d:0.54" d="M951.5 8 L971 7.5 L978 8.5 L987 12.75 L993.25 20 L995.5 28 L995.5 34 L994.25 39 L990 46.75 L981.5 53 L1003 88.25 L997 88.5 L995.5 87 L977.5 57 L975 54.5 L957.25 55 L957.25 88 L951.5 88ZM958 13 L957.25 14 L957.25 48 L957.75 49 L976 48.5 L982 46.25 L986.25 42 L989.25 35 L989.5 28 L987.5 22 L984 17.75 L976 13.5Z"/><path style="--d:0.83" d="M1131.25 8 L1137 7.5 L1138.5 9 L1166 78.25 L1192.75 9 L1194 7.5 L1199.75 8 L1166 91.25 L1164.75 91Z"/><path style="--d:0.98" d="M1252.5 14 L1268 13.75 L1268.5 15 L1268 88.5 L1262.75 88 L1262.75 20 L1252 19.25 L1251.75 15Z"/></svg></h1>
+    <p>One Kukirin G2, one star, and a TORQ of its own.</p>
+    <p class="go"><a class="btn" href="#install">Install 2.4</a><a class="btn line" href="app/">Open the phone app</a></p>
   </div>
-  <p class="sub">TORQ, Silverstar edition. Your logo plays after the intro every time the scooter starts.</p>
-  <p class="lbl">Version</p>
-  <div class="pick look" role="radiogroup" aria-label="Dashboard design" id="look">
-    <button type="button" role="radio" aria-checked="true" data-v="-v2" class="wide"><img src="look-v2.png" alt="TORQ 2.0 with the Drive look"><b>TORQ 2.0 <em>NEW</em></b><span>Seven looks, with your own scooter in Drive and your logo after the intro</span></button>
-    <button type="button" role="radio" aria-checked="false" data-v="-modern"><img src="look-modern.png" alt="Modern Silverstar dashboard"><b>0.16 Modern</b><span>Hairline gauge, chrome numbers, glass cards</span></button>
-    <button type="button" role="radio" aria-checked="false" data-v=""><img src="look-classic.png" alt="Classic TORQ needle gauge in silver"><b>0.16 Classic</b><span>The TORQ needle gauge, in silver</span></button>
+</div></section>
+
+<section class="story" id="start" style="--len:240"><div class="pin side">
+  <div class="slot"></div>
+  <div class="txt">
+    <h2>Every ride starts with a star.</h2>
+    <p>You ride through the Q, under the red gate and into the night. Then the star comes in.</p>
+    <p class="go"><button type="button" class="btn line" id="replay">Play the whole start</button></p>
   </div>
-  <p class="lbl">Your board</p>
-  <div class="pick" role="radiogroup" aria-label="Your board" id="board">
-    <button type="button" role="radio" aria-checked="true" data-v=""><b>Micro-USB only</b><span>one port</span></button>
-    <button type="button" role="radio" aria-checked="false" data-v="-2usb"><b>Micro-USB + USB-C</b><span>two ports</span></button>
+</div></section>
+
+<section class="story" id="looks" style="--len:200"><div class="pin conf">
+  <div class="txt"><h2>Seven looks. Pick one.</h2></div>
+  <div class="slot"></div>
+  <div class="which"><b id="lname">Drive</b><p id="ltext">Your scooter on the road ahead, with roughly how far you need to stop.</p></div>
+  <div class="chips" role="radiogroup" aria-label="Looks" id="chips"></div>
+</div></section>
+
+<section class="story" id="one" style="--len:330"><div class="pin side flip">
+  <div class="slot"></div>
+  <div class="txt beat"><h2>At home on the handlebar.</h2><p>Speed, battery, laps and rides, live over Bluetooth. There are no wires into the scooter.</p></div>
+  <div class="txt beat"><h2>One of one.</h2><p>The star, the name and this start are in no other TORQ.</p></div>
+</div></section>
+
+<div class="flat">
+<section class="wrap duo" id="phone">
+  <div>
+    <h2>The same star on your phone.</h2>
+    <p>The Silverstar phone app has the same start and all seven looks. It runs in Chrome on Android, and in the free Bluefy browser on an iPhone.</p>
+    <p class="go"><a class="btn" href="app/">Open the phone app</a></p>
   </div>
-  <esp-web-install-button id="ib" manifest="../firmware/manifest-silverstar-v2.json">
-    <button slot="activate" type="button" class="go">Install on my screen</button>
-    <span slot="unsupported" class="warn">This browser can't install firmware. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</span>
-    <span slot="not-allowed" class="warn">Installing needs a secure (https) page.</span>
-  </esp-web-install-button>
-  <p class="warn" id="noserial" hidden>This browser can't install firmware. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
-  <ul>
-    <li data-for="2"><b>New: your own intro in 3D.</b> You fly through the stars, your star spins in as polished metal, and a comet draws the orbit around it.</li>
-    <li data-for="2"><b>The TV look is now called Formula.</b> Race against your own last rides, with every kilometre as a lap. Hold the ride page, swipe until you see Formula, and tap it. Your three letters and your colour are under <b>Setup</b>.</li>
-    <li data-for="2"><b>Pick your scooter.</b> Tap the message on the ride page, or open Settings, System, <b>Bluetooth</b>. Your G2 is at the top of the list. Tap it to connect.</li>
-    <li data-for="2"><b>Seven looks.</b> It starts with Drive. Hold the ride page to see the others, swipe, and tap the one you want.</li>
-    <li data-for="1" hidden><b>Both 0.16 designs are in both versions.</b> The choice above is what the screen starts on. Switch any time: hold the screen for 1 second, then <b>SPEEDOMETER</b> → <b>Silverstar</b> (modern), <b>Warp</b>, Needle, Digital or Arc.</li>
-    <li data-for="1" hidden><b>Already installed?</b> Your saved settings are kept, so after updating, pick <b>Silverstar</b> under SPEEDOMETER to see the modern dash. For Classic, set <b>COLOUR</b> to <b>Silver</b>.</li>
-    <li><b>Update without a cable:</b> <a id="dlbin" href="../firmware/torq-2.4.0-beta-silverstar.bin" download>download the update file</a> for the choices above, even on your iPhone. On a screen with 0.16: hold for 1 second, tap <b>UPDATE</b>, join the TORQ Wi-Fi it shows, open <b>192.168.4.1</b> in Safari and choose the file. On 2.0 it's under Settings, System, Update.</li>
-    <li><b>With an SD card</b> (FAT32, up to 32 GB, in the slot on the back): copy the update file to the card and switch on. It installs by itself. Leave the card in: TORQ saves your rides, laps and settings on it every ten seconds, and brings them back if the board is ever erased.</li>
-    <li><b>Changing between 2.0 and 0.16?</b> Your odometer and saved scooter come along, and each version keeps its own settings.</li>
-    <li><b>Updating later?</b> Use this page again, not the main site, or the logo goes away. Choose <em>No</em> when it asks to erase, to keep your odometer.</li>
-    <li><b>Taps in the wrong place, or odd colours?</b> Hold the <b>BOOT</b> button on the back for 6 seconds and tap the marks. After that it asks if the colours match.</li>
-    <li><b>Still restarts by itself?</b> Look at <b>Last start</b>: 2.0 shows it under Settings, System, About, and 0.16 on the Bluetooth check page.</li>
-  </ul>
-  <footer>Versions 2.4.0-beta and 0.16.1-beta · <a href="../">TORQ</a></footer>
+  <div class="ph"><video src="img/phone.mp4" poster="img/phone.webp" width="592" height="1280" autoplay muted loop playsinline preload="metadata" aria-label="The Silverstar start on a phone"></video></div>
+</section>
+
+<section class="wrap" id="install">
+  <h2>Put it on your screen.</h2>
+  <div class="kit">
+    <div class="step">
+      <h3 id="q1">Which version?</h3>
+      <div class="cards three" role="radiogroup" aria-labelledby="q1" id="look">
+        <button type="button" role="radio" aria-checked="true" data-v="-v2"><img src="img/v2.webp" alt="" width="720" height="540"><b>TORQ 2.4</b><span>Seven looks, and the new start with the star</span></button>
+        <button type="button" role="radio" aria-checked="false" data-v="-modern"><img src="img/modern.webp" alt="" width="720" height="540"><b>0.16 Modern</b><span>Hairline gauge and chrome numbers</span></button>
+        <button type="button" role="radio" aria-checked="false" data-v=""><img src="img/classic.webp" alt="" width="720" height="540"><b>0.16 Classic</b><span>The needle gauge, in silver</span></button>
+      </div>
+    </div>
+    <div class="step">
+      <h3 id="q2">How many USB ports does your board have?</h3>
+      <div class="cards two" role="radiogroup" aria-labelledby="q2" id="board">
+        <button type="button" role="radio" aria-checked="true" data-v=""><svg viewBox="0 0 240 70" aria-hidden="true"><rect x="6" y="6" width="228" height="58" rx="10"/><path d="M96 30h48l-7 20H103z"/></svg><b>One</b><span>micro-USB</span></button>
+        <button type="button" role="radio" aria-checked="false" data-v="-2usb"><svg viewBox="0 0 240 70" aria-hidden="true"><rect x="6" y="6" width="228" height="58" rx="10"/><path d="M50 30h48l-7 20H57z"/><rect class="p" x="138" y="30" width="54" height="20" rx="10"/></svg><b>Two</b><span>micro-USB and USB-C</span></button>
+      </div>
+    </div>
+    <div class="step">
+      <h3 id="q3">How do you want to install it?</h3>
+      <div class="tabs" role="tablist" aria-labelledby="q3" id="way">
+        <button type="button" role="tab" id="t-cable" aria-controls="w-cable" aria-selected="true">Cable</button><button type="button" role="tab" id="t-wifi" aria-controls="w-wifi" aria-selected="false">Wi-Fi</button><button type="button" role="tab" id="t-sd" aria-controls="w-sd" aria-selected="false">SD card</button>
+      </div>
+      <div class="way" role="tabpanel" id="w-cable" aria-labelledby="t-cable">
+        <div>
+          <p>Plug the board into a computer with a cable that carries data, and press the button. When it asks to erase the device, choose <b>No</b> to keep your kilometres and settings.</p>
+          <esp-web-install-button id="ib" manifest="../firmware/manifest-silverstar-v2.json">
+            <button slot="activate" type="button" class="btn big">Install on my screen</button>
+            <span slot="unsupported"></span><span slot="not-allowed" class="note">Installing needs a secure (https) page.</span>
+          </esp-web-install-button>
+          <div id="noserial" hidden><p class="note">This browser can't install over a cable. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer, or use Wi-Fi.</p><p class="go"><button type="button" class="btn line" id="copy">Copy the link</button></p></div>
+        </div>
+        <img src="img/cable.webp" alt="The dash with the USB cable plugged into its right side" width="900" height="640" loading="lazy">
+      </div>
+      <div class="way" role="tabpanel" id="w-wifi" aria-labelledby="t-wifi" hidden>
+        <div>
+          <p>Works from your phone, and from an iPhone too.</p>
+          <p class="go"><a class="btn big dl" href="../firmware/torq-2.4.0-beta-silverstar.bin" download>Download the update file</a></p>
+          <p class="note">Is 0.16 on your screen now? Then hold the screen for 1 second and tap <b>UPDATE</b> to get to the same place.</p>
+        </div>
+        <ol>
+          <li><img src="img/step-update.webp" alt="The Update page on the screen" width="720" height="540" loading="lazy"><p>On the screen, open <b>Settings</b>, <b>System</b>, <b>Update</b>. Tap the blue button twice.</p></li>
+          <li><img src="img/step-wifi.webp" alt="The screen shows the name of its Wi-Fi, the password and the address" width="720" height="540" loading="lazy"><p>On your phone, join that Wi-Fi, open <b>192.168.4.1</b> and choose the file.</p></li>
+        </ol>
+      </div>
+      <div class="way" role="tabpanel" id="w-sd" aria-labelledby="t-sd" hidden>
+        <div>
+          <p>Copy the file to a microSD card (FAT32, up to 32 GB), put it in the slot on the back, and switch the board on. It installs by itself.</p>
+          <p class="go"><a class="btn big dl" href="../firmware/torq-2.4.0-beta-silverstar.bin" download>Download the update file</a></p>
+          <p class="note">Leave the card in. TORQ saves your rides, laps and settings on it every ten seconds, and brings them back if the board is ever erased.</p>
+        </div>
+        <svg viewBox="0 0 110 150" aria-hidden="true"><defs><linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f5f9"/><stop offset=".5" stop-color="#9aa2b2"/><stop offset="1" stop-color="#dfe3eb"/></linearGradient></defs><path d="M18 2h56a12 12 0 0 1 12 12v18l16 14a10 10 0 0 1 4 8v82a12 12 0 0 1-12 12H18A12 12 0 0 1 6 136V14A12 12 0 0 1 18 2z" fill="#14161d" stroke="url(#card)" stroke-width="3"/><g fill="#cdb26a"><rect x="18" y="12" width="7" height="22" rx="2"/><rect x="28" y="12" width="7" height="22" rx="2"/><rect x="38" y="12" width="7" height="22" rx="2"/><rect x="48" y="12" width="7" height="22" rx="2"/><rect x="58" y="12" width="7" height="22" rx="2"/><rect x="68" y="12" width="7" height="22" rx="2"/></g><path d="M56 62l7.6 18.4 19.900 1.500-15.200 12.800 4.700 19.300L56 103.600 39 114l4.700-19.300-15.200-12.800 19.900-1.500z" fill="url(#card)"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap know" id="know">
+  <h2>Good to know</h2>
+  <div>
+    <details><summary>Pick your scooter</summary><p>Tap the message on the ride page, or open Settings, System, <b>Bluetooth</b>. Your G2 is at the top of the list. Tap it to connect.</p></details>
+    <details><summary>Change the look</summary><p>Hold the ride page, swipe, and tap the one you want. It starts with Drive.</p></details>
+    <details><summary>Race yourself in Formula</summary><p>Every kilometre is a lap, and the other racers are your own last rides. Your three letters and your colour are under <b>Setup</b>.</p></details>
+    <details><summary>Skip the start</summary><p>Tap the screen while it plays.</p></details>
+    <details><summary>Updating later</summary><p>Always use this page, not the main TORQ site, or the star goes away.</p></details>
+    <details><summary>Changing between 2.4 and 0.16</summary><p>Your odometer and saved scooter come along, and each version keeps its own settings.</p></details>
+    <details><summary>The two 0.16 designs</summary><p>Both are in both versions. Your choice above is what a new screen starts on. To switch, hold the screen for 1 second and open <b>SPEEDOMETER</b>. Modern is called <b>Silverstar</b> there. For Classic, pick Needle and set <b>COLOUR</b> to <b>Silver</b>.</p></details>
+    <details><summary>Taps land in the wrong place, or the colours look odd</summary><p>Hold the <b>BOOT</b> button on the back for 6 seconds and tap the marks. After that it asks if the colours match.</p></details>
+    <details><summary>The screen stays white</summary><p>That's the version for the other board. Install again and pick the other number of USB ports.</p></details>
+    <details><summary>It restarts by itself</summary><p>Look at <b>Last start</b>. TORQ 2 shows it under Settings, System, About, and 0.16 on the Bluetooth check page.</p></details>
+  </div>
+</section>
+
+<footer class="wrap"><img src="star.png" alt="" width="277" height="240"><p>Silverstar V1 runs TORQ 2.4.0 beta or 0.16.1 beta</p><nav aria-label="More"><a href="../">TORQ</a><a href="../news/">News</a><a href="../help/">Help</a><a href="https://discord.gg/gwgTDgt5Qh" rel="noopener">Discord</a></nav></footer>
+</div>
 </main>
 <script type="module" src="../vendor/esp-web-tools/install-button.js"></script>
-<script>
-(function () {
-  if (!("serial" in navigator)) { document.getElementById("noserial").hidden = false;
-    var a = document.querySelector("#ib [slot=activate]"); if (a) a.hidden = true; }
-  var ib = document.getElementById("ib"), pick = { look: "-v2", board: "" };
-  ["look", "board"].forEach(function (id) {
-    var bs = document.querySelectorAll("#" + id + " button");
-    bs.forEach(function (x) { x.addEventListener("click", function () {
-      bs.forEach(function (y) { y.setAttribute("aria-checked", y === x ? "true" : "false"); });
-      pick[id] = x.dataset.v; ib.setAttribute("manifest", "../firmware/manifest-silverstar" + pick.look + pick.board + ".json");
-      var two = pick.look === "-v2"; document.getElementById("dlbin").href = "../firmware/torq-" + (two ? "2.4.0-beta-silverstar" : "0.16.1-beta-silverstar" + pick.look) + pick.board + ".bin";
-      document.querySelectorAll("[data-for]").forEach(function (e) { e.hidden = (e.dataset.for === "2") !== two; });
-    }); });
-  });
-})();
-</script>
+<script type="module" src="page.js?v=1"></script>
 </body>
 </html>
