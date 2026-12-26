@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://officialtilteddev.github.io/TORQ/news/#v2-3-0"><img src="https://img.shields.io/badge/version-2.3.0_beta-ff1a1a?style=for-the-badge" alt="Version 2.3.0 beta"></a>
+  <a href="https://officialtilteddev.github.io/TORQ/news/#v2-4-0"><img src="https://img.shields.io/badge/version-2.4.0_beta-ff1a1a?style=for-the-badge" alt="Version 2.4.0 beta"></a>
   <img src="https://img.shields.io/badge/price-free-1f9d55?style=for-the-badge" alt="Free">
   <img src="https://img.shields.io/badge/board-ESP32--2432S028R-242455?style=for-the-badge&logo=espressif&logoColor=white" alt="Board: ESP32-2432S028R">
   <a href="https://discord.gg/gwgTDgt5Qh"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Discord"></a>
@@ -227,6 +227,7 @@ Yes. The installer also has TORQ 0.16 with its needle, digital and arc gauges. Y
 
 | Version | Date | What's new |
 |---|---|---|
+| **2.4.0** beta | 26 Dec 2026 | A new start for the Drive look: ride through the Q |
 | **2.3.0** beta | 25 Dec 2026 | The new logo, and the TV look is now called Formula |
 | **2.2.1** beta | 25 Dec 2026 | Everything saved on the SD card, lists of rides and laps |
 | **2.2.0** beta | 25 Dec 2026 | The Formula look: race your last rides, laps and sectors |
@@ -236,7 +237,7 @@ Yes. The installer also has TORQ 0.16 with its needle, digital and arc gauges. Y
 
 The [News page](https://officialtilteddev.github.io/TORQ/news/) has every release since 0.9.0, with screenshots.
 
-TORQ is in beta. Touch, colours and the restart fix are confirmed on a real board. Versions 2.2 and 2.3 have passed their tests on a computer and are now waiting for their first real rides, so [tell us how it goes](https://discord.gg/gwgTDgt5Qh).
+TORQ is in beta. Touch, colours and the restart fix are confirmed on a real board. Versions 2.2 to 2.4 have passed their tests on a computer and are now waiting for their first real rides, so [tell us how it goes](https://discord.gg/gwgTDgt5Qh).
 
 ## The TORQ family
 

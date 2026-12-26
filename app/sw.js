@@ -1,5 +1,5 @@
 // Keeps TORQ Ride working without signal. With signal it always loads the newest version (network first, 4 s limit). The saved copy is only used offline.
-const C = 'torq-ride-v2-0-0', FILES = ['./', 'index.html', 'ride.js?v=2.0.0', 'ride.wasm?v=2.0.0', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'art/behind_day.webp', 'art/behind_night.webp', 'art/parked_day.webp', 'art/parked_night.webp', 'art/xray.webp', 'art/xray.json', '../favicon.svg?v=3', '../fonts/outfit.woff2'];
+const C = 'torq-ride-v2-1-0', FILES = ['./', 'index.html', 'ride.js?v=2.1.0', 'ride.wasm?v=2.1.0', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'art/behind_day.webp', 'art/behind_night.webp', 'art/parked_day.webp', 'art/parked_night.webp', 'art/xray.webp', 'art/xray.json', '../favicon.svg?v=3', '../fonts/outfit.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('torq-ride') && n !== C).map(n => caches.delete(n))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
