@@ -14,7 +14,7 @@
 <link rel="icon" href="app/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="app/icon-192.png">
 <link rel="preload" href="../fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="silver.css?v=1">
+<link rel="stylesheet" href="silver.css?v=2">
 <link rel="modulepreload" href="stage.js?v=1">
 <link rel="preload" href="torq.wasm?v=240" as="fetch" crossorigin>
 </head>
@@ -82,12 +82,13 @@
     </div>
     <div class="step">
       <h3 id="q2">How many USB ports does your board have?</h3>
+      <p class="hint" id="count">Count them on your board. The two boards need different files, and with the wrong one the picture is scrambled.</p>
       <div class="cards two" role="radiogroup" aria-labelledby="q2" id="board">
-        <button type="button" role="radio" aria-checked="true" data-v=""><svg viewBox="0 0 240 70" aria-hidden="true"><rect x="6" y="6" width="228" height="58" rx="10"/><path d="M96 30h48l-7 20H103z"/></svg><b>One</b><span>micro-USB</span></button>
+        <button type="button" role="radio" aria-checked="false" data-v=""><svg viewBox="0 0 240 70" aria-hidden="true"><rect x="6" y="6" width="228" height="58" rx="10"/><path d="M96 30h48l-7 20H103z"/></svg><b>One</b><span>micro-USB</span></button>
         <button type="button" role="radio" aria-checked="false" data-v="-2usb"><svg viewBox="0 0 240 70" aria-hidden="true"><rect x="6" y="6" width="228" height="58" rx="10"/><path d="M50 30h48l-7 20H57z"/><rect class="p" x="138" y="30" width="54" height="20" rx="10"/></svg><b>Two</b><span>micro-USB and USB-C</span></button>
       </div>
     </div>
-    <div class="step">
+    <div class="step" id="how" hidden>
       <h3 id="q3">How do you want to install it?</h3>
       <div class="tabs" role="tablist" aria-labelledby="q3" id="way">
         <button type="button" role="tab" id="t-cable" aria-controls="w-cable" aria-selected="true">Cable</button><button type="button" role="tab" id="t-wifi" aria-controls="w-wifi" aria-selected="false">Wi-Fi</button><button type="button" role="tab" id="t-sd" aria-controls="w-sd" aria-selected="false">SD card</button>
@@ -137,7 +138,7 @@
     <details><summary>Changing between 2.4 and 0.16</summary><p>Your odometer and saved scooter come along, and each version keeps its own settings.</p></details>
     <details><summary>The two 0.16 designs</summary><p>Both are in both versions. Your choice above is what a new screen starts on. To switch, hold the screen for 1 second and open <b>SPEEDOMETER</b>. Modern is called <b>Silverstar</b> there. For Classic, pick Needle and set <b>COLOUR</b> to <b>Silver</b>.</p></details>
     <details><summary>Taps land in the wrong place, or the colours look odd</summary><p>Hold the <b>BOOT</b> button on the back for 6 seconds and tap the marks. After that it asks if the colours match.</p></details>
-    <details><summary>The screen stays white</summary><p>That's the version for the other board. Install again and pick the other number of USB ports.</p></details>
+    <details><summary>The picture is scrambled, mirrored or white after installing</summary><p>That's the version for the other board. Nothing is broken. Pick the other number of USB ports above, and install it with the cable or an SD card, because you can't read the Update page now.</p></details>
     <details><summary>It restarts by itself</summary><p>Look at <b>Last start</b>. TORQ 2 shows it under Settings, System, About, and 0.16 on the Bluetooth check page.</p></details>
   </div>
 </section>
@@ -146,6 +147,6 @@
 </div>
 </main>
 <script type="module" src="../vendor/esp-web-tools/install-button.js"></script>
-<script type="module" src="page.js?v=1"></script>
+<script type="module" src="page.js?v=2"></script>
 </body>
 </html>

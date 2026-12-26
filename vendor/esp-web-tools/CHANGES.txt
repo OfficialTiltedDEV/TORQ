@@ -1,0 +1,4 @@
+ESP Web Tools 10.5.2, Apache License 2.0. Changed by TORQ in install-dialog-ChRWE6GU.js:
+an install file that starts at address 0 is written in two pieces, before and after 0x9000 to 0xE000. That part of the
+chip holds the board's own settings and kilometres. The file has nothing there, and writing it whole erased them,
+also after answering No to erasing. With Yes the whole chip is still erased first.
